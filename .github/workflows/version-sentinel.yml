@@ -1,0 +1,38 @@
+name: Version sentinel (notify only)
+# SOP 05 §2.9.1 — opens a GitHub Issue + Gmail summary when official itch.io releases/devlogs change.
+# Never edits site files. Pause by commenting out `schedule:` while keeping `workflow_dispatch:`.
+on:
+  schedule:
+    - cron: '23 4 * * *'   # daily at 04:23 UTC (12:23 UTC+8), off the hour; raise to */6h if LoveMoney 2 launches
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Print the issue that would be opened, without opening it
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: site-watch-sentinel
+  cancel-in-progress: false
+jobs:
+  sentinel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check sources and open issues on change
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GMAIL_USERNAME: ${{ secrets.GMAIL_USERNAME }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          PATCH_ALERT_EMAIL: ${{ secrets.PATCH_ALERT_EMAIL }}
+        run: >
+          python scripts/site_watch.py sentinel --config config/sentinel.json
+          ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}

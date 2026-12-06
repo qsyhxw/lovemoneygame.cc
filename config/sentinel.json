@@ -1,0 +1,61 @@
+{
+  "site": "lovemoneygame.cc",
+  "label": "auto-sentinel",
+  "sources": [
+    {
+      "id": "lm-author",
+      "name": "Buwu 官方 itch.io 主页（新作 / LoveMoney 2 上架监测）",
+      "type": "page_hash",
+      "url": "https://buwu3.itch.io/",
+      "extract": "(<div class=\"game_grid_widget[^>]*>.*?)(?:<div class=\"footer|<footer|</body>)",
+      "strip_html": true,
+      "min_chars": 80,
+      "affected": [
+        "/lovemoney-2/ (续作发售状态与下载入口)",
+        "/ (首页游戏列表与导航)",
+        "/download-guide/ (官方下载列表)"
+      ]
+    },
+    {
+      "id": "lm-orig",
+      "name": "LoveMoney 原版 itch.io 下载包列表（OLD / UPDATE）",
+      "type": "page_hash",
+      "url": "https://buwu3.itch.io/llllollll",
+      "extract": "<div class=\"upload_list_widget[^>]*>(.*?)<div class=\"game_comments_widget",
+      "strip_html": true,
+      "min_chars": 100,
+      "affected": [
+        "/lovemoney-update/ (OLD vs UPDATE 文件与版本说明)",
+        "/download-guide/ (原版下载文件选择)",
+        "/ru/lovemoney-igra/ (俄语下载文件列表)",
+        "/lovemoney-game-en-espanol/ (西语下载文件选择)"
+      ]
+    },
+    {
+      "id": "lm-perfect",
+      "name": "LoveMoney PERFECT itch.io 下载包列表（PC / Mac / Android）",
+      "type": "page_hash",
+      "url": "https://buwu3.itch.io/lovemoney-perfect",
+      "extract": "<div class=\"upload_list_widget[^>]*>(.*?)<div class=\"game_comments_widget",
+      "strip_html": true,
+      "min_chars": 80,
+      "affected": [
+        "/lovemoney-perfect/ (PERFECT 版本与文件清单)",
+        "/lovemoney-mobile/ (移动端与 Android 修复状态)",
+        "/lovemoney-android/ (Android 兼容性与安装)",
+        "/ru/lovemoney-igra/ (俄语 Android/PERFECT 选择)"
+      ]
+    },
+    {
+      "id": "bm-devlog",
+      "name": "BLOODMONEY! 官方 itch.io Devlog RSS",
+      "type": "rss",
+      "url": "https://shroomychrist-studios.itch.io/bloodmoney/devlog.rss",
+      "count": 10,
+      "affected": [
+        "/bloodmoney-18-plus-guide (版本日期、平台支持与更新说明)",
+        "/lovemoney-vs-bloodmoney (两作对比与平台信息)"
+      ]
+    }
+  ]
+}
