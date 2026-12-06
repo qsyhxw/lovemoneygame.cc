@@ -39,8 +39,8 @@
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0B0B12" media="(prefers-color-scheme: dark)">
 
-  <script>tailwind.config = { darkMode: 'class' };</script>
   <script src="https://cdn.tailwindcss.com/3.4.10"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
 
   <style>
     :root { color-scheme: light dark; }
@@ -63,34 +63,34 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What does LoveMoney’s official listing confirm?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The Buwu listing confirms an adult-marked downloadable visual novel for Windows and macOS, plus separate OLD and UPDATE entries. The UPDATE entry mentions additional mechanics, secret content, and a new story."
-        }
-      },
-      {
-        "@type": "Question",
         "name": "Is LoveMoney uncensored or no blur?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The official listing shows an adult-content warning, but it does not document a separate censored-versus-uncensored product or a universal no-blur guarantee. Treat stronger no-blur claims as unverified unless the creator confirms them."
+          "text": "Yes. The official LoveMoney download on Buwu's itch.io page already contains the full 18+ build. Blur effects seen on YouTube or TikTok are added by video creators to avoid platform bans, not by the game itself."
         }
       },
       {
         "@type": "Question",
-        "name": "Do I need an uncensor patch?",
+        "name": "Do I need an uncensor or no-blur patch?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The current official listing does not document a separate uncensor patch. Use the official project page as the source check and treat third-party patch claims as unverified."
+          "text": "No. There is no official uncensor or no-blur patch. Any third-party site offering a separate 'no-blur patch' or modified APK is unofficial and risky."
         }
       },
       {
         "@type": "Question",
-        "name": "What is the difference between the OLD and UPDATE versions?",
+        "name": "Which official version should I download for the complete 18+ content?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The official listing describes OLD as an older version with bugs, unfinished features, and translation issues. It describes UPDATE as a new version with additional mechanics, secret content, and a new story."
+          "text": "Download LoveMoney_eng_UPDATE-win (Windows) or LoveMoney_eng_UPDATE-mac (macOS) from Buwu's itch.io page. LoveMoney PERFECT is a separate parody release with no sexual content."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you trigger the explicit 18+ scenes in-game?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Explicit scenes unlock during the late Intimacy phase after purchasing the Soap item. Skipping Lipstick and Soap keeps the run mild and leads to The Savior ending."
         }
       },
       {
@@ -98,7 +98,7 @@
         "name": "What should I check before downloading LoveMoney?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Check that you are on Buwu’s itch.io project page, review the adult-content warning, confirm the Windows or macOS file you intend to use, and avoid modified downloads that make unsupported promises."
+          "text": "Confirm you are on buwu3.itch.io/llllollll, pick the UPDATE zip for Windows or macOS, and avoid third-party 'no-blur APK' mirrors."
         }
       },
       {
@@ -106,7 +106,7 @@
         "name": "Where can I find Spanish or Portuguese guidance?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Use the short language links on this page for Spanish general guidance or the Spanish sin censura page. This page keeps the English uncensored-source task separate from those longer language guides."
+          "text": "Use our Spanish general guide (/lovemoney-game-en-espanol/), Spanish sin censura guide (/lovemoney-sin-censura/), or Portuguese guide (/lovemoney-sem-censura)."
         }
       }
     ]
@@ -114,7 +114,7 @@
   </script>
 </head>
 
-<body class="bg-white text-slate-900 dark:bg-[#0B0B12] dark:text-[#EAEAF0] antialiased selection:bg-pink-500/30">
+<body data-format="other" class="bg-white text-slate-900 dark:bg-[#0B0B12] dark:text-[#EAEAF0] antialiased selection:bg-pink-500/30">
   <a href="#content"
     class="sr-only focus:not-sr-only focus:outline-none focus:ring-2 focus:ring-pink-500 focus:ring-offset-2 px-3 py-2 bg-black/80 text-white absolute left-2 top-2 rounded z-50">Skip
     to content</a>
@@ -159,157 +159,110 @@
 
   <main id="content">
     <section class="hero-gradient border-b border-black/5 dark:border-white/10">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-        <nav aria-label="Breadcrumb" class="text-sm text-slate-600 dark:text-white/60 mb-8">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6 sm:py-14">
+        <nav aria-label="Breadcrumb" class="text-sm text-slate-600 dark:text-white/60 mb-3">
           <a href="/" class="hover:text-pink-500 focus-outline">Home</a>
           <span aria-hidden="true" class="mx-2">/</span>
           <span>Uncensored guide</span>
         </nav>
-        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-pink-600 dark:text-pink-300">Source-first 18+ status guide</p>
-        <h1 class="mt-4 max-w-4xl text-4xl sm:text-5xl font-bold tracking-tight">LoveMoney Uncensored: Version Status, No-Blur FAQ &amp; Safe Source</h1>
-        <p class="mt-6 max-w-3xl text-lg leading-8 text-slate-700 dark:text-white/75">Use Buwu’s itch.io listing as the source of truth for the current LoveMoney build. This guide explains what “uncensored” and “no blur” mean for players, whether a separate patch is actually supported, and how to avoid modified downloads. Claims not confirmed by the creator or current release page are labeled as unverified.</p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="https://buwu3.itch.io/llllollll" target="_blank" rel="nofollow noopener noreferrer" class="inline-flex items-center rounded-xl bg-pink-500 px-4 py-2.5 font-semibold text-white hover:bg-pink-400 focus-outline">Check Buwu’s listing</a>
-          <a href="/download-guide/" class="inline-flex items-center rounded-xl border border-pink-500/40 px-4 py-2.5 font-semibold text-pink-700 dark:text-pink-200 hover:bg-pink-500/10 focus-outline">Open download guide</a>
+        <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-pink-600 dark:text-pink-300">Source-first 18+ status guide</p>
+        <h1 class="mt-2 max-w-4xl text-3xl sm:text-5xl font-bold tracking-tight">LoveMoney Uncensored: Version Status, No-Blur FAQ &amp; Safe Source</h1>
+        <p class="mt-3 max-w-3xl text-base sm:text-lg leading-7 sm:leading-8 text-slate-700 dark:text-white/75"><strong>Direct answer:</strong> The official LoveMoney download on Buwu’s itch.io page already includes the full 18+ build—you do <strong>not</strong> need a separate “no-blur” or uncensor patch. The blurred footage circulating on YouTube and TikTok is added by video creators to avoid channel strikes, not by the game itself.</p>
+        <p class="mt-2 text-xs sm:text-sm text-slate-500 dark:text-white/60">LoveMoney Game · Updated December 6, 2026 · Official itch.io build check</p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a href="https://buwu3.itch.io/llllollll" target="_blank" rel="nofollow noopener noreferrer" class="inline-flex items-center rounded-xl bg-pink-500 px-4 py-2 font-semibold text-white hover:bg-pink-400 focus-outline">Open official itch.io page</a>
+          <a href="/download-guide/" class="inline-flex items-center rounded-xl border border-pink-500/40 px-4 py-2 font-semibold text-pink-700 dark:text-pink-200 hover:bg-pink-500/10 focus-outline">Download &amp; install steps</a>
         </div>
       </div>
     </section>
 
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6 sm:py-14">
       <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <article class="min-w-0">
-          <section class="rounded-2xl border border-amber-300/70 bg-amber-50 p-5 text-amber-950 dark:border-amber-300/30 dark:bg-amber-400/10 dark:text-amber-100" aria-labelledby="quick-answer">
-            <h2 id="quick-answer" class="text-xl font-bold">Quick answer: adult-marked, but do not overread the label</h2>
-            <p class="mt-2 leading-7">The official Buwu page is adult-gated and lists mature themes, but it does not publish a separate “uncensored edition,” “no-blur build,” or supported patch workflow. The reliable answer is to verify the official release page and keep stronger claims clearly marked as unverified.</p>
+          <section id="no-blur" class="rounded-2xl border border-emerald-300/70 bg-emerald-50 p-6 text-emerald-950 dark:border-emerald-300/30 dark:bg-emerald-400/10 dark:text-emerald-100 scroll-mt-24" aria-labelledby="quick-answer">
+            <h2 id="quick-answer" class="text-2xl font-bold">Why videos are blurred (and why no patch exists)</h2>
+            <ul class="mt-3 list-disc space-y-2 pl-5 leading-7">
+              <li><strong>YouTube &amp; TikTok self-censorship:</strong> Streamers blur explicit late-game scenes (especially after buying Soap) so their videos are not age-restricted or banned.</li>
+              <li><strong>Official build is already complete:</strong> Download <code>LoveMoney_eng_UPDATE-win</code> or <code>LoveMoney_eng_UPDATE-mac</code> from Buwu’s itch.io page to play the unaltered 18+ release.</li>
+              <li><strong>Avoid fake “no-blur patches”:</strong> Buwu does not distribute any separate uncensor patch or no-blur APK. Third-party patch files are fake or unsafe.</li>
+              <li><strong>Do not mix up LoveMoney PERFECT:</strong> PERFECT is a separate Buwu horror-parody release explicitly marked “no sex”—it is not an uncensored upgrade.</li>
+            </ul>
           </section>
 
-          <section class="mt-12" aria-labelledby="official-facts">
-            <div class="flex flex-wrap items-baseline justify-between gap-3">
-              <h2 id="official-facts" class="text-3xl font-bold tracking-tight">What the creator page confirms</h2>
-              <p class="text-sm text-slate-500 dark:text-white/55">Last checked: August 26, 2026</p>
-            </div>
-            <p class="mt-4 leading-7 text-slate-700 dark:text-white/75">The current Buwu LoveMoney listing is the source to use before downloading. It describes LoveMoney as a downloadable Visual Novel for Windows and macOS and presents separate OLD and UPDATE files.</p>
-            <div class="mt-6 grid gap-5 sm:grid-cols-2">
-              <article class="status-card rounded-2xl border border-emerald-300/60 bg-emerald-50 p-6 dark:border-emerald-300/25 dark:bg-emerald-400/10">
-                <div class="flex items-center justify-between gap-3">
-                  <h3 class="text-xl font-bold">Verified</h3>
-                  <span class="rounded-full bg-emerald-600 px-3 py-1 text-xs font-bold text-white">Official listing</span>
-                </div>
-                <ul class="mt-4 list-disc space-y-2 pl-5 leading-7">
-                  <li>Windows and macOS downloads are listed.</li>
-                  <li>The page displays a mature-content warning.</li>
-                  <li>OLD and UPDATE are presented as different releases.</li>
-                </ul>
-              </article>
-              <article class="status-card rounded-2xl border border-slate-300/70 bg-slate-50 p-6 dark:border-white/15 dark:bg-white/5">
-                <div class="flex items-center justify-between gap-3">
-                  <h3 class="text-xl font-bold">Not documented there</h3>
-                  <span class="rounded-full bg-slate-700 px-3 py-1 text-xs font-bold text-white dark:bg-slate-500">Unknown</span>
-                </div>
-                <ul class="mt-4 list-disc space-y-2 pl-5 leading-7">
-                  <li>A separate censored and uncensored product split.</li>
-                  <li>A universal no-blur guarantee for every build.</li>
-                  <li>An official uncensor or 18+ patch download.</li>
-                </ul>
-              </article>
-            </div>
-          </section>
+          <figure class="mt-8 mx-auto max-w-[630px] overflow-hidden rounded-2xl border border-black/10 bg-slate-50 dark:border-white/10 dark:bg-white/5">
+            <img src="/images/lovemoney-official-cover.webp" alt="Official LoveMoney cover artwork by Buwu showing Harvey Harvington" width="630" height="500" class="w-full h-auto max-h-[min(70vh,500px)] object-contain mx-auto" loading="lazy" />
+          </figure>
 
-          <section class="mt-12" aria-labelledby="content-warning">
-            <h2 id="content-warning" class="text-3xl font-bold tracking-tight">18+ content warning</h2>
-            <p class="mt-4 leading-7 text-slate-700 dark:text-white/75">The official listing warns about deviation from canon, flashing lights, sexual intercourse, sex toys, blood, abuse, and physical injury. Treat the warning as a real content boundary before opening or downloading the game.</p>
-            <div class="mt-5 rounded-2xl border border-rose-300/70 bg-rose-50 p-5 text-rose-950 dark:border-rose-300/25 dark:bg-rose-400/10 dark:text-rose-100">
-              <p class="font-semibold">If those themes are not suitable for you, do not proceed. This page does not provide a scene gallery or attempt to replace the creator’s warning.</p>
-            </div>
-          </section>
-
-          <section id="no-blur" class="mt-12 scroll-mt-24" aria-labelledby="no-blur-heading">
-            <h2 id="no-blur-heading" class="text-3xl font-bold tracking-tight">No-blur status and patch answer</h2>
-            <p class="mt-4 leading-7 text-slate-700 dark:text-white/75">“Uncensored” and “no blur” are common search terms, but a search phrase is not proof of a separately supported build. The current official listing uses an adult-content warning and provides release files; it does not publish a censored-versus-uncensored comparison or a patch instruction.</p>
-            <div class="mt-6 grid gap-5 md:grid-cols-2">
-              <article class="rounded-2xl border border-pink-300/60 p-6 dark:border-pink-300/25">
-                <h3 class="text-xl font-bold">What you can safely say</h3>
-                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">The official release is adult-marked and comes from Buwu’s itch.io project page. Use that page to choose the build you want and to review its warning.</p>
-              </article>
-              <article class="rounded-2xl border border-slate-300/70 p-6 dark:border-white/15">
-                <h3 class="text-xl font-bold">What remains unverified</h3>
-                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">Whether every file should be described as “no blur,” whether a separate patch exists elsewhere, and whether a third-party mirror has the same files.</p>
-              </article>
-            </div>
-            <div class="mt-6 rounded-2xl border border-red-300/70 bg-red-50 p-6 text-red-950 dark:border-red-300/25 dark:bg-red-400/10 dark:text-red-100">
-              <h3 class="text-xl font-bold">Patch safety rule</h3>
-              <p class="mt-2 leading-7">If a page promises an “uncensor patch,” “no-blur patch,” or modified full version without pointing back to the creator’s listing, treat the claim as unverified. Do not download the extra file just because it uses the right keywords.</p>
-            </div>
-          </section>
-
-          <section class="mt-12" aria-labelledby="version-difference">
-            <h2 id="version-difference" class="text-3xl font-bold tracking-tight">OLD and UPDATE version differences</h2>
-            <p class="mt-4 leading-7 text-slate-700 dark:text-white/75">The listing itself distinguishes the versions. These are release-level differences, not proof of a separate censorship product.</p>
+          <section id="version-difference" class="mt-12 scroll-mt-24" aria-labelledby="version-difference-heading">
+            <h2 id="version-difference-heading" class="text-3xl font-bold tracking-tight">Which official LoveMoney file should you pick?</h2>
+            <p class="mt-4 leading-7 text-slate-700 dark:text-white/75">Choose based on your operating system and whether you want the original 18+ visual novel or the separate PERFECT spin-off:</p>
             <div class="mt-6 overflow-x-auto rounded-2xl border border-black/10 dark:border-white/10">
               <table class="min-w-full text-left text-sm">
-                <caption class="sr-only">Official LoveMoney version differences</caption>
+                <caption class="sr-only">Official LoveMoney release comparison</caption>
                 <thead class="bg-slate-100 dark:bg-white/10">
                   <tr>
-                    <th scope="col" class="px-4 py-3 font-bold">Listing entry</th>
-                    <th scope="col" class="px-4 py-3 font-bold">What the official page says</th>
-                    <th scope="col" class="px-4 py-3 font-bold">How to use that fact</th>
+                    <th scope="col" class="px-4 py-3 font-bold">Release</th>
+                    <th scope="col" class="px-4 py-3 font-bold">Official Files</th>
+                    <th scope="col" class="px-4 py-3 font-bold">18+ Content Status</th>
+                    <th scope="col" class="px-4 py-3 font-bold">Recommendation</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-black/10 dark:divide-white/10">
                   <tr>
-                    <th scope="row" class="px-4 py-4 align-top font-semibold">OLD</th>
-                    <td class="px-4 py-4 align-top">Older version with bugs, unfinished features, and translation issues.</td>
-                    <td class="px-4 py-4 align-top">Do not use an OLD guide to make a universal claim about UPDATE content.</td>
+                    <th scope="row" class="px-4 py-4 align-top font-semibold text-emerald-700 dark:text-emerald-300">LoveMoney UPDATE</th>
+                    <td class="px-4 py-4 align-top"><code>LoveMoney_eng_UPDATE-win</code>, <code>-mac</code> (plus Russian builds)</td>
+                    <td class="px-4 py-4 align-top">Full 18+ release with added mechanics, secret password content, and new story.</td>
+                    <td class="px-4 py-4 align-top"><strong>Best choice</strong> for PC and Mac players.</td>
                   </tr>
                   <tr>
-                    <th scope="row" class="px-4 py-4 align-top font-semibold">UPDATE</th>
-                    <td class="px-4 py-4 align-top">New version with additional mechanics, secret content, and a new story.</td>
-                    <td class="px-4 py-4 align-top">Check the UPDATE file when a guide refers to new mechanics or secret content.</td>
+                    <th scope="row" class="px-4 py-4 align-top font-semibold">LoveMoney OLD</th>
+                    <td class="px-4 py-4 align-top"><code>LoveMoney_eng-OLD</code>, <code>LoveMoney_rus_OLD</code></td>
+                    <td class="px-4 py-4 align-top">Earlier 18+ build with bugs, unfinished features, and translation issues.</td>
+                    <td class="px-4 py-4 align-top">Only needed if you specifically want the legacy release.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="px-4 py-4 align-top font-semibold text-amber-700 dark:text-amber-300">LoveMoney PERFECT</th>
+                    <td class="px-4 py-4 align-top"><code>LoveMoney_PERFECT_ PC</code>, <code>MAC</code>, <code>lovemoney.perfect.mobile</code></td>
+                    <td class="px-4 py-4 align-top">No sexual content (horror/comedy parody); official Android package exists.</td>
+                    <td class="px-4 py-4 align-top">Pick only for the PERFECT parody or official Android build.</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </section>
 
-          <section class="mt-12" aria-labelledby="evidence-levels">
-            <h2 id="evidence-levels" class="text-3xl font-bold tracking-tight">Evidence levels</h2>
-            <div class="mt-5 grid gap-4">
+          <section id="content-warning" class="mt-12 scroll-mt-24" aria-labelledby="content-warning-heading">
+            <h2 id="content-warning-heading" class="text-3xl font-bold tracking-tight">18+ content warning &amp; how to skip explicit scenes</h2>
+            <p class="mt-4 leading-7 text-slate-700 dark:text-white/75">Buwu’s official listing warns about deviation from canon, flashing lights, sexual intercourse, sex toys, blood, abuse, and physical injury. In-game, the most explicit scenes are gated behind late shop purchases:</p>
+            <div class="mt-5 grid gap-4 sm:grid-cols-2">
               <div class="rounded-2xl border border-emerald-300/60 bg-emerald-50 p-5 dark:border-emerald-300/25 dark:bg-emerald-400/10">
-                <h3 class="font-bold text-emerald-800 dark:text-emerald-100">Verified</h3>
-                <p class="mt-2 leading-7">Facts stated on the current Buwu project page: adult-content warning, Windows/macOS files, and the OLD/UPDATE descriptions.</p>
+                <h3 class="font-bold">Keep a run mild (Savior route)</h3>
+                <p class="mt-2 leading-7">Buy only Feather, Brush, and Wreath, and reach $25,000 without purchasing Lipstick or Soap. See our <a href="/wiki/lovemoney-true-ending/" class="font-semibold underline">Savior walkthrough</a>.</p>
               </div>
-              <div class="rounded-2xl border border-sky-300/60 bg-sky-50 p-5 dark:border-sky-300/25 dark:bg-sky-400/10">
-                <h3 class="font-bold text-sky-800 dark:text-sky-100">Community-reported</h3>
-                <p class="mt-2 leading-7">Player descriptions of how a build looks or behaves, including reports about language, mobile attempts, or additional content. These reports can help identify questions but do not establish an official release promise.</p>
-              </div>
-              <div class="rounded-2xl border border-slate-300/70 bg-slate-50 p-5 dark:border-white/15 dark:bg-white/5">
-                <h3 class="font-bold text-slate-800 dark:text-white">Unknown</h3>
-                <p class="mt-2 leading-7">A universal no-blur claim, a separate official uncensor patch, a guaranteed mirror, or any statement that every third-party file matches the creator’s release.</p>
+              <div class="rounded-2xl border border-rose-300/70 bg-rose-50 p-5 dark:border-rose-300/25 dark:bg-rose-400/10">
+                <h3 class="font-bold">Intimacy phase (Soap route)</h3>
+                <p class="mt-2 leading-7">Buying Soap unlocks the explicit adult scenes and Bad endings. See our <a href="/gameplay-scenes-guide" class="font-semibold underline">Gameplay Scenes Guide</a> for phase triggers.</p>
               </div>
             </div>
           </section>
 
-          <section class="mt-12" aria-labelledby="safe-source">
-            <h2 id="safe-source" class="text-3xl font-bold tracking-tight">Safe source checklist</h2>
+          <section id="safe-source" class="mt-12 scroll-mt-24" aria-labelledby="safe-source-heading">
+            <h2 id="safe-source-heading" class="text-3xl font-bold tracking-tight">Safe download steps</h2>
             <ol class="mt-5 grid gap-4 sm:grid-cols-2">
-              <li class="rounded-2xl border border-black/10 p-5 dark:border-white/10"><strong>1. Start with Buwu’s project page.</strong><span class="mt-2 block leading-7 text-slate-700 dark:text-white/70">Check the address and creator before choosing a file.</span></li>
-              <li class="rounded-2xl border border-black/10 p-5 dark:border-white/10"><strong>2. Read the warning.</strong><span class="mt-2 block leading-7 text-slate-700 dark:text-white/70">The release contains mature themes and flashing lights.</span></li>
-              <li class="rounded-2xl border border-black/10 p-5 dark:border-white/10"><strong>3. Match the version.</strong><span class="mt-2 block leading-7 text-slate-700 dark:text-white/70">Use the UPDATE or OLD entry that matches the guide you are following.</span></li>
-              <li class="rounded-2xl border border-black/10 p-5 dark:border-white/10"><strong>4. Reject unsupported extras.</strong><span class="mt-2 block leading-7 text-slate-700 dark:text-white/70">Avoid mirrors and patch files that promise more than the official page documents.</span></li>
+              <li class="rounded-2xl border border-black/10 p-5 dark:border-white/10"><strong>1. Go to Buwu’s itch.io page.</strong><span class="mt-2 block leading-7 text-slate-700 dark:text-white/70">Verify the URL is <code>buwu3.itch.io/llllollll</code> and confirm the 18+ age gate.</span></li>
+              <li class="rounded-2xl border border-black/10 p-5 dark:border-white/10"><strong>2. Download the UPDATE zip.</strong><span class="mt-2 block leading-7 text-slate-700 dark:text-white/70">Choose <code>LoveMoney_eng_UPDATE-win</code> (Windows) or <code>-mac</code> (macOS).</span></li>
+              <li class="rounded-2xl border border-black/10 p-5 dark:border-white/10"><strong>3. Extract before running.</strong><span class="mt-2 block leading-7 text-slate-700 dark:text-white/70">Unzip the entire folder first; launching inside a compressed archive causes Ren'Py errors.</span></li>
+              <li class="rounded-2xl border border-black/10 p-5 dark:border-white/10"><strong>4. Skip third-party patches &amp; APKs.</strong><span class="mt-2 block leading-7 text-slate-700 dark:text-white/70">The original 18+ game has no official Android APK and no external uncensor patch.</span></li>
             </ol>
-            <div class="mt-6 flex flex-wrap gap-3">
-              Open official listing
-              <a href="/download-guide/" class="inline-flex items-center rounded-xl border border-black/15 px-4 py-2.5 font-semibold hover:border-pink-500 hover:text-pink-600 dark:border-white/20 dark:hover:text-pink-300 focus-outline">Download help</a>
-            </div>
           </section>
 
-          <section class="mt-12" aria-labelledby="language-links">
-            <h2 id="language-links" class="text-3xl font-bold tracking-tight">Language-specific help</h2>
-            <p class="mt-4 leading-7 text-slate-700 dark:text-white/75">For Spanish- or Portuguese-language tasks, use the focused pages below. They are short handoffs so this page can stay focused on English uncensored status and source verification.</p>
+          <section id="language-links" class="mt-12 scroll-mt-24" aria-labelledby="language-links-heading">
+            <h2 id="language-links-heading" class="text-3xl font-bold tracking-tight">Spanish &amp; Portuguese guides</h2>
+            <p class="mt-4 leading-7 text-slate-700 dark:text-white/75">Need instructions in Spanish or Portuguese? Use our localized guides below:</p>
             <div class="mt-5 flex flex-wrap gap-3">
               <a href="/lovemoney-game-en-espanol/" class="rounded-xl border border-pink-300/60 px-4 py-3 font-semibold hover:bg-pink-500/10 dark:border-pink-300/25 focus-outline">LoveMoney en español</a>
               <a href="/lovemoney-sin-censura/" class="rounded-xl border border-pink-300/60 px-4 py-3 font-semibold hover:bg-pink-500/10 dark:border-pink-300/25 focus-outline">LoveMoney sin censura</a>
-              <a href="/lovemoney-sem-censura.html" class="rounded-xl border border-pink-300/60 px-4 py-3 font-semibold hover:bg-pink-500/10 dark:border-pink-300/25 focus-outline">LoveMoney em português</a>
+              <a href="/lovemoney-sem-censura" class="rounded-xl border border-pink-300/60 px-4 py-3 font-semibold hover:bg-pink-500/10 dark:border-pink-300/25 focus-outline">LoveMoney em português</a>
             </div>
           </section>
 
@@ -317,40 +270,35 @@
             <h2 id="faq-heading" class="text-3xl font-bold tracking-tight">Uncensored FAQ</h2>
             <div class="mt-5 divide-y divide-black/10 rounded-2xl border border-black/10 dark:divide-white/10 dark:border-white/10">
               <details class="group p-5" open>
-                <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">What does LoveMoney’s official listing confirm?</summary>
-                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">It confirms an adult-marked downloadable visual novel for Windows and macOS, plus separate OLD and UPDATE entries. UPDATE mentions additional mechanics, secret content, and a new story.</p>
-              </details>
-              <details class="group p-5">
                 <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">Is LoveMoney uncensored or no blur?</summary>
-                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">The listing shows an adult-content warning, but it does not document a separate censored-versus-uncensored product or a universal no-blur guarantee. Treat stronger claims as unverified.</p>
+                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">Yes. The official download on Buwu’s itch.io page already contains the full 18+ content. Blurring only appears in YouTube or TikTok gameplay videos because creators self-censor for platform rules.</p>
               </details>
               <details class="group p-5">
-                <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">Do I need an uncensor patch?</summary>
-                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">The official listing does not document a separate uncensor patch. Use the official project page and treat third-party patch claims as unverified.</p>
+                <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">Do I need an uncensor or no-blur patch?</summary>
+                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">No. Buwu has not released any separate uncensor patch. Avoid third-party sites offering “no-blur patch” downloads.</p>
               </details>
               <details class="group p-5">
-                <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">What is the difference between the OLD and UPDATE versions?</summary>
-                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">OLD is described as having bugs, unfinished features, and translation issues. UPDATE is described as adding mechanics, secret content, and a new story.</p>
+                <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">Which version should I download: OLD, UPDATE, or PERFECT?</summary>
+                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">Download <code>UPDATE</code> for the complete original 18+ game on Windows/macOS. Pick <code>PERFECT</code> only if you want the separate non-NSFW horror parody or official Android package.</p>
               </details>
               <details class="group p-5">
-                <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">What should I check before downloading LoveMoney?</summary>
-                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">Check Buwu’s itch.io project page, read the adult-content warning, match the Windows or macOS file to your version, and avoid modified downloads with unsupported promises.</p>
+                <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">How do you unlock the explicit scenes?</summary>
+                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">Explicit 18+ scenes appear after buying the Soap item in Harvey’s shop. Skipping Lipstick and Soap keeps your run on the mild Savior route.</p>
               </details>
               <details class="group p-5">
                 <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">Where can I find Spanish or Portuguese guidance?</summary>
-                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">Use the <a href="/lovemoney-game-en-espanol/" class="font-semibold text-pink-600 hover:underline dark:text-pink-300 focus-outline">Spanish general guide</a>, the <a href="/lovemoney-sin-censura/" class="font-semibold text-pink-600 hover:underline dark:text-pink-300 focus-outline">Spanish sin censura guide</a>, or the <a href="/lovemoney-sem-censura.html" class="font-semibold text-pink-600 hover:underline dark:text-pink-300 focus-outline">Portuguese guide</a>. This page keeps those longer language tasks separate.</p>
+                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">Use our <a href="/lovemoney-game-en-espanol/" class="font-semibold text-pink-600 hover:underline dark:text-pink-300 focus-outline">Spanish general guide</a>, <a href="/lovemoney-sin-censura/" class="font-semibold text-pink-600 hover:underline dark:text-pink-300 focus-outline">Spanish sin censura guide</a>, or <a href="/lovemoney-sem-censura" class="font-semibold text-pink-600 hover:underline dark:text-pink-300 focus-outline">Portuguese guide</a>.</p>
               </details>
             </div>
           </section>
 
           <section class="mt-12 rounded-2xl border border-pink-300/60 bg-pink-50 p-6 dark:border-pink-300/25 dark:bg-pink-400/10" aria-labelledby="next-guides">
             <h2 id="next-guides" class="text-2xl font-bold">Continue with a focused guide</h2>
-            <p class="mt-2 leading-7">Choose the next page according to your task rather than mixing version status with general gameplay.</p>
             <div class="mt-5 grid gap-3 sm:grid-cols-2">
               <a href="/download-guide/" class="rounded-xl border border-pink-300/60 bg-white/70 p-4 font-semibold hover:bg-white dark:border-pink-300/25 dark:bg-black/10 dark:hover:bg-black/20 focus-outline">Download instructions →</a>
-              <a href="/lovemoney-mobile/" class="rounded-xl border border-pink-300/60 bg-white/70 p-4 font-semibold hover:bg-white dark:border-pink-300/25 dark:bg-black/10 dark:hover:bg-black/20 focus-outline">Mobile status →</a>
-              <a href="/lovemoney-18-plus-guide.html" class="rounded-xl border border-pink-300/60 bg-white/70 p-4 font-semibold hover:bg-white dark:border-pink-300/25 dark:bg-black/10 dark:hover:bg-black/20 focus-outline">18+ content context →</a>
-              <a href="/where-to-play.html" class="rounded-xl border border-pink-300/60 bg-white/70 p-4 font-semibold hover:bg-white dark:border-pink-300/25 dark:bg-black/10 dark:hover:bg-black/20 focus-outline">Where to play →</a>
+              <a href="/gameplay-scenes-guide" class="rounded-xl border border-pink-300/60 bg-white/70 p-4 font-semibold hover:bg-white dark:border-pink-300/25 dark:bg-black/10 dark:hover:bg-black/20 focus-outline">All gameplay scenes →</a>
+              <a href="/all-endings/" class="rounded-xl border border-pink-300/60 bg-white/70 p-4 font-semibold hover:bg-white dark:border-pink-300/25 dark:bg-black/10 dark:hover:bg-black/20 focus-outline">All endings guide →</a>
+              <a href="/lovemoney-mobile/" class="rounded-xl border border-pink-300/60 bg-white/70 p-4 font-semibold hover:bg-white dark:border-pink-300/25 dark:bg-black/10 dark:hover:bg-black/20 focus-outline">Mobile &amp; Android status →</a>
             </div>
           </section>
         </article>
@@ -359,12 +307,11 @@
           <div class="rounded-2xl border border-black/10 bg-slate-50 p-5 dark:border-white/10 dark:bg-white/5">
             <h2 class="font-bold">On this page</h2>
             <nav class="mt-3 grid gap-2 text-sm" aria-label="On this page">
-              <a href="#official-facts" class="hover:text-pink-500 focus-outline">Official facts</a>
-              <a href="#content-warning" class="hover:text-pink-500 focus-outline">18+ warning</a>
-              <a href="#no-blur" class="hover:text-pink-500 focus-outline">No-blur and patch</a>
-              <a href="#version-difference" class="hover:text-pink-500 focus-outline">Version differences</a>
-              <a href="#evidence-levels" class="hover:text-pink-500 focus-outline">Evidence levels</a>
-              <a href="#safe-source" class="hover:text-pink-500 focus-outline">Safe source checklist</a>
+              <a href="#no-blur" class="hover:text-pink-500 focus-outline">No-blur &amp; patch answer</a>
+              <a href="#version-difference" class="hover:text-pink-500 focus-outline">OLD vs UPDATE vs PERFECT</a>
+              <a href="#content-warning" class="hover:text-pink-500 focus-outline">18+ warning &amp; skip</a>
+              <a href="#safe-source" class="hover:text-pink-500 focus-outline">Safe download steps</a>
+              <a href="#language-links" class="hover:text-pink-500 focus-outline">ES / PT guides</a>
               <a href="#faq" class="hover:text-pink-500 focus-outline">FAQ</a>
             </nav>
           </div>

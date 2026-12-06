@@ -36,8 +36,8 @@
   <link rel="icon" href="/favicon.ico">
 
   <!-- Tailwind CDN -->
-  <script>tailwind.config = { darkMode: 'class' };</script>
   <script src="https://cdn.tailwindcss.com/3.4.10"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
   
   <style>
     :root { color-scheme: light dark; }
@@ -81,7 +81,7 @@
         "name": "What is the release date for LoveMoney 2?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "As of April 2026, there is no finalized release date for LoveMoney 2 (Love Together). The only reliable source for updates is Buwu's official itch.io page."
+          "text": "As of December 2026, there is still no finalized release date or downloadable demo for LoveMoney 2 (working title Love Together). Only the original LoveMoney (OLD/UPDATE) and LoveMoney PERFECT are live on Buwu's itch.io profile."
         }
       },
       {
@@ -97,7 +97,7 @@
   </script>
 </head>
 
-<body class="bg-white text-slate-900 dark:bg-[#0B0B12] dark:text-[#EAEAF0] antialiased selection:bg-pink-500/30">
+<body data-format="other" class="bg-white text-slate-900 dark:bg-[#0B0B12] dark:text-[#EAEAF0] antialiased selection:bg-pink-500/30">
   <!-- Header -->
   <header class="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-white/70 bg-white/80 dark:supports-[backdrop-filter]:bg-black/40 dark:bg-black/60 border-b border-black/10 dark:border-white/10">
     <nav class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between" aria-label="Primary">
@@ -138,35 +138,63 @@
 
   <main id="content">
     <!-- Hero / Title Section -->
-    <section class="py-12 sm:py-20">
+    <section class="py-6 sm:py-16">
       <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div class="inline-flex items-center gap-2 px-3 py-1 mb-6 rounded-full bg-pink-100 dark:bg-pink-900/30 text-pink-800 dark:text-pink-300 font-semibold text-sm">
+        <div class="inline-flex items-center gap-2 px-3 py-1 mb-3 rounded-full bg-pink-100 dark:bg-pink-900/30 text-pink-800 dark:text-pink-300 font-semibold text-xs sm:text-sm">
           🔥 Trending Topic
         </div>
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-6">
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3">
           LoveMoney 2: Release Date, Sequel News & Everything We Know
         </h1>
-        <p class="text-lg text-slate-700 dark:text-white/80 leading-relaxed mb-8">
-          For fans who have unlocked all endings in the original 18+ visual novel, the most common question is: <em>will there be a LoveMoney 2?</em> The short answer is yes, but the details require some clarification so you don't fall victim to fake download scams.
+        <p class="text-base sm:text-lg text-slate-700 dark:text-white/80 leading-relaxed mb-3">
+          <strong>Direct status (checked December 6, 2026):</strong> Developer Buwu’s sequel—working title <strong><em>Love Together</em></strong>—is still in development with <strong>no release date and no official download</strong>. Most videos labeled “LoveMoney 2” or “LoveMoney 2.0” actually show the <strong>LoveMoney UPDATE</strong> build or the separate <strong>LoveMoney PERFECT</strong> spin-off.
         </p>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-white/60 mb-4">LoveMoney Game · Updated December 6, 2026 · Checked against buwu3.itch.io</p>
 
-        <!-- Dynamic Newsletter Callout -->
-        <div class="rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-pink-500 to-purple-600 outline-none focus-within:ring-2 focus-within:ring-white focus-within:ring-offset-2 focus-within:ring-offset-pink-500 text-white shadow-xl relative overflow-hidden group">
-          <div class="relative z-10">
-            <h2 class="text-2xl font-bold mb-2">Want to know when LoveMoney 2 drops?</h2>
-            <p class="text-pink-100 mb-6 max-w-xl">
-              Enter your email to get notified the second Buwu announces a demo, early access, or an official release date for the sequel. 
-            </p>
-            <form class="flex flex-col sm:flex-row gap-3 max-w-md" onsubmit="event.preventDefault(); alert('Subscribed to notifications!');">
-              <input type="email" required placeholder="Enter your email address" class="flex-1 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-pink-300" aria-label="Email address" />
-              <button type="submit" class="rounded-xl px-6 py-3 font-bold bg-white text-pink-600 hover:bg-pink-50 transition transform hover:-translate-y-0.5 shadow-sm">
-                Notify Me
-              </button>
-            </form>
-          </div>
-          <!-- Background decoration -->
-          <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-white/10 rounded-full blur-3xl group-hover:bg-white/20 transition duration-700 pointer-events-none"></div>
+        <!-- 4-Version Comparison Table -->
+        <h2 class="text-xl sm:text-2xl font-bold mb-3">LoveMoney Versions Compared (OLD vs UPDATE vs PERFECT vs Sequel)</h2>
+        <div class="overflow-x-auto rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-white/5 mb-6">
+          <table class="min-w-full text-left text-sm">
+            <thead class="bg-slate-100 dark:bg-white/10">
+              <tr>
+                <th scope="col" class="px-4 py-3 font-bold">Title / Build</th>
+                <th scope="col" class="px-4 py-3 font-bold">Release Status</th>
+                <th scope="col" class="px-4 py-3 font-bold">Platforms</th>
+                <th scope="col" class="px-4 py-3 font-bold">What It Actually Is</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-black/10 dark:divide-white/10">
+              <tr>
+                <th scope="row" class="px-4 py-3 font-semibold text-pink-700 dark:text-pink-300">LoveMoney UPDATE ("2.0")</th>
+                <td class="px-4 py-3">Released</td>
+                <td class="px-4 py-3">Windows, macOS</td>
+                <td class="px-4 py-3">Expanded original 18+ game with new story, extra mechanics, and secret password screen.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="px-4 py-3 font-semibold">LoveMoney OLD</th>
+                <td class="px-4 py-3">Released (legacy)</td>
+                <td class="px-4 py-3">Windows, macOS</td>
+                <td class="px-4 py-3">Initial build with bugs and unfinished features.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="px-4 py-3 font-semibold text-amber-700 dark:text-amber-300">LoveMoney PERFECT</th>
+                <td class="px-4 py-3">Released</td>
+                <td class="px-4 py-3">PC, Mac, Android</td>
+                <td class="px-4 py-3">Separate horror-comedy parody ("no sex"); only official Buwu release with a mobile package.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="px-4 py-3 font-semibold text-violet-700 dark:text-violet-300">LoveMoney 2 (Love Together)</th>
+                <td class="px-4 py-3">In development (TBA)</td>
+                <td class="px-4 py-3">Not announced</td>
+                <td class="px-4 py-3">True upcoming sequel announced by Buwu; no demo, APK, or release date yet.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+
+        <figure class="overflow-hidden rounded-2xl border border-black/10 bg-slate-50 dark:border-white/10 dark:bg-white/5">
+          <img src="/images/lovemoney-update-banner.webp" alt="Official LoveMoney UPDATE banner artwork by Buwu featuring Harvey Harvington" width="1200" height="766" class="w-full h-auto max-h-[min(70vh,640px)] object-contain mx-auto" loading="lazy" />
+        </figure>
       </div>
     </section>
 
@@ -192,7 +220,7 @@
           <h2 class="text-2xl sm:text-3xl font-bold mb-4">When is the LoveMoney 2 Release Date?</h2>
           <div class="prose prose-slate dark:prose-invert max-w-none text-slate-700 dark:text-white/80 leading-relaxed">
             <p>
-              As of <strong>September 21, 2026</strong>, the checked official announcement confirms that <em>Love Together</em> is in progress but does <strong>not provide a finalized release date</strong>. LoveMoney PERFECT is a separate released version and is not proof that the sequel has launched.
+              As of <strong>December 6, 2026</strong>, Buwu’s official itch.io profile lists only the original <em>LoveMoney</em> (OLD/UPDATE) and <em>LoveMoney PERFECT</em>—<em>Love Together</em> still has <strong>no finalized release date or demo</strong>. Do not mistake LoveMoney PERFECT or UPDATE ("2.0") videos for a launched sequel.
             </p>
             <div class="mt-6 p-5 rounded-xl bg-slate-50 dark:bg-white/5 border-l-4 border-pink-500 shadow-sm">
               <p class="text-sm font-semibold text-slate-900 dark:text-white">Where to check for updates:</p>

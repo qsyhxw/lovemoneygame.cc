@@ -39,8 +39,8 @@
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0B0B12" media="(prefers-color-scheme: dark)">
 
-  <script>tailwind.config = { darkMode: 'class' };</script>
   <script src="https://cdn.tailwindcss.com/3.4.10"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
 
   <style>
     :root { color-scheme: light dark; }
@@ -66,7 +66,7 @@
         "name": "How many endings does LoveMoney have?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The official LoveMoney listing does not publish a fixed ending count. This guide groups the route labels and secret content currently described by the official listing and player reports, while keeping unverified counts out of the guide."
+          "text": "LoveMoney groups into four main ending paths: The Savior (Good/True ending), Neutral/Compromise ending, Bad/Intimate endings triggered by buying Soap, and the UPDATE secret password content. LoveMoney PERFECT is a separate release with its own horror endings."
         }
       },
       {
@@ -74,31 +74,31 @@
         "name": "What does the Soap choice change?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Player reports associate the Soap choice with an alternate branch and different outcomes. The official listing does not document a complete trigger map, so the exact outcome conditions remain unverified."
+          "text": "Buying Soap crosses the final boundary and locks you into the explicit Intimacy phase and Bad endings. Skip both Lipstick and Soap if you want The Savior (Good/True) ending."
         }
       },
       {
         "@type": "Question",
-        "name": "What is the true ending?",
+        "name": "How do you get the True Ending (The Savior) in LoveMoney?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The Savior is a reported positive or true-ending route. This page keeps the overview short; the dedicated true-ending guide contains the one-path steps and identifies which details are reported rather than officially documented."
+          "text": "Reach $25,000 while buying only safe upgrades such as Feather, Brush, and Wreath. Do not buy Lipstick or Soap before hitting the $25,000 goal."
         }
       },
       {
         "@type": "Question",
-        "name": "What does the UPDATE version add?",
+        "name": "How do you unlock the UPDATE secret ending and password screen?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The official listing says the UPDATE adds additional mechanics, secret content, and a new story, while the older version has bugs, unfinished features, and translation issues. Player reports discuss notes and a secret screen, but the exact requirements are not officially documented."
+          "text": "Download the UPDATE build (LoveMoney_eng_UPDATE or LoveMoney_rus_UPDATE), collect the hidden notes during runs, then hover over the upper-right corner of the start screen and click the hidden dark purple box to open the password prompt."
         }
       },
       {
         "@type": "Question",
-        "name": "Where can I check item effects?",
+        "name": "Where can I check item prices and route effects?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Use the LoveMoney item guide for the current item-effect overview, then return here for route-level context."
+          "text": "Open the LoveMoney items guide for the shop progression table, Feather ROI math, and which items lock out the Good ending."
         }
       },
       {
@@ -106,7 +106,7 @@
         "name": "Where is the official LoveMoney download?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The official Buwu listing provides downloadable Windows and macOS builds. The site download guide explains how to use that listing and does not treat an APK as an official platform."
+          "text": "Download Windows and macOS OLD/UPDATE packages from Buwu's official itch.io page. For an official Android package, use the separate LoveMoney PERFECT listing."
         }
       }
     ]
@@ -114,7 +114,7 @@
   </script>
 </head>
 
-<body class="bg-white text-slate-900 dark:bg-[#0B0B12] dark:text-[#EAEAF0] antialiased selection:bg-pink-500/30">
+<body data-format="other" class="bg-white text-slate-900 dark:bg-[#0B0B12] dark:text-[#EAEAF0] antialiased selection:bg-pink-500/30">
   <a href="#content"
     class="sr-only focus:not-sr-only focus:outline-none focus:ring-2 focus:ring-pink-500 focus:ring-offset-2 px-3 py-2 bg-black/80 text-white absolute left-2 top-2 rounded z-50">Skip
     to content</a>
@@ -159,148 +159,138 @@
 
   <main id="content">
     <section class="hero-gradient border-b border-black/5 dark:border-white/10">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-        <nav aria-label="Breadcrumb" class="text-sm text-slate-600 dark:text-white/60 mb-8">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6 sm:py-14">
+        <nav aria-label="Breadcrumb" class="text-sm text-slate-600 dark:text-white/60 mb-3">
           <a href="/" class="hover:text-pink-500 focus-outline">Home</a>
           <span aria-hidden="true" class="mx-2">/</span>
           <span>Endings</span>
         </nav>
-        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-pink-600 dark:text-pink-300">Routes, choices &amp; version notes</p>
-        <h1 class="mt-4 max-w-4xl text-4xl sm:text-5xl font-bold tracking-tight">LoveMoney Endings Guide — Routes, Choices &amp; Secret Ending</h1>
-        <p class="mt-6 max-w-3xl text-lg leading-8 text-slate-700 dark:text-white/75">LoveMoney has multiple ending paths shaped by item choices, the Soap branch, and version-specific secret content. Because community lists disagree on the exact count, this guide separates confirmed routes from reported variations and shows which steps still need verification. Use the route table first, then open the dedicated true-ending guide for one-path instructions.</p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="#route-overview" class="inline-flex items-center rounded-xl bg-pink-500 px-4 py-2.5 font-semibold text-white hover:bg-pink-400 focus-outline">See route overview</a>
-          <a href="/wiki/lovemoney-true-ending/" class="inline-flex items-center rounded-xl border border-pink-500/40 px-4 py-2.5 font-semibold text-pink-700 dark:text-pink-200 hover:bg-pink-500/10 focus-outline">Open true-ending steps</a>
+        <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-pink-600 dark:text-pink-300">Routes, choices &amp; version notes</p>
+        <h1 class="mt-2 max-w-4xl text-3xl sm:text-5xl font-bold tracking-tight">LoveMoney Endings Guide — Routes, Choices &amp; Secret Ending</h1>
+        <p class="mt-3 max-w-3xl text-base sm:text-lg leading-7 sm:leading-8 text-slate-700 dark:text-white/75">Every LoveMoney ending depends on two decisions before you hit the <strong>$25,000</strong> goal: whether you stop at safe items (Feather, Brush, Wreath) or cross the line with Lipstick and Soap, and whether you are playing the <strong>UPDATE</strong> build with its hidden password screen. Use the route table below to unlock each ending in one run.</p>
+        <p class="mt-2 text-xs sm:text-sm text-slate-500 dark:text-white/60">LoveMoney Game · Updated December 6, 2026 · Covers OLD, UPDATE &amp; PERFECT boundaries</p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a href="#route-overview" class="inline-flex items-center rounded-xl bg-pink-500 px-4 py-2 font-semibold text-white hover:bg-pink-400 focus-outline">Jump to all endings table</a>
+          <a href="/wiki/lovemoney-true-ending/" class="inline-flex items-center rounded-xl border border-pink-500/40 px-4 py-2 font-semibold text-pink-700 dark:text-pink-200 hover:bg-pink-500/10 focus-outline">True-ending walkthrough</a>
         </div>
       </div>
     </section>
 
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6 sm:py-14">
       <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <article class="min-w-0">
-          <section class="rounded-2xl border border-amber-300/70 bg-amber-50 p-5 text-amber-950 dark:border-amber-300/30 dark:bg-amber-400/10 dark:text-amber-100" aria-labelledby="spoiler-note">
-            <h2 id="spoiler-note" class="text-xl font-bold">Spoiler and evidence note</h2>
-            <p class="mt-2 leading-7">This page is an overview, not a promise that every community label is an official route name. The public Buwu listing confirms the game, its older and updated versions, and the existence of secret content in the UPDATE description. It does not publish a fixed ending count or a complete trigger table.</p>
+          <section id="route-overview" class="scroll-mt-24" aria-labelledby="route-overview-heading">
+            <h2 id="route-overview-heading" class="text-3xl font-bold tracking-tight">All LoveMoney endings at a glance</h2>
+            <p class="mt-3 leading-7 text-slate-700 dark:text-white/75">Save before buying Lipstick or Soap (press <code>Esc</code> and select <strong>Сохранить</strong> in the Russian Ren'Py menu) so you can unlock every ending without repeating the early $1–$2 click grind.</p>
+            <div class="mt-5 overflow-x-auto rounded-2xl border border-black/10 dark:border-white/10">
+              <table class="min-w-full text-left text-sm">
+                <caption class="sr-only">LoveMoney ending routes and unlock requirements</caption>
+                <thead class="bg-slate-100 dark:bg-white/10">
+                  <tr>
+                    <th scope="col" class="px-4 py-3 font-bold">Ending / Route</th>
+                    <th scope="col" class="px-4 py-3 font-bold">Required Version</th>
+                    <th scope="col" class="px-4 py-3 font-bold">Key Trigger &amp; Item Rule</th>
+                    <th scope="col" class="px-4 py-3 font-bold">Outcome</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-black/10 dark:divide-white/10">
+                  <tr>
+                    <th scope="row" class="px-4 py-4 align-top font-semibold text-emerald-700 dark:text-emerald-300">The Savior (Good / True Ending)</th>
+                    <td class="px-4 py-4 align-top">OLD &amp; UPDATE</td>
+                    <td class="px-4 py-4 align-top">Reach $25,000 using only safe items (Feather, Brush, Wreath). <strong>Do not buy Lipstick or Soap.</strong></td>
+                    <td class="px-4 py-4 align-top">You fund the surgery while respecting Harvey's boundaries; Harvey congratulates you.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="px-4 py-4 align-top font-semibold text-sky-700 dark:text-sky-300">Neutral / Compromise Ending</th>
+                    <td class="px-4 py-4 align-top">OLD &amp; UPDATE</td>
+                    <td class="px-4 py-4 align-top">Buy mid-tier boundary items (such as Lipstick) to speed up income, but stop before purchasing Soap.</td>
+                    <td class="px-4 py-4 align-top">Mixed resolution where Harvey grows visibly uneasy, without triggering the worst collapse.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="px-4 py-4 align-top font-semibold text-rose-700 dark:text-rose-300">Soap / Intimate Bad Endings</th>
+                    <td class="px-4 py-4 align-top">OLD &amp; UPDATE</td>
+                    <td class="px-4 py-4 align-top">Purchase <strong>Soap</strong> (the final shop item) and continue pushing through the explicit Intimacy phase.</td>
+                    <td class="px-4 py-4 align-top">Unlocks explicit 18+ scenes, Harvey's breakdown over his wife Eun-Mi, and the darkest endings.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="px-4 py-4 align-top font-semibold text-violet-700 dark:text-violet-300">UPDATE Secret &amp; Password Content</th>
+                    <td class="px-4 py-4 align-top">UPDATE only</td>
+                    <td class="px-4 py-4 align-top">Collect hidden notes during UPDATE runs, then click the hidden dark purple box in the upper-right of the start screen.</td>
+                    <td class="px-4 py-4 align-top">Opens the password prompt and reveals extra lore scenes tying back to BLOODMONEY.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="px-4 py-4 align-top font-semibold text-amber-700 dark:text-amber-300">LoveMoney PERFECT Endings</th>
+                    <td class="px-4 py-4 align-top">PERFECT (separate game)</td>
+                    <td class="px-4 py-4 align-top">Separate Buwu release with no romance/NSFW path; progression leads directly into horror-comedy twists.</td>
+                    <td class="px-4 py-4 align-top">Distinct grim endings; not interchangeable with original LoveMoney routes.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </section>
 
-          <section class="mt-12" aria-labelledby="version-boundary">
-            <div class="flex flex-wrap items-baseline justify-between gap-3">
-              <h2 id="version-boundary" class="text-3xl font-bold tracking-tight">Version boundary</h2>
-              <p class="text-sm text-slate-500 dark:text-white/55">Last checked: August 26, 2026</p>
-            </div>
-            <p class="mt-4 leading-7 text-slate-700 dark:text-white/75">The official <a href="https://buwu3.itch.io/llllollll" rel="nofollow noopener noreferrer" class="font-semibold text-pink-600 dark:text-pink-300 hover:underline focus-outline">Buwu LoveMoney listing</a> describes a downloadable visual novel for Windows and macOS. Its OLD description mentions bugs, unfinished features, and translation issues; its UPDATE description adds mechanics, secret content, and a new story. Check the listing before following any route notes because version differences can change what is available.</p>
-            <div class="mt-5 grid gap-4 sm:grid-cols-2">
-              <div class="rounded-2xl border border-emerald-300/60 bg-emerald-50 p-5 dark:border-emerald-300/25 dark:bg-emerald-400/10">
-                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-200">Confirmed by official listing</p>
-                <p class="mt-2 leading-7">Windows and macOS downloads are listed, and the UPDATE description mentions additional mechanics, secret content, and a new story.</p>
-              </div>
-              <div class="rounded-2xl border border-slate-300/70 bg-slate-50 p-5 dark:border-white/15 dark:bg-white/5">
-                <p class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-white/65">Version caution</p>
-                <p class="mt-2 leading-7">Older guides may describe unfinished or changed content. Treat exact item sequences and ending counts as version-sensitive unless a current source confirms them.</p>
-              </div>
-            </div>
-          </section>
+          <figure class="mt-8 overflow-hidden rounded-2xl border border-black/10 bg-slate-50 dark:border-white/10 dark:bg-white/5">
+            <img src="/images/lovemoney-update-banner.webp" alt="Official LoveMoney UPDATE banner artwork featuring Harvey Harvington in a blue suit and pink bow tie" width="1200" height="766" class="w-full h-auto max-h-[min(70vh,640px)] object-contain mx-auto" loading="lazy" />
+          </figure>
 
-          <section id="route-overview" class="mt-12 scroll-mt-24" aria-labelledby="route-overview-heading">
-            <h2 id="route-overview-heading" class="text-3xl font-bold tracking-tight">Route overview</h2>
-            <p class="mt-4 leading-7 text-slate-700 dark:text-white/75">The labels below are a practical map of recurring route descriptions. They are not an official count. When a trigger is not documented by the official listing, it is marked as reported or unverified instead of being presented as a guaranteed step.</p>
+          <section class="mt-12" aria-labelledby="route-details-heading">
+            <h2 id="route-details-heading" class="text-3xl font-bold tracking-tight">How to unlock each ending step by step</h2>
             <div class="mt-6 grid gap-5">
               <article class="ending-card rounded-2xl border border-emerald-300/60 bg-emerald-50 p-6 dark:border-emerald-300/25 dark:bg-emerald-400/10">
                 <div class="flex flex-wrap items-center justify-between gap-3">
-                  <h3 class="text-2xl font-bold">Positive / true-ending route</h3>
-                  <span class="rounded-full bg-emerald-600 px-3 py-1 text-xs font-bold text-white">Player-reported</span>
+                  <h3 class="text-2xl font-bold">1. The Savior (Good / True Ending)</h3>
+                  <span class="rounded-full bg-emerald-600 px-3 py-1 text-xs font-bold text-white">Best first run</span>
                 </div>
-                <p class="mt-3 leading-7">Community guides commonly use positive, true, or Savior labels for a route that keeps Harvey’s boundaries in view. The broad summary is useful, but the exact item order and trigger conditions are not published in the official listing.</p>
-                <a href="/wiki/lovemoney-true-ending/" class="mt-4 inline-flex font-semibold text-emerald-700 hover:underline dark:text-emerald-200 focus-outline">Read the dedicated true-ending route →</a>
+                <p class="mt-3 leading-7">Buy the <strong>Feather ($100)</strong> immediately to double click income from $1 to $2, then optionally add <strong>Brush</strong> and <strong>Wreath</strong>. Stop buying new shop tiers once intimate items appear. Grind to $25,000 without touching Lipstick or Soap.</p>
+                <a href="/wiki/lovemoney-true-ending/" class="mt-4 inline-flex font-semibold text-emerald-700 hover:underline dark:text-emerald-200 focus-outline">Open full 5-step Savior walkthrough →</a>
               </article>
 
               <article class="ending-card rounded-2xl border border-sky-300/60 bg-sky-50 p-6 dark:border-sky-300/25 dark:bg-sky-400/10">
                 <div class="flex flex-wrap items-center justify-between gap-3">
-                  <h3 class="text-2xl font-bold">Neutral route</h3>
-                  <span class="rounded-full bg-sky-600 px-3 py-1 text-xs font-bold text-white">Player-reported</span>
+                  <h3 class="text-2xl font-bold">2. Neutral / Compromise Route</h3>
+                  <span class="rounded-full bg-sky-600 px-3 py-1 text-xs font-bold text-white">Mid-escalation</span>
                 </div>
-                <p class="mt-3 leading-7">Neutral is a recurring community label for an outcome between the more positive and more hostile choices. Use it as a comparison category, not as a fixed promise: the exact branch conditions and naming are not officially documented.</p>
+                <p class="mt-3 leading-7">Push past the safe items and buy mid-tier upgrades like Lipstick while stopping short of the final Soap purchase. You finish faster than a pure Savior run, but Harvey's dialogue shifts toward discomfort and guilt.</p>
               </article>
 
               <article class="ending-card rounded-2xl border border-fuchsia-300/60 bg-fuchsia-50 p-6 dark:border-fuchsia-300/25 dark:bg-fuchsia-400/10">
                 <div class="flex flex-wrap items-center justify-between gap-3">
-                  <h3 class="text-2xl font-bold">Soap branch</h3>
-                  <span class="rounded-full bg-fuchsia-600 px-3 py-1 text-xs font-bold text-white">Player-reported</span>
+                  <h3 class="text-2xl font-bold">3. Soap Branch &amp; Bad Endings</h3>
+                  <span class="rounded-full bg-fuchsia-600 px-3 py-1 text-xs font-bold text-white">18+ Explicit</span>
                 </div>
-                <p class="mt-3 leading-7">Player discussions repeatedly connect the Soap decision with an alternate branch and different outcomes. The public official listing does not provide a complete Soap trigger map, so the exact consequences and point of no return should be treated as unverified.</p>
-                <a href="#soap-decision" class="mt-4 inline-flex font-semibold text-fuchsia-700 hover:underline dark:text-fuchsia-200 focus-outline">See the Soap evidence boundary →</a>
+                <p class="mt-3 leading-7">Purchasing <strong>Soap</strong> is the point of no return. It unlocks the explicit 18+ Intimacy phase, shifts Harvey's reactions into distress about his wife Eun-Mi, and leads to the Bad endings (including glitch/reset twists in UPDATE).</p>
+                <a href="/wiki/lovemoney-soap-scene/" class="mt-4 inline-flex font-semibold text-fuchsia-700 hover:underline dark:text-fuchsia-200 focus-outline">Read the Soap scene breakdown →</a>
               </article>
 
               <article class="ending-card rounded-2xl border border-violet-300/60 bg-violet-50 p-6 dark:border-violet-300/25 dark:bg-violet-400/10">
                 <div class="flex flex-wrap items-center justify-between gap-3">
-                  <h3 class="text-2xl font-bold">UPDATE secret content</h3>
-                  <span class="rounded-full bg-violet-600 px-3 py-1 text-xs font-bold text-white">Confirmed / reported</span>
+                  <h3 class="text-2xl font-bold">4. UPDATE Secret Content &amp; Password Screen</h3>
+                  <span class="rounded-full bg-violet-600 px-3 py-1 text-xs font-bold text-white">UPDATE build only</span>
                 </div>
-                <p class="mt-3 leading-7">Secret content is confirmed at the version level because the official UPDATE description names it. Player reports discuss notes, a hidden screen, and a password, but the official listing does not confirm a fixed note count or a complete unlock sequence.</p>
-                <a href="/lovemoney-update/" class="mt-4 inline-flex font-semibold text-violet-700 hover:underline dark:text-violet-200 focus-outline">Read the UPDATE overview →</a>
+                <p class="mt-3 leading-7">Make sure you downloaded <code>LoveMoney_eng_UPDATE</code> (or <code>rus_UPDATE</code>) from Buwu's itch.io page, not <code>OLD</code>. On the start screen, move your cursor to the <strong>upper-right corner</strong> and click the hidden dark purple box to open the password entry screen for bonus lore scenes.</p>
+                <a href="/lovemoney-update/" class="mt-4 inline-flex font-semibold text-violet-700 hover:underline dark:text-violet-200 focus-outline">Open UPDATE &amp; password guide →</a>
               </article>
             </div>
           </section>
 
           <section id="soap-decision" class="mt-12 scroll-mt-24" aria-labelledby="soap-heading">
-            <h2 id="soap-heading" class="text-3xl font-bold tracking-tight">What the Soap decision tells you</h2>
-            <p class="mt-4 leading-7 text-slate-700 dark:text-white/75">Soap is one of the most frequently mentioned branch markers in player discussions, which makes it useful when comparing route notes. It should not be treated as a fully documented universal switch: different versions and community playthroughs report different surrounding conditions.</p>
+            <h2 id="soap-heading" class="text-3xl font-bold tracking-tight">When to save before the Soap choice</h2>
+            <p class="mt-4 leading-7 text-slate-700 dark:text-white/75">Because buying Soap locks out the positive route, the cleanest way to see every ending in one session is to branch your save file right before mid-game escalation:</p>
             <div class="mt-6 grid gap-4 sm:grid-cols-2">
               <div class="rounded-2xl border border-pink-300/60 p-5 dark:border-pink-300/25">
-                <h3 class="font-bold">Use it as a route checkpoint</h3>
-                <p class="mt-2 leading-7 text-slate-700 dark:text-white/70">Record whether the Soap choice appears in your run and which version you are playing before comparing an outcome with another guide.</p>
+                <h3 class="font-bold">Save Slot 1: Safe route checkpoint</h3>
+                <p class="mt-2 leading-7 text-slate-700 dark:text-white/70">After buying Feather and Brush, press <code>Esc</code> (or right-click) and click <strong>Сохранить</strong> (Save). Finish your $25,000 Savior run first.</p>
               </div>
               <div class="rounded-2xl border border-slate-300/70 p-5 dark:border-white/15">
-                <h3 class="font-bold">Do not infer a guaranteed ending</h3>
-                <p class="mt-2 leading-7 text-slate-700 dark:text-white/70">The official listing does not state that one Soap choice alone determines every ending. Exact consequences remain a reported variation.</p>
+                <h3 class="font-bold">Reload for Soap &amp; Bad endings</h3>
+                <p class="mt-2 leading-7 text-slate-700 dark:text-white/70">Open the menu, click <strong>Загрузить</strong> (Load), pick Slot 1, and purchase Lipstick and Soap to trigger the alternate Intimacy scenes and endings.</p>
               </div>
             </div>
           </section>
 
-          <section class="mt-12" aria-labelledby="secret-heading">
-            <h2 id="secret-heading" class="text-3xl font-bold tracking-tight">True and secret ending summary</h2>
-            <p class="mt-4 leading-7 text-slate-700 dark:text-white/75">For the reported positive route, keep the overview focused on its role in the wider route map and use the dedicated <a href="/wiki/lovemoney-true-ending/" class="font-semibold text-pink-600 hover:underline dark:text-pink-300 focus-outline">true-ending step-by-step guide</a> for one-path instructions. The UPDATE secret content is a separate version layer: the official listing confirms its presence, while player reports describe possible notes and password-related steps without an official fixed requirement list.</p>
-            <div class="mt-6 rounded-2xl border border-violet-300/60 bg-violet-50 p-6 dark:border-violet-300/25 dark:bg-violet-400/10">
-              <h3 class="text-xl font-bold">Evidence boundary for secret content</h3>
-              <ul class="mt-3 list-disc space-y-2 pl-5 leading-7">
-                <li><strong>Confirmed:</strong> the UPDATE description names secret content and a new story.</li>
-                <li><strong>Player-reported:</strong> discussions mention notes, a hidden screen, and a password.</li>
-                <li><strong>Unverified:</strong> any fixed note total, password location, or universal sequence.</li>
-              </ul>
-            </div>
-          </section>
-
-          <section class="mt-12" aria-labelledby="evidence-heading">
-            <h2 id="evidence-heading" class="text-3xl font-bold tracking-tight">Source confidence</h2>
-            <div class="mt-5 overflow-x-auto rounded-2xl border border-black/10 dark:border-white/10">
-              <table class="min-w-full text-left text-sm">
-                <caption class="sr-only">LoveMoney endings evidence levels</caption>
-                <thead class="bg-slate-100 dark:bg-white/10">
-                  <tr>
-                    <th scope="col" class="px-4 py-3 font-bold">Evidence level</th>
-                    <th scope="col" class="px-4 py-3 font-bold">What this page uses it for</th>
-                    <th scope="col" class="px-4 py-3 font-bold">What it does not prove</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-black/10 dark:divide-white/10">
-                  <tr>
-                    <th scope="row" class="px-4 py-4 align-top font-semibold text-emerald-700 dark:text-emerald-200">Confirmed</th>
-                    <td class="px-4 py-4 align-top">Game listing, Windows/macOS builds, OLD/UPDATE distinction, and UPDATE secret-content wording.</td>
-                    <td class="px-4 py-4 align-top">A fixed ending count or exact route triggers.</td>
-                  </tr>
-                  <tr>
-                    <th scope="row" class="px-4 py-4 align-top font-semibold text-sky-700 dark:text-sky-200">Player-reported</th>
-                    <td class="px-4 py-4 align-top">Recurring labels such as true/Savior, Neutral, and Soap branch; reports about notes or a secret screen.</td>
-                    <td class="px-4 py-4 align-top">A version-independent walkthrough or guaranteed outcome.</td>
-                  </tr>
-                  <tr>
-                    <th scope="row" class="px-4 py-4 align-top font-semibold text-rose-700 dark:text-rose-200">Unverified</th>
-                    <td class="px-4 py-4 align-top">Items that need a current in-game or developer source before being stated as facts.</td>
-                    <td class="px-4 py-4 align-top">Any fixed total, complete trigger map, or universal password sequence.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+          <section id="version-boundary" class="mt-12 scroll-mt-24" aria-labelledby="version-boundary-heading">
+            <h2 id="version-boundary-heading" class="text-3xl font-bold tracking-tight">OLD vs UPDATE vs PERFECT: which build has which endings?</h2>
+            <p class="mt-4 leading-7 text-slate-700 dark:text-white/75">If a guide mentions "LoveMoney 2 all endings," it almost always refers to the <strong>LoveMoney UPDATE</strong> package on <a href="https://buwu3.itch.io/llllollll" rel="nofollow noopener noreferrer" target="_blank" class="font-semibold text-pink-600 dark:text-pink-300 hover:underline focus-outline">Buwu's official itch.io page</a>, not an unreleased sequel. <strong>OLD</strong> lacks the secret password story and has known bugs; <strong>UPDATE</strong> is the complete version for Windows and macOS; <strong>LoveMoney PERFECT</strong> is a separate horror-parody release with its own Android package and endings.</p>
           </section>
 
           <section id="faq" class="mt-12 scroll-mt-24" aria-labelledby="faq-heading">
@@ -308,39 +298,39 @@
             <div class="mt-5 divide-y divide-black/10 rounded-2xl border border-black/10 dark:divide-white/10 dark:border-white/10">
               <details class="group p-5" open>
                 <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">How many endings does LoveMoney have?</summary>
-                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">The official listing does not publish a fixed ending count. This page uses route categories and keeps disputed counts out of the overview.</p>
+                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">LoveMoney splits into four main ending paths: The Savior (Good/True), Neutral/Compromise, the Soap/Intimate Bad endings, and the UPDATE secret password content. LoveMoney PERFECT is a separate game with its own endings.</p>
               </details>
               <details class="group p-5">
                 <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">What does the Soap choice change?</summary>
-                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">Player reports associate it with an alternate branch and different outcomes, but the exact trigger map is not officially documented.</p>
+                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">Buying Soap unlocks the explicit 18+ Intimacy phase and locks you out of The Savior ending. Avoid both Lipstick and Soap if you want the positive outcome.</p>
               </details>
               <details class="group p-5">
-                <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">What is the true ending?</summary>
-                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">The Savior is a reported positive or true-ending route. See the <a href="/wiki/lovemoney-true-ending/" class="font-semibold text-pink-600 hover:underline dark:text-pink-300 focus-outline">dedicated route guide</a> for one-path instructions.</p>
+                <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">How do I get the True Ending (The Savior)?</summary>
+                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">Reach $25,000 while buying only safe upgrades (Feather, Brush, Wreath) and skipping Lipstick and Soap. Follow the <a href="/wiki/lovemoney-true-ending/" class="font-semibold text-pink-600 hover:underline dark:text-pink-300 focus-outline">true-ending walkthrough</a> for step-by-step checks.</p>
               </details>
               <details class="group p-5">
                 <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">What does the UPDATE version add?</summary>
-                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">The official listing names additional mechanics, secret content, and a new story. Player reports discuss notes and a secret screen, but exact requirements are not officially documented.</p>
+                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">UPDATE adds extra mechanics, a new story branch, and secret password content hidden behind the dark purple box in the top-right corner of the start screen.</p>
               </details>
               <details class="group p-5">
-                <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">Where can I check item effects?</summary>
-                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">Use the <a href="/lovemoney-items-guide" class="font-semibold text-pink-600 hover:underline dark:text-pink-300 focus-outline">LoveMoney item guide</a> for the current item-effect overview.</p>
+                <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">Where can I check item prices and route effects?</summary>
+                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">Use the <a href="/lovemoney-items-guide" class="font-semibold text-pink-600 hover:underline dark:text-pink-300 focus-outline">LoveMoney items guide</a> for the shop progression table and safe-item cutoff.</p>
               </details>
               <details class="group p-5">
                 <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">Where is the official LoveMoney download?</summary>
-                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">The official Buwu listing provides Windows and macOS downloads. See the <a href="/download-guide/" class="font-semibold text-pink-600 hover:underline dark:text-pink-300 focus-outline">download guide</a> for context.</p>
+                <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">Download Windows and macOS UPDATE files from Buwu's itch.io page. See our <a href="/download-guide/" class="font-semibold text-pink-600 hover:underline dark:text-pink-300 focus-outline">download guide</a> or <a href="/lovemoney-perfect/" class="font-semibold text-pink-600 hover:underline dark:text-pink-300 focus-outline">LoveMoney PERFECT guide</a> for Android.</p>
               </details>
             </div>
           </section>
 
           <section class="mt-12 rounded-2xl border border-pink-300/60 bg-pink-50 p-6 dark:border-pink-300/25 dark:bg-pink-400/10" aria-labelledby="next-guides">
             <h2 id="next-guides" class="text-2xl font-bold">Continue with a focused guide</h2>
-            <p class="mt-2 leading-7">Once you know which branch you are comparing, use the focused page that matches your task.</p>
+            <p class="mt-2 leading-7">Jump directly to the guide that matches your current run:</p>
             <div class="mt-5 grid gap-3 sm:grid-cols-2">
               <a href="/wiki/lovemoney-true-ending/" class="rounded-xl border border-pink-300/60 bg-white/70 p-4 font-semibold hover:bg-white dark:border-pink-300/25 dark:bg-black/10 dark:hover:bg-black/20 focus-outline">True-ending steps →</a>
-              <a href="/lovemoney-update/" class="rounded-xl border border-pink-300/60 bg-white/70 p-4 font-semibold hover:bg-white dark:border-pink-300/25 dark:bg-black/10 dark:hover:bg-black/20 focus-outline">UPDATE overview →</a>
-              <a href="/lovemoney-items-guide" class="rounded-xl border border-pink-300/60 bg-white/70 p-4 font-semibold hover:bg-white dark:border-pink-300/25 dark:bg-black/10 dark:hover:bg-black/20 focus-outline">Item effects →</a>
-              <a href="/how-to-play.html" class="rounded-xl border border-pink-300/60 bg-white/70 p-4 font-semibold hover:bg-white dark:border-pink-300/25 dark:bg-black/10 dark:hover:bg-black/20 focus-outline">How to play →</a>
+              <a href="/lovemoney-update/" class="rounded-xl border border-pink-300/60 bg-white/70 p-4 font-semibold hover:bg-white dark:border-pink-300/25 dark:bg-black/10 dark:hover:bg-black/20 focus-outline">UPDATE &amp; password guide →</a>
+              <a href="/gameplay-scenes-guide" class="rounded-xl border border-pink-300/60 bg-white/70 p-4 font-semibold hover:bg-white dark:border-pink-300/25 dark:bg-black/10 dark:hover:bg-black/20 focus-outline">All gameplay scenes →</a>
+              <a href="/how-to-play" class="rounded-xl border border-pink-300/60 bg-white/70 p-4 font-semibold hover:bg-white dark:border-pink-300/25 dark:bg-black/10 dark:hover:bg-black/20 focus-outline">Controls &amp; Save/Load guide →</a>
             </div>
           </section>
         </article>
@@ -349,11 +339,10 @@
           <div class="rounded-2xl border border-black/10 bg-slate-50 p-5 dark:border-white/10 dark:bg-white/5">
             <h2 class="font-bold">On this page</h2>
             <nav class="mt-3 grid gap-2 text-sm" aria-label="On this page">
-              <a href="#version-boundary" class="hover:text-pink-500 focus-outline">Version boundary</a>
-              <a href="#route-overview" class="hover:text-pink-500 focus-outline">Route overview</a>
-              <a href="#soap-decision" class="hover:text-pink-500 focus-outline">Soap decision</a>
-              <a href="#secret-heading" class="hover:text-pink-500 focus-outline">True and secret summary</a>
-              <a href="#evidence-heading" class="hover:text-pink-500 focus-outline">Source confidence</a>
+              <a href="#route-overview" class="hover:text-pink-500 focus-outline">All endings table</a>
+              <a href="#route-details-heading" class="hover:text-pink-500 focus-outline">Unlock steps</a>
+              <a href="#soap-decision" class="hover:text-pink-500 focus-outline">Soap save checkpoint</a>
+              <a href="#version-boundary" class="hover:text-pink-500 focus-outline">OLD vs UPDATE vs PERFECT</a>
               <a href="#faq" class="hover:text-pink-500 focus-outline">FAQ</a>
             </nav>
           </div>

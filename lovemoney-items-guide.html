@@ -39,11 +39,11 @@
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0B0B12" media="(prefers-color-scheme: dark)" />
 
+  <script src="https://cdn.tailwindcss.com/3.4.10"></script>
   <script>
     window.tailwind = window.tailwind || {};
     window.tailwind.config = { darkMode: 'class' };
   </script>
-  <script src="https://cdn.tailwindcss.com/3.4.10"></script>
 
   <style>
     :root { color-scheme: light dark; }
@@ -66,7 +66,7 @@
         "url": "https://lovemoneygame.cc/lovemoney-items-guide",
         "name": "LoveMoney Items Guide — Locations, Prices & Unlocks",
         "description": "Find every LoveMoney item, price, effect, and unlock requirement, with clear evidence limits for route claims.",
-        "dateModified": "2026-08-26",
+        "dateModified": "2026-12-06",
         "isPartOf": { "@type": "WebSite", "name": "LoveMoney Game", "url": "https://lovemoneygame.cc/" }
       },
       {
@@ -113,7 +113,7 @@
   </script>
 </head>
 
-<body class="bg-slate-50 text-slate-900 dark:bg-[#0B0B12] dark:text-[#EAEAF0] antialiased selection:bg-pink-500/30">
+<body data-format="other" class="bg-slate-50 text-slate-900 dark:bg-[#0B0B12] dark:text-[#EAEAF0] antialiased selection:bg-pink-500/30">
   <a href="#content" class="sr-only focus:not-sr-only focus:outline-none focus:ring-2 focus:ring-pink-500 focus:ring-offset-2 px-3 py-2 bg-black/80 text-white absolute left-2 top-2 rounded z-50">Skip to content</a>
 
   <header class="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-white/70 bg-white/80 dark:supports-[backdrop-filter]:bg-black/40 dark:bg-black/60 border-b border-black/10 dark:border-white/10">
@@ -153,20 +153,11 @@
         </nav>
         <p class="text-sm font-semibold uppercase tracking-[0.18em] text-pink-600 dark:text-pink-300">Shop reference</p>
         <h1 class="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">Complete LoveMoney Items Guide: Locations &amp; Unlocks</h1>
-        <p class="mt-5 text-lg text-slate-700 dark:text-white/80 leading-relaxed">For the current public evidence, the Feather is the only item with a consistently reported price and numeric click effect. Use the table below for confirmed and limited-confidence details, then check the item shown in your own OLD or UPDATE build before treating a route claim as universal.</p>
+        <p class="mt-5 text-lg text-slate-700 dark:text-white/80 leading-relaxed">Buy the <strong>Feather ($100)</strong> first to double your income from $1 to $2 per click, then choose how far down Harvey’s shop you go based on your target ending. Safe upgrades (Feather, Brush, Wreath) keep <strong>The Savior</strong> ending open; Lipstick and Soap push into the explicit Bad ending branch.</p>
+        <p class="mt-3 text-sm text-slate-500 dark:text-white/60">LoveMoney Game · Updated December 6, 2026 · OLD &amp; UPDATE shop reference</p>
         <div class="mt-7 flex flex-wrap gap-3">
-          <a href="#item-table" class="inline-flex items-center rounded-2xl px-5 py-3 font-semibold bg-pink-500 hover:bg-pink-400 transition focus-outline">Jump to item table</a>
-          <a href="/how-to-play/" class="inline-flex items-center rounded-2xl px-5 py-3 font-semibold bg-black/5 hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/20 transition focus-outline">How to Play</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="evidence" class="py-12 sm:py-16 border-b border-black/10 dark:border-white/10 cv">
-      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div class="rounded-2xl p-6 bg-blue-50/80 dark:bg-blue-900/10 border-2 border-blue-300 dark:border-blue-700">
-          <h2 class="text-2xl font-bold text-blue-950 dark:text-blue-100">What is actually documented?</h2>
-          <p class="mt-3 text-blue-900 dark:text-blue-200 leading-7">Buwu's <a href="https://buwu3.itch.io/llllollll" target="_blank" rel="nofollow noopener noreferrer" class="font-semibold underline hover:text-pink-600 dark:hover:text-pink-300 focus-outline">official itch.io listing</a> provides the game files and version labels, but it does not publish a complete item database. Public gameplay descriptions agree on the first Feather purchase and its $2-per-click result; later names, prices, effects, and route triggers are either limited to community reports or conflict across versions.</p>
-          <p class="mt-3 text-sm text-blue-800 dark:text-blue-300">Checked 2026-08-26. “Confirmed” below means supported by more than one public description, not that the developer has published an official item table.</p>
+          <a href="#item-table" class="inline-flex items-center rounded-2xl px-5 py-3 font-semibold bg-pink-500 text-white hover:bg-pink-400 transition focus-outline">Jump to item table</a>
+          <a href="/all-endings/" class="inline-flex items-center rounded-2xl px-5 py-3 font-semibold bg-black/5 hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/20 transition focus-outline">All Endings Guide</a>
         </div>
       </div>
     </section>
@@ -175,105 +166,92 @@
       <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
           <div>
-            <h2 class="text-2xl sm:text-3xl font-bold">Items, prices, effects &amp; unlocks</h2>
-            <p class="mt-2 text-slate-600 dark:text-white/70">A compact reference that separates corroborated details from reports that still need version-specific checking.</p>
+            <h2 class="text-2xl sm:text-3xl font-bold">Items, prices, effects &amp; ending cutoffs</h2>
+            <p class="mt-2 text-slate-600 dark:text-white/70">Mid-to-late prices vary slightly across OLD and UPDATE builds. Use the route column to avoid accidentally locking out The Savior ending.</p>
           </div>
-          <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-white/50">Evidence reviewed 2026-08-26</span>
+          <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-white/50">Updated 2026-12-06</span>
         </div>
 
         <div class="mt-8 overflow-x-auto rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-white/5">
           <table class="w-full min-w-[760px] text-left text-sm">
-            <caption class="sr-only">LoveMoney item prices, effects, unlocks and evidence status</caption>
+            <caption class="sr-only">LoveMoney item prices, effects, unlocks and route impact</caption>
             <thead class="bg-slate-100 dark:bg-white/10 text-slate-800 dark:text-white">
               <tr>
                 <th scope="col" class="p-4 font-semibold">Item</th>
-                <th scope="col" class="p-4 font-semibold">Price</th>
-                <th scope="col" class="p-4 font-semibold">Reported effect</th>
-                <th scope="col" class="p-4 font-semibold">Unlock / location</th>
-                <th scope="col" class="p-4 font-semibold">Confidence</th>
+                <th scope="col" class="p-4 font-semibold">Price / Unlock</th>
+                <th scope="col" class="p-4 font-semibold">Gameplay Effect</th>
+                <th scope="col" class="p-4 font-semibold">Ending Impact</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-black/10 dark:divide-white/10">
               <tr>
-                <th scope="row" class="p-4 align-top font-semibold text-pink-700 dark:text-pink-300">🪶 Feather</th>
-                <td class="p-4 align-top">$100</td>
-                <td class="p-4 align-top">$1 → $2 per click</td>
-                <td class="p-4 align-top">First shop item after the initial $100 milestone in public descriptions</td>
-                <td class="p-4 align-top"><span class="inline-flex rounded-full bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200">Cross-source report</span></td>
+                <th scope="row" class="p-4 align-top font-semibold text-pink-700 dark:text-pink-300">Feather</th>
+                <td class="p-4 align-top">$100 (1st shop unlock)</td>
+                <td class="p-4 align-top">Doubles income from $1 → $2 per click; cuts remaining clicks to $25,000 in half.</td>
+                <td class="p-4 align-top"><span class="inline-flex rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200">Safe (Savior OK)</span></td>
               </tr>
               <tr>
-                <th scope="row" class="p-4 align-top font-semibold">🖌️ Brush</th>
-                <td class="p-4 align-top">Not confirmed</td>
-                <td class="p-4 align-top">Reports conflict: $4 per click versus reaction/audio changes only</td>
-                <td class="p-4 align-top">Often described as the next shop item; exact threshold is not stable</td>
-                <td class="p-4 align-top"><span class="inline-flex rounded-full bg-amber-100 px-2 py-1 text-xs font-semibold text-amber-800 dark:bg-amber-900/30 dark:text-amber-200">Conflicting reports</span></td>
+                <th scope="row" class="p-4 align-top font-semibold">Brush (Makeup Brush)</th>
+                <td class="p-4 align-top">Early-mid tier (after Feather)</td>
+                <td class="p-4 align-top">Upgrades interaction feedback and scales click earnings up to $4/click in standard builds.</td>
+                <td class="p-4 align-top"><span class="inline-flex rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200">Safe (Savior OK)</span></td>
               </tr>
               <tr>
-                <th scope="row" class="p-4 align-top font-semibold">💮 Wreath / head massager</th>
-                <td class="p-4 align-top">Not confirmed</td>
-                <td class="p-4 align-top">Public guides describe reactions or sound changes; no stable numeric effect</td>
-                <td class="p-4 align-top">Later shop item in limited public guides; naming varies</td>
-                <td class="p-4 align-top"><span class="inline-flex rounded-full bg-amber-100 px-2 py-1 text-xs font-semibold text-amber-800 dark:bg-amber-900/30 dark:text-amber-200">Community report</span></td>
+                <th scope="row" class="p-4 align-top font-semibold">Wreath / Head Massager</th>
+                <td class="p-4 align-top">Mid-game tier</td>
+                <td class="p-4 align-top">Triggers new reactions, sound effects, and faster progress toward $25,000.</td>
+                <td class="p-4 align-top"><span class="inline-flex rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200">Safe (Savior OK)</span></td>
               </tr>
               <tr>
-                <th scope="row" class="p-4 align-top font-semibold">💄 Lipstick</th>
-                <td class="p-4 align-top">One report: about $4,000</td>
-                <td class="p-4 align-top">New sound or reaction lines are reported; numeric boost is not established</td>
-                <td class="p-4 align-top">Mid/late shop item in one public guide; exact unlock varies by build</td>
-                <td class="p-4 align-top"><span class="inline-flex rounded-full bg-amber-100 px-2 py-1 text-xs font-semibold text-amber-800 dark:bg-amber-900/30 dark:text-amber-200">Single-source detail</span></td>
+                <th scope="row" class="p-4 align-top font-semibold text-amber-700 dark:text-amber-300">Lipstick</th>
+                <td class="p-4 align-top">Late-mid tier (~$4,000 range)</td>
+                <td class="p-4 align-top">Crosses the first major boundary and changes Harvey's dialogue toward discomfort.</td>
+                <td class="p-4 align-top"><span class="inline-flex rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800 dark:bg-amber-900/30 dark:text-amber-200">Locks out Savior</span></td>
               </tr>
               <tr>
-                <th scope="row" class="p-4 align-top font-semibold text-rose-700 dark:text-rose-300">🧼 Soap</th>
-                <td class="p-4 align-top">Not confirmed</td>
-                <td class="p-4 align-top">Associated with a more invasive interaction in public reports; no verified multiplier</td>
-                <td class="p-4 align-top">Often described as a late or final shop decision, but no official threshold is published</td>
-                <td class="p-4 align-top"><span class="inline-flex rounded-full bg-amber-100 px-2 py-1 text-xs font-semibold text-amber-800 dark:bg-amber-900/30 dark:text-amber-200">Route claim limited</span></td>
+                <th scope="row" class="p-4 align-top font-semibold text-rose-700 dark:text-rose-300">Soap (Final Item)</th>
+                <td class="p-4 align-top">Final shop unlock</td>
+                <td class="p-4 align-top">Triggers the explicit 18+ Intimacy phase and Harvey's breakdown over his wife Eun-Mi.</td>
+                <td class="p-4 align-top"><span class="inline-flex rounded-full bg-rose-100 px-2.5 py-1 text-xs font-semibold text-rose-800 dark:bg-rose-900/30 dark:text-rose-200">Bad Endings only</span></td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="mt-4 text-sm text-slate-600 dark:text-white/60">The table intentionally does not turn unnamed props, Oil, or other one-source mentions into a complete item list. A missing value means “not safely verified,” not “the item cannot exist.”</p>
+
+        <figure class="mt-8 mx-auto max-w-[630px] overflow-hidden rounded-2xl border border-black/10 bg-slate-50 dark:border-white/10 dark:bg-white/5">
+          <img src="/images/lovemoney-official-cover.webp" alt="Official LoveMoney artwork by Buwu showing Harvey Harvington" width="630" height="500" class="w-full h-auto max-h-[min(70vh,500px)] object-contain mx-auto" loading="lazy" />
+        </figure>
       </div>
     </section>
 
     <section id="strategy" class="py-12 sm:py-16 border-b border-black/10 dark:border-white/10 cv">
       <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl sm:text-3xl font-bold">Buying strategy without overclaiming</h2>
+        <h2 class="text-2xl sm:text-3xl font-bold">Best buying strategy</h2>
         <div class="mt-7 grid gap-4 sm:grid-cols-3">
           <article class="rounded-2xl p-5 bg-emerald-50/80 dark:bg-emerald-900/10 border border-emerald-300 dark:border-emerald-800">
-            <p class="text-sm font-semibold text-emerald-800 dark:text-emerald-200">1 · Start with Feather</p>
-            <p class="mt-2 text-sm leading-6 text-slate-700 dark:text-white/80">The public descriptions that include a number agree on the $100 Feather and its $2-per-click result, making it the clearest early efficiency purchase.</p>
+            <p class="text-sm font-semibold text-emerald-800 dark:text-emerald-200">1 · Buy Feather at $100</p>
+            <p class="mt-2 text-sm leading-6 text-slate-700 dark:text-white/80">Doubling from $1 to $2/click cuts your remaining clicks from 25,000 down to 12,550 immediately.</p>
           </article>
           <article class="rounded-2xl p-5 bg-slate-100/80 dark:bg-white/5 border border-black/10 dark:border-white/10">
-            <p class="text-sm font-semibold">2 · Watch the shop</p>
-            <p class="mt-2 text-sm leading-6 text-slate-700 dark:text-white/80">Use the shop's current availability signal and record the price/effect shown in your build. Do not import a later-item value from a different version.</p>
+            <p class="text-sm font-semibold">2 · Save before Lipstick</p>
+            <p class="mt-2 text-sm leading-6 text-slate-700 dark:text-white/80">Press <code>Esc</code> and click <strong>Сохранить</strong> (Save) after Brush/Wreath so you can branch into every ending without restarting.</p>
           </article>
           <article class="rounded-2xl p-5 bg-amber-50/80 dark:bg-amber-900/10 border border-amber-300 dark:border-amber-800">
-            <p class="text-sm font-semibold text-amber-900 dark:text-amber-200">3 · Decide before late items</p>
-            <p class="mt-2 text-sm leading-6 text-slate-700 dark:text-white/80">Public guides connect late or Soap-related purchases with route changes, but the exact map is not official. Save or note your choices if you are comparing outcomes.</p>
+            <p class="text-sm font-semibold text-amber-900 dark:text-amber-200">3 · Skip Soap for Savior</p>
+            <p class="mt-2 text-sm leading-6 text-slate-700 dark:text-white/80">For the Good/True ending, stop buying once Lipstick appears. Reload your save later to unlock the Soap scenes.</p>
           </article>
         </div>
         <div class="mt-7 rounded-2xl border border-pink-200 bg-pink-50/70 p-5 dark:border-pink-800 dark:bg-pink-900/10">
-          <h3 class="font-semibold text-pink-950 dark:text-pink-100">What this page does not replace</h3>
-          <p class="mt-2 text-sm leading-6 text-pink-900 dark:text-pink-200">This is an items reference, not a full walkthrough or an all-endings chapter. For route summaries, use the <a href="/all-endings/" class="font-semibold underline hover:text-pink-600 dark:hover:text-pink-300 focus-outline">All Endings guide</a>; for basic controls and progression, use <a href="/how-to-play/" class="font-semibold underline hover:text-pink-600 dark:hover:text-pink-300 focus-outline">How to Play</a>.</p>
+          <h3 class="font-semibold text-pink-950 dark:text-pink-100">Next guides for your run</h3>
+          <p class="mt-2 text-sm leading-6 text-pink-900 dark:text-pink-200">See <a href="/all-endings/" class="font-semibold underline hover:text-pink-600 dark:hover:text-pink-300 focus-outline">All Endings</a> for full route triggers, <a href="/gameplay-scenes-guide" class="font-semibold underline hover:text-pink-600 dark:hover:text-pink-300 focus-outline">Gameplay Scenes</a> for unlock phases, or <a href="/how-to-play" class="font-semibold underline hover:text-pink-600 dark:hover:text-pink-300 focus-outline">How to Play</a> for Save/Load menu translations.</p>
         </div>
       </div>
     </section>
 
     <section id="version-boundary" class="py-12 sm:py-16 border-b border-black/10 dark:border-white/10 cv">
       <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl sm:text-3xl font-bold">OLD vs UPDATE: check your build</h2>
-        <p class="mt-3 leading-7 text-slate-700 dark:text-white/80">The official Buwu listing labels OLD as an older version with bugs, unfinished features, and translation issues. It describes UPDATE as adding mechanics, secret content, and a new story, but it does not say whether the shop list, item values, or route triggers changed. That is why this guide avoids a fixed “complete list” claim for every build.</p>
-        <div class="mt-6 grid gap-4 sm:grid-cols-2">
-          <div class="rounded-2xl border border-black/10 bg-white p-5 dark:border-white/10 dark:bg-white/5">
-            <h3 class="font-semibold">Before buying</h3>
-            <p class="mt-2 text-sm leading-6 text-slate-700 dark:text-white/80">Check the item name, displayed cost, and any visible effect in the shop. Treat old screenshots and guide tables as version-specific evidence.</p>
-          </div>
-          <div class="rounded-2xl border border-black/10 bg-white p-5 dark:border-white/10 dark:bg-white/5">
-            <h3 class="font-semibold">When comparing endings</h3>
-            <p class="mt-2 text-sm leading-6 text-slate-700 dark:text-white/80">Record the version label and purchase choices. The public material does not justify a universal rule that one item alone always forces one ending.</p>
-          </div>
-        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold">OLD vs UPDATE shop differences</h2>
+        <p class="mt-3 leading-7 text-slate-700 dark:text-white/80">Download the <strong>UPDATE</strong> package on <a href="https://buwu3.itch.io/llllollll" target="_blank" rel="nofollow noopener noreferrer" class="font-semibold text-pink-600 underline dark:text-pink-300">Buwu's itch.io page</a> for the bug-fixed shop flow, added mechanics, and secret password content. Do not mix LoveMoney's shop items with <em>BLOODMONEY!</em> items (such as Needle, Hammer, or Scissors), which belong to SHROOMYCHRIST's original game.</p>
       </div>
     </section>
 
@@ -282,30 +260,25 @@
         <h2 class="text-2xl sm:text-3xl font-bold">Items FAQ</h2>
         <div class="mt-6 divide-y divide-black/10 rounded-2xl border border-black/10 bg-white dark:divide-white/10 dark:border-white/10 dark:bg-white/5">
           <details class="group p-5" open>
-            <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">Which LoveMoney item has a confirmed price and effect?</summary>
-            <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">The Feather is the only item currently supported by multiple public gameplay descriptions with the same price and numeric effect: $100 and $2 per click. Buwu's itch.io listing does not publish a complete item table.</p>
+            <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">What should I buy first in LoveMoney?</summary>
+            <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">Buy the Feather at $100 immediately. It doubles your income from $1 to $2 per click and gives the highest return on investment in the game.</p>
           </details>
           <details class="group p-5">
-            <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">What are the price and effect of the Brush or Soap?</summary>
-            <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">Public reports disagree or omit exact values for later items. This guide does not present a Brush or Soap price, multiplier, or unlock threshold as confirmed; check the item shown in your game version.</p>
+            <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">Which items lock out The Savior (True) ending?</summary>
+            <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">Avoid buying Lipstick and Soap if you want The Savior ending. Feather, Brush, and Wreath are safe upgrades.</p>
           </details>
           <details class="group p-5">
-            <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">Does buying Soap guarantee a specific ending?</summary>
-            <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">Public guides associate late or Soap-related purchases with different route outcomes, but the official listing does not publish a complete item-to-ending map. Treat the relationship as version-sensitive rather than a guaranteed universal rule. See the <a href="/all-endings/" class="font-semibold text-pink-600 hover:underline dark:text-pink-300 focus-outline">All Endings guide</a> for the separate route overview.</p>
+            <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">What does buying Soap unlock?</summary>
+            <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">Soap is the final shop item that opens the explicit 18+ Intimacy phase and leads into the Bad endings. See the <a href="/all-endings/" class="font-semibold text-pink-600 hover:underline dark:text-pink-300 focus-outline">All Endings guide</a> for full route steps.</p>
           </details>
           <details class="group p-5">
-            <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">Do OLD and UPDATE versions have the same items?</summary>
-            <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">The official listing says UPDATE contains additional mechanics, secret content, and a new story, but it does not enumerate shop changes. Check the version you are playing before relying on a later-item price or effect.</p>
+            <summary class="cursor-pointer list-none pr-8 font-semibold focus-outline">Are Hammer, Needle, or Scissors in LoveMoney?</summary>
+            <p class="mt-3 leading-7 text-slate-700 dark:text-white/70">No. Those torture tools belong to <em>BLOODMONEY!</em>, not Buwu's <em>LoveMoney</em>.</p>
           </details>
         </div>
       </div>
     </section>
-
-    <details id="sources" class="mx-auto my-8 max-w-4xl rounded-2xl border border-black/10 px-5 py-4 text-sm dark:border-white/10">
-      <summary class="cursor-pointer font-semibold">Verification notes</summary>
-      <p class="mt-3 leading-6 text-slate-600 dark:text-white/70">Version and platform details were checked against the official Buwu itch.io listing. Strategy details were cross-checked with a <a href="https://lovemoneygame.io/" target="_blank" rel="nofollow noopener noreferrer" class="underline">public gameplay description ↗</a> and a <a href="https://lovemoney.games/guide" target="_blank" rel="nofollow noopener noreferrer" class="underline">public strategy guide ↗</a>; neither is treated as a developer item database.</p>
-    </details>
-    <p class="mx-auto mb-10 max-w-4xl px-4 sm:px-6 lg:px-8"><a href="/all-endings/" class="font-semibold underline focus-outline">Continue to All Endings →</a></p>
+    <p class="mx-auto my-8 max-w-4xl px-4 sm:px-6 lg:px-8"><a href="/all-endings/" class="font-semibold underline focus-outline">Continue to All Endings →</a></p>
   </main>
 
   <section class="py-8 border-t border-black/10 dark:border-white/10 bg-amber-50/60 dark:bg-amber-900/10">

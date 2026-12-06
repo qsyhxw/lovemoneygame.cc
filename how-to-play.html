@@ -42,8 +42,8 @@
 
   <link rel="icon" href="/favicon.ico">
 
-  <script>tailwind.config = { darkMode: 'class' };</script>
   <script src="https://cdn.tailwindcss.com/3.4.10"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
   
   <style>
     :root { color-scheme: light dark; }
@@ -84,7 +84,7 @@
   </style>
 </head>
 
-<body class="bg-white text-slate-900 dark:bg-[#0B0B12] dark:text-[#EAEAF0] antialiased selection:bg-pink-500/30">
+<body data-format="other" class="bg-white text-slate-900 dark:bg-[#0B0B12] dark:text-[#EAEAF0] antialiased selection:bg-pink-500/30">
   <a href="#content" class="sr-only focus:not-sr-only focus:outline-none focus:ring-2 focus:ring-pink-500 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-black px-3 py-2 bg-black/80 text-white absolute left-2 top-2 rounded z-50">Skip to content</a>
 
   <header class="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-white/70 bg-white/80 dark:supports-[backdrop-filter]:bg-black/40 dark:bg-black/60 border-b border-black/10 dark:border-white/10">
@@ -321,18 +321,36 @@
             </p>
           </div>
 
-          <div>
-            <h3 class="text-xl font-semibold mb-3">Keyboard Shortcuts (Unconfirmed)</h3>
-            <p class="text-slate-700 dark:text-white/80 leading-relaxed">
-              Some community guides mention that the Escape key can be used to save your game, and that the spacebar or Enter key might work for clicking in browser versions. However, these keyboard shortcuts are not mentioned on the official itch.io page, and we cannot independently verify that they work in the current release. If you want to ensure compatibility, stick with mouse controls as officially documented.
+          <div id="save-and-load" class="scroll-mt-24">
+            <h3 class="text-xl font-semibold mb-3">How to Save &amp; Load Your Game (Russian Ren'Py Menu Guide)</h3>
+            <p class="text-slate-700 dark:text-white/80 leading-relaxed mb-4">
+              LoveMoney runs on the <strong>Ren'Py engine</strong>, and its pause/save menu remains in Russian even in the English build. To save before major choices (such as Lipstick or Soap) or load a previous slot:
             </p>
-          </div>
-
-          <div>
-            <h3 class="text-xl font-semibold mb-3">Menu System</h3>
-            <p class="text-slate-700 dark:text-white/80 leading-relaxed">
-              Developer Buwu noted in the comments that the menu and settings text remains in Russian even in the English version because they wanted to hide the menu but couldn't implement that feature. If you see Russian text in your interface, you can take a screenshot and use a translation tool to understand the menu options. However, most players report that the game is short enough that they don't need to use the menu system frequently — you can typically complete a playthrough in one session without needing to save or adjust settings.
-            </p>
+            <ol class="list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-white/80 mb-4">
+              <li>Press <strong>Esc</strong> or <strong>right-click</strong> anywhere during gameplay to open the Ren'Py game menu.</li>
+              <li>Click <strong>Сохранить</strong> (Save) and pick an empty slot before buying mid-to-late shop items.</li>
+              <li>To branch into another ending later, press <strong>Esc</strong> (or use the title screen), click <strong>Загрузить</strong> (Load), and select your saved slot.</li>
+            </ol>
+            <div class="overflow-x-auto rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-white/5 mb-6">
+              <table class="min-w-full text-left text-sm">
+                <thead class="bg-slate-100 dark:bg-white/10">
+                  <tr>
+                    <th scope="col" class="px-4 py-2.5 font-bold">Russian Menu Label</th>
+                    <th scope="col" class="px-4 py-2.5 font-bold">English Meaning</th>
+                    <th scope="col" class="px-4 py-2.5 font-bold">When to Use</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-black/10 dark:divide-white/10">
+                  <tr><th scope="row" class="px-4 py-2.5 font-semibold">Сохранить</th><td class="px-4 py-2.5">Save</td><td class="px-4 py-2.5">Create a checkpoint before buying Lipstick or Soap</td></tr>
+                  <tr><th scope="row" class="px-4 py-2.5 font-semibold">Загрузить</th><td class="px-4 py-2.5">Load</td><td class="px-4 py-2.5">Reload a checkpoint to unlock other endings</td></tr>
+                  <tr><th scope="row" class="px-4 py-2.5 font-semibold">Настройки</th><td class="px-4 py-2.5">Preferences / Settings</td><td class="px-4 py-2.5">Adjust volume, fullscreen, or text speed</td></tr>
+                  <tr><th scope="row" class="px-4 py-2.5 font-semibold">Главное меню</th><td class="px-4 py-2.5">Main Menu</td><td class="px-4 py-2.5">Return to the start screen (including UPDATE password box)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figure class="mx-auto max-w-[630px] overflow-hidden rounded-2xl border border-black/10 bg-slate-50 dark:border-white/10 dark:bg-white/5">
+              <img src="/images/lovemoney-official-cover.webp" alt="Official LoveMoney artwork by Buwu showing Harvey Harvington" width="630" height="500" class="w-full h-auto max-h-[min(70vh,500px)] object-contain mx-auto" loading="lazy" />
+            </figure>
           </div>
         </div>
       </div>

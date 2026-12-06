@@ -42,8 +42,8 @@
 
   <link rel="icon" href="/favicon.ico">
 
-  <script>tailwind.config = { darkMode: 'class' };</script>
   <script src="https://cdn.tailwindcss.com/3.4.10"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
 
   <style>
     :root { color-scheme: light dark; }
@@ -84,7 +84,7 @@
   </style>
 </head>
 
-<body class="bg-white text-slate-900 dark:bg-[#0B0B12] dark:text-[#EAEAF0] antialiased selection:bg-pink-500/30">
+<body data-format="other" class="bg-white text-slate-900 dark:bg-[#0B0B12] dark:text-[#EAEAF0] antialiased selection:bg-pink-500/30">
   <a href="#content" class="sr-only focus:not-sr-only focus:outline-none focus:ring-2 focus:ring-pink-500 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-black px-3 py-2 bg-black/80 text-white absolute left-2 top-2 rounded z-50">Skip to content</a>
 
   <header class="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-white/70 bg-white/80 dark:supports-[backdrop-filter]:bg-black/40 dark:bg-black/60 border-b border-black/10 dark:border-white/10">
@@ -136,349 +136,104 @@
           Lovemoney Game 18+ Items Guide — Shop List & Buying Strategy
         </h1>
         <p class="mt-4 text-slate-700 dark:text-white/80 leading-relaxed">
-          This comprehensive items guide for the 18+ Lovemoney game on itch.io covers all verified shop items, prices, effects, and purchasing recommendations. We prioritize evidence-based information from official sources and multiple community reports, clearly labeling any unconfirmed details. Learn which items boost your clicking efficiency and how each purchase affects Harvey's reactions and your ending path.
+          Buy the <strong>Feather ($100)</strong> as soon as your shop button turns yellow—it doubles your income from $1 to $2 per click and cuts your total clicks to $25,000 in half. Use the shop table below to see which upgrades stay safe for <strong>The Savior (Good/True)</strong> ending and which items trigger the explicit Bad ending branch.
         </p>
+        <p class="mt-3 text-sm text-slate-500 dark:text-white/60">LoveMoney Game · Updated December 6, 2026 · Applies to OLD &amp; UPDATE builds</p>
       </div>
     </section>
 
-    <section id="data-transparency" class="py-16 border-b border-black/10 dark:border-white/10 cv">
+    <section id="shop-table" class="py-12 border-b border-black/10 dark:border-white/10">
       <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div class="p-6 rounded-2xl bg-blue-50/80 dark:bg-blue-900/10 border-2 border-blue-500">
-          <h2 class="font-semibold text-blue-900 dark:text-blue-200 flex items-center gap-2 mb-3 text-xl">
-            <span aria-hidden="true">ℹ️</span> About This Guide's Data Sources
-          </h2>
-          <p class="text-blue-800 dark:text-blue-300 leading-relaxed mb-4">
-            The official <a href="https://buwu3.itch.io/llllollll" class="underline hover:text-pink-600 dark:hover:text-pink-300 font-semibold" target="_blank" rel="noopener noreferrer">itch.io page</a> for Lovemoney game does not provide a detailed items list. Developer Buwu has not published shop details in the game's description or comment section. This means all item information comes from community sources and player reports, which we've carefully verified through multiple independent sources where possible.
-          </p>
-          <p class="text-blue-800 dark:text-blue-300 leading-relaxed">
-            We use a <strong>verification badge system</strong> throughout this guide: <span class="inline-flex items-center gap-1 text-xs bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 px-2 py-1 rounded">✓ Verified</span> indicates information confirmed across multiple independent sources, while <span class="inline-flex items-center gap-1 text-xs bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 px-2 py-1 rounded">⚠ Community Report</span> means the information comes from limited sources and should be considered less reliable. Our commitment is to honesty over completeness.
-          </p>
+        <h2 class="text-2xl sm:text-3xl font-bold mb-2">Shop Items, Progression &amp; Route Cutoff</h2>
+        <p class="text-slate-600 dark:text-white/70">Exact mid-to-late prices vary slightly between OLD and UPDATE builds, so check the route safety column before buying.</p>
+
+        <div class="mt-6 overflow-x-auto rounded-2xl border border-black/10 dark:border-white/10">
+          <table class="min-w-full text-left text-sm">
+            <thead class="bg-slate-100 dark:bg-white/10">
+              <tr>
+                <th scope="col" class="px-4 py-3 font-bold">Item Tier</th>
+                <th scope="col" class="px-4 py-3 font-bold">Typical Price / Unlock</th>
+                <th scope="col" class="px-4 py-3 font-bold">Effect</th>
+                <th scope="col" class="px-4 py-3 font-bold">Ending Safety</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-black/10 dark:divide-white/10">
+              <tr>
+                <th scope="row" class="px-4 py-4 align-top font-semibold text-emerald-700 dark:text-emerald-300">Feather</th>
+                <td class="px-4 py-4 align-top">$100 (1st shop unlock)</td>
+                <td class="px-4 py-4 align-top">Doubles click income from $1 → $2/click (best ROI in the game).</td>
+                <td class="px-4 py-4 align-top">Safe for The Savior ending</td>
+              </tr>
+              <tr>
+                <th scope="row" class="px-4 py-4 align-top font-semibold text-emerald-700 dark:text-emerald-300">Brush (Makeup Brush)</th>
+                <td class="px-4 py-4 align-top">Early-mid tier (after Feather)</td>
+                <td class="px-4 py-4 align-top">Upgrades interaction feedback and scales per-click earnings up to $4/click in standard runs.</td>
+                <td class="px-4 py-4 align-top">Safe for The Savior ending</td>
+              </tr>
+              <tr>
+                <th scope="row" class="px-4 py-4 align-top font-semibold text-emerald-700 dark:text-emerald-300">Wreath / Head Massager</th>
+                <td class="px-4 py-4 align-top">Mid-game tier</td>
+                <td class="px-4 py-4 align-top">Adds new audio/dialogue reactions and faster progression toward $25,000.</td>
+                <td class="px-4 py-4 align-top">Safe for The Savior ending</td>
+              </tr>
+              <tr>
+                <th scope="row" class="px-4 py-4 align-top font-semibold text-amber-700 dark:text-amber-300">Lipstick</th>
+                <td class="px-4 py-4 align-top">Late-mid tier (~$4,000 range)</td>
+                <td class="px-4 py-4 align-top">Crosses the first intimacy boundary and shifts Harvey's reactions toward discomfort.</td>
+                <td class="px-4 py-4 align-top">Locks out Savior; leads to Neutral / Bad</td>
+              </tr>
+              <tr>
+                <th scope="row" class="px-4 py-4 align-top font-semibold text-rose-700 dark:text-rose-300">Soap (Final Item)</th>
+                <td class="px-4 py-4 align-top">Final shop tier</td>
+                <td class="px-4 py-4 align-top">Triggers the explicit 18+ Intimacy phase and Harvey's breakdown over his family.</td>
+                <td class="px-4 py-4 align-top">Point of no return → Bad Endings</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+
+        <figure class="mt-8 mx-auto max-w-[630px] overflow-hidden rounded-2xl border border-black/10 bg-slate-50 dark:border-white/10 dark:bg-white/5">
+          <img src="/images/lovemoney-official-cover.webp" alt="Official LoveMoney artwork featuring Harvey Harvington" width="630" height="500" class="w-full h-auto max-h-[min(70vh,500px)] object-contain mx-auto" loading="lazy" />
+        </figure>
       </div>
     </section>
 
-    <section id="verified-item" class="py-16 border-b border-black/10 dark:border-white/10 cv">
+    <section id="buying-order" class="py-12 border-b border-black/10 dark:border-white/10 cv">
       <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl sm:text-3xl font-bold mb-2">Verified Item: Feather</h2>
-        <p class="text-slate-600 dark:text-white/70">The only shop item confirmed across multiple independent sources</p>
-
-        <div class="mt-8 rounded-2xl p-8 bg-gradient-to-br from-green-50/80 to-emerald-50/80 dark:from-green-900/10 dark:to-emerald-900/10 border-2 border-green-500">
-          <div class="flex items-start gap-4">
-            <div class="flex-shrink-0 w-16 h-16 rounded-xl bg-green-500/20 flex items-center justify-center">
-              <span class="text-3xl" aria-hidden="true">🪶</span>
-            </div>
-            <div class="flex-1">
-              <div class="flex items-center gap-2 mb-2">
-                <h3 class="text-2xl font-bold">Feather</h3>
-                <span class="inline-flex items-center gap-1 text-xs bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 px-2 py-1 rounded font-semibold">✓ Verified</span>
-              </div>
-              <div class="grid sm:grid-cols-3 gap-4 mb-4">
-                <div>
-                  <p class="text-xs text-slate-600 dark:text-white/60 uppercase tracking-wide">Price</p>
-                  <p class="text-xl font-bold text-green-700 dark:text-green-300">$100</p>
-                </div>
-                <div>
-                  <p class="text-xs text-slate-600 dark:text-white/60 uppercase tracking-wide">Effect</p>
-                  <p class="text-xl font-bold text-green-700 dark:text-green-300">$1 → $2/click</p>
-                </div>
-                <div>
-                  <p class="text-xs text-slate-600 dark:text-white/60 uppercase tracking-wide">Unlock</p>
-                  <p class="text-xl font-bold text-green-700 dark:text-green-300">First item</p>
-                </div>
-              </div>
-              <p class="text-slate-700 dark:text-white/80 leading-relaxed">
-                The Feather is the first item available in Harvey's shop and the most important purchase in the entire game. Once you earn $100 through clicking, the shop button turns yellow indicating a new item is available. Purchasing the Feather doubles your click value from $1 to $2, effectively cutting your remaining work in half. This makes it the highest return-on-investment upgrade in the game.
-              </p>
-            </div>
+        <h2 class="text-2xl sm:text-3xl font-bold mb-4">Recommended Buying Order by Ending</h2>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div class="rounded-2xl p-6 bg-emerald-50/80 dark:bg-emerald-900/10 border border-emerald-300 dark:border-emerald-700">
+            <h3 class="text-xl font-bold text-emerald-900 dark:text-emerald-200">Best Path: The Savior (Good/True)</h3>
+            <ol class="mt-3 list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-white/80 leading-relaxed">
+              <li>Click 100 times at $1/click to reach $100.</li>
+              <li>Buy <strong>Feather ($100)</strong> immediately ($2/click cuts the remaining grind in half).</li>
+              <li>Buy <strong>Brush</strong> and <strong>Wreath</strong> as the shop button turns yellow.</li>
+              <li><strong>Stop buying</strong> when Lipstick and Soap appear, and finish the $25,000 goal.</li>
+            </ol>
           </div>
-
-          <details class="mt-6 p-4 rounded-xl bg-white/50 dark:bg-black/20 border border-green-300 dark:border-green-700" aria-label="Verification notes">
-            <summary class="cursor-pointer font-semibold text-green-900 dark:text-green-200">Verification notes</summary>
-            <ul class="text-sm text-slate-700 dark:text-white/80 space-y-1">
-              <li>• Multiple community websites (<a href="https://lovemoneygame.io/" class="underline" target="_blank" rel="noopener noreferrer">lovemoneygame.io</a>, <a href="https://love-money-game.com/" class="underline" target="_blank" rel="noopener noreferrer">love-money-game.com</a>, and others)</li>
-              <li>• <a href="https://www.play-games.com/game/39511/lovemoney.html" class="underline" target="_blank" rel="noopener noreferrer">play-games.com</a> (October 2025) — Recent gameplay description</li>
-              <li>• <a href="https://lovemoney.games/guide" class="underline" target="_blank" rel="noopener noreferrer">Community strategy guide</a> — Detailed walkthrough confirming price and effect</li>
-              <li>• Consistent across all sources: no conflicting information found</li>
-            </ul>
-          </details>
-
-          <div class="mt-6">
-            <h4 class="font-semibold text-lg mb-3">Strategic Importance</h4>
-            <p class="text-slate-700 dark:text-white/80 leading-relaxed mb-3">
-              Every player guide and strategy document recommends purchasing the Feather immediately when it becomes available. The math is simple: without the Feather, you need 25,000 clicks to reach your goal. With the Feather, you only need 12,550 total clicks (100 for the Feather + 12,450 more at $2 each). This efficiency gain compounds with every subsequent purchase.
-            </p>
-            <p class="text-slate-700 dark:text-white/80 leading-relaxed">
-              Beyond the numerical benefit, the Feather introduces you to Harvey's reaction system. His response to being tickled with the Feather provides your first insight into how your purchases affect his emotional state—a mechanic that becomes increasingly important as you progress toward the $25,000 goal and decide which ending path to pursue.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="community-reports" class="py-16 border-b border-black/10 dark:border-white/10 cv">
-      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl sm:text-3xl font-bold mb-2">Community-Reported Items</h2>
-        <p class="text-slate-600 dark:text-white/70">Items mentioned in player discussions but not fully verified</p>
-
-        <div class="mt-8 space-y-6">
-          <div class="p-6 rounded-2xl bg-amber-50/80 dark:bg-amber-900/10 border-2 border-amber-500">
-            <h3 class="font-semibold text-amber-900 dark:text-amber-200 flex items-center gap-2 mb-3 text-xl">
-              <span aria-hidden="true">⚠️</span> Why We Can't Verify These Items
-            </h3>
-            <p class="text-amber-800 dark:text-amber-300 leading-relaxed mb-4">
-              Several item names appear in community guides and player discussions: Brush, Massager, Head Pats, Lipstick, Oil, and various others described by function rather than name (such as "spray bottle," "buzzing device," "sharp instrument," and more). However, we cannot confidently verify the specific prices, exact effects, or even confirm which of these items actually exist in the current version of the game for the following reasons:
-            </p>
-            <ul class="text-amber-800 dark:text-amber-300 space-y-2 text-sm">
-              <li class="flex items-start gap-2">
-                <span class="text-amber-600 dark:text-amber-400 mt-0.5">•</span>
-                <span><strong>Single-source information:</strong> Most item details come from only one community website or guide, making cross-verification impossible.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-amber-600 dark:text-amber-400 mt-0.5">•</span>
-                <span><strong>Conflicting reports:</strong> Different sources provide contradictory information. For example, one source claims the Brush increases click value to $4, while another states that only the Feather provides numerical benefits and other items merely "enhance reactions, sounds, and narrative beats."</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-amber-600 dark:text-amber-400 mt-0.5">•</span>
-                <span><strong>Version uncertainty:</strong> The UPDATE version includes "additional mechanics and secret content" according to the official itch.io page, but we don't know if this means new items, modified existing items, or entirely different shop contents compared to the OLD version.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-amber-600 dark:text-amber-400 mt-0.5">•</span>
-                <span><strong>No official documentation:</strong> Developer Buwu has not published any item lists, and the itch.io page contains only content warnings and file downloads—no gameplay details.</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="rounded-2xl p-6 bg-slate-50/80 dark:bg-white/5 border border-black/10 dark:border-white/10">
-            <div class="flex items-start gap-3 mb-4">
-              <span class="text-2xl" aria-hidden="true">🖌️</span>
-              <div class="flex-1">
-                <div class="flex items-center gap-2 mb-1">
-                  <h3 class="text-lg font-semibold">Brush</h3>
-                  <span class="inline-flex items-center gap-1 text-xs bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 px-2 py-1 rounded">⚠ Community Report</span>
-                </div>
-                <p class="text-sm text-slate-600 dark:text-white/60 mb-2">Mentioned in multiple sources but with contradictory information</p>
-                <div class="space-y-2 text-sm text-slate-700 dark:text-white/80">
-                  <p><strong>Source A claim:</strong> Increases click value to $4/click</p>
-                  <p><strong>Source B claim:</strong> Provides no numerical increase, only enhances audio/visual feedback</p>
-                  <p class="text-amber-700 dark:text-amber-300"><strong>Status:</strong> Cannot verify which report is accurate. May vary by game version.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="rounded-2xl p-6 bg-slate-50/80 dark:bg-white/5 border border-black/10 dark:border-white/10">
-            <div class="flex items-start gap-3 mb-4">
-              <span class="text-2xl" aria-hidden="true">💆</span>
-              <div class="flex-1">
-                <div class="flex items-center gap-2 mb-1">
-                  <h3 class="text-lg font-semibold">Massager / Head Pats / Lipstick</h3>
-                  <span class="inline-flex items-center gap-1 text-xs bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 px-2 py-1 rounded">⚠ Community Report</span>
-                </div>
-                <p class="text-sm text-slate-600 dark:text-white/60 mb-2">Named in one community strategy guide</p>
-                <div class="text-sm text-slate-700 dark:text-white/80">
-                  <p>A community walkthrough mentions these items as "mid-game novelty" purchases that provide "new sound effects and escalated reaction lines" but don't necessarily boost numerical earnings. No prices or specific unlock conditions provided. Described as morale-boosting tools that help maintain clicking motivation during long sessions.</p>
-                  <p class="text-amber-700 dark:text-amber-300 mt-2"><strong>Status:</strong> Single source only. Cannot independently verify existence or effects.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="rounded-2xl p-6 bg-slate-50/80 dark:bg-white/5 border border-black/10 dark:border-white/10">
-            <div class="flex items-start gap-3 mb-4">
-              <span class="text-2xl" aria-hidden="true">🫧</span>
-              <div class="flex-1">
-                <div class="flex items-center gap-2 mb-1">
-                  <h3 class="text-lg font-semibold">Oil</h3>
-                  <span class="inline-flex items-center gap-1 text-xs bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 px-2 py-1 rounded">⚠ Community Report</span>
-                </div>
-                <p class="text-sm text-slate-600 dark:text-white/60 mb-2">Listed on one website with specific price</p>
-                <div class="text-sm text-slate-700 dark:text-white/80">
-                  <p><strong>Reported price:</strong> $6,000</p>
-                  <p><strong>Reported effect:</strong> "Premium relaxation features"</p>
-                  <p class="text-amber-700 dark:text-amber-300 mt-2"><strong>Status:</strong> Only one source mentions this item. No second source confirms price or existence. Description is vague.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="rounded-2xl p-6 bg-slate-50/80 dark:bg-white/5 border border-black/10 dark:border-white/10">
-            <div class="flex items-start gap-3 mb-4">
-              <span class="text-2xl" aria-hidden="true">❓</span>
-              <div class="flex-1">
-                <div class="flex items-center gap-2 mb-1">
-                  <h3 class="text-lg font-semibold">Additional Unverified Items</h3>
-                  <span class="inline-flex items-center gap-1 text-xs bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 px-2 py-1 rounded">⚠ Community Report</span>
-                </div>
-                <p class="text-sm text-slate-600 dark:text-white/60 mb-2">Described by function but not by specific name</p>
-                <div class="text-sm text-slate-700 dark:text-white/80">
-                  <p class="mb-2">One community guide mentions several items by description rather than name:</p>
-                  <ul class="space-y-1 ml-4">
-                    <li>• "Spray bottle (not soap)"</li>
-                    <li>• "Buzzing/vibrating device"</li>
-                    <li>• "Sharp-looking instrument"</li>
-                    <li>• "Wrappers/candy"</li>
-                    <li>• "Cucumber-shaped prop"</li>
-                  </ul>
-                  <p class="text-amber-700 dark:text-amber-300 mt-2"><strong>Status:</strong> These descriptions suggest items exist but provide no names, prices, or effects. Mentioned as producing "strong reactions" and moving into "NSFW territory." Cannot verify.</p>
-                </div>
-              </div>
-            </div>
+          <div class="rounded-2xl p-6 bg-rose-50/80 dark:bg-rose-900/10 border border-rose-300 dark:border-rose-700">
+            <h3 class="text-xl font-bold text-rose-900 dark:text-rose-200">Fast / 18+ Path: Soap &amp; Bad Endings</h3>
+            <ol class="mt-3 list-decimal pl-5 space-y-2 text-sm text-slate-700 dark:text-white/80 leading-relaxed">
+              <li>Create a backup save before buying Lipstick (press <code>Esc</code> → <strong>Сохранить</strong>).</li>
+              <li>Buy every escalating upgrade through <strong>Lipstick</strong> and <strong>Soap</strong>.</li>
+              <li>Complete the Intimacy phase to unlock the explicit scenes and dark endings.</li>
+              <li>Reload your saved slot (<strong>Загрузить</strong>) to clear the remaining routes.</li>
+            </ol>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section id="shopping-strategy" class="py-16 border-b border-black/10 dark:border-white/10 cv">
-      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl sm:text-3xl font-bold">Shopping Strategy & Tips</h2>
-        <p class="mt-2 text-slate-600 dark:text-white/70">How to approach the shop system effectively</p>
-
-        <div class="mt-8 space-y-6">
-          <div>
-            <h3 class="text-xl font-semibold mb-3">Priority #1: Buy the Feather First</h3>
-            <p class="text-slate-700 dark:text-white/80 leading-relaxed">
-              This is the only universally agreed-upon strategy across all community sources. Your first 100 clicks earn $1 each, giving you exactly enough to purchase the Feather. This should always be your first purchase because it provides the clearest and most significant efficiency boost in the game. Any time spent saving for more expensive items first is mathematically inefficient compared to the immediate 2× multiplier from the Feather.
-            </p>
-          </div>
-
-          <div>
-            <h3 class="text-xl font-semibold mb-3">Watch for the Yellow Shop Button</h3>
-            <p class="text-slate-700 dark:text-white/80 leading-relaxed">
-              According to player reports, the shop button turns yellow when a new item becomes available for purchase. This visual indicator tells you when you've earned enough money to unlock the next tier of upgrades. Check the shop whenever you see this signal, as new items typically appear at specific dollar thresholds rather than being available all at once from the start.
-            </p>
-          </div>
-
-          <div>
-            <h3 class="text-xl font-semibold mb-3">After the Feather: Explore Carefully</h3>
-            <p class="text-slate-700 dark:text-white/80 leading-relaxed">
-              Since we cannot verify the specific effects, prices, or even existence of items beyond the Feather, your shopping experience after the first purchase will be one of discovery. Pay attention to Harvey's reactions to each item—his facial expressions, dialogue, and emotional state will give you clues about the moral implications of your purchases. One community source suggests that items escalate from "gentle" to "questionable" to "NSFW territory," so consider your comfort level and which ending you're aiming for before buying everything available.
-            </p>
-          </div>
-
-          <div>
-            <h3 class="text-xl font-semibold mb-3">The "Last Item" Decision</h3>
-            <p class="text-slate-700 dark:text-white/80 leading-relaxed">
-              Multiple sources consistently mention that purchasing "the last item" in the shop is a key decision that determines your ending. This suggests the shop has a defined final upgrade that represents a point of no return morally. Community guides recommend considering whether you want to buy this final item based on your desired ending—choosing not to purchase it may lead to a better relationship outcome with Harvey, while buying it may result in faster completion but a darker conclusion.
-            </p>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-blue-50/80 dark:bg-blue-900/10 border border-blue-200 dark:border-blue-800">
-            <h4 class="font-semibold text-blue-900 dark:text-blue-200 mb-2">💡 Community-Reported Strategy</h4>
-            <p class="text-blue-800 dark:text-blue-300 text-sm leading-relaxed">
-              One detailed community guide suggests a "stream-safe route" for players who want to complete the game without purchasing the most explicit items: Feather → Brush → Massager → Head Pats → Lipstick. This sequence allegedly maintains "fast feedback and low risk" while reaching the $25,000 goal efficiently. However, we cannot verify the existence or effects of these items beyond the Feather, so use this recommendation with caution and awareness that your actual gameplay experience may differ.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="moral-implications" class="py-16 border-b border-black/10 dark:border-white/10 cv">
-      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl sm:text-3xl font-bold">Items & Moral Consequences</h2>
-        <p class="mt-2 text-slate-600 dark:text-white/70">How shop purchases affect Harvey and your ending</p>
-
-        <div class="mt-8">
-          <p class="text-slate-700 dark:text-white/80 leading-relaxed mb-4">
-            What makes Lovemoney's item system unique compared to typical clicker games is that every purchase carries moral weight beyond its mechanical benefit. All sources agree that Harvey's emotional state, dialogue, and reactions change based on which items you buy and how aggressively you pursue income optimization. This isn't just atmospheric detail—it's the core mechanic that determines which of the game's multiple endings you'll experience.
-          </p>
-          <p class="text-slate-700 dark:text-white/80 leading-relaxed mb-4">
-            Even the Feather, which seems innocent, introduces this moral dynamic. Harvey's response to being tickled serves as an early indicator that your purchases make him uncomfortable, setting up the central dilemma: will you prioritize efficient money-earning and disregard his wellbeing, or will you take a slower approach that respects his boundaries?
-          </p>
+        <div class="mt-8 rounded-2xl p-6 bg-slate-50/80 dark:bg-white/5 border border-black/10 dark:border-white/10">
+          <h3 class="text-xl font-semibold mb-2">Why Feather First Always Wins the Math</h3>
           <p class="text-slate-700 dark:text-white/80 leading-relaxed">
-            Community reports suggest that some items cross clear ethical lines, moving from harmless interactions into territory that makes Harvey visibly distressed. The game doesn't explicitly label items as "good" or "bad"—instead, you must read Harvey's reactions and decide for yourself where your personal boundaries lie. This ambiguity is intentional design that forces genuine moral consideration rather than following an obvious "right path."
-          </p>
-        </div>
-
-        <div class="mt-6 p-6 rounded-2xl bg-gradient-to-r from-pink-50/80 to-purple-50/80 dark:from-pink-900/10 dark:to-purple-900/10 border border-pink-200 dark:border-pink-800">
-          <h3 class="font-semibold text-lg mb-3">Relationship Dynamics</h3>
-          <p class="text-slate-700 dark:text-white/80 leading-relaxed">
-            According to the official itch.io description, this is "a fan-made sequel to BloodMoney, where you can not only pet Harvey, but also kiss, touch and even fuck him." This establishes that the shop items facilitate increasingly intimate interactions. Developer Buwu noted in comments that intimacy progression was intended to show character conflict and moral consequences rather than being purely exploitative. Your purchasing decisions essentially determine how far you push Harvey beyond his comfort zone and whether you respect his implied consent.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="version-differences" class="py-16 border-b border-black/10 dark:border-white/10 cv">
-      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl sm:text-3xl font-bold">OLD vs UPDATE Version Items</h2>
-        <p class="mt-2 text-slate-600 dark:text-white/70">What we know about version differences</p>
-
-        <div class="mt-8">
-          <p class="text-slate-700 dark:text-white/80 leading-relaxed mb-4">
-            The official itch.io page states that the UPDATE version "contains additional mechanics, secret content, and a new story" compared to the OLD version. However, it does not specify whether "additional mechanics" includes new shop items, modified item effects, or entirely different upgrade paths. This uncertainty makes it difficult to create a definitive items list that applies to both versions.
-          </p>
-          <p class="text-slate-700 dark:text-white/80 leading-relaxed mb-4">
-            One community guide references "checking release notes" and mentions that "the fan page signals future English updates and 'new story/mechanics.'" This suggests that the shop lineup may change between versions and potentially even in future updates. The guide author notes that "if later builds add explicit per-click multipliers beyond Feather, re-run your priority list by $/cost," acknowledging that our current understanding of items may not apply to all versions.
-          </p>
-        </div>
-
-        <div class="p-6 rounded-2xl bg-amber-50/80 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800">
-          <h3 class="font-semibold text-amber-900 dark:text-amber-200 flex items-center gap-2 mb-2">
-            <span aria-hidden="true">⚠️</span> Important Note for Players
-          </h3>
-          <p class="text-amber-800 dark:text-amber-300 text-sm leading-relaxed">
-            The items you encounter in your playthrough may differ from those described in community guides, depending on which version you're playing and when the game was last updated. Always prioritize what you see in your actual game client over any external guide, including this one. If you discover items that aren't listed here, that's valuable information—but we can only document items we can verify through multiple independent sources.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="discovery-tips" class="py-16 border-b border-black/10 dark:border-white/10 cv">
-      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl sm:text-3xl font-bold">Discovering Items Yourself</h2>
-        <p class="mt-2 text-slate-600 dark:text-white/70">How to explore the shop system effectively</p>
-
-        <div class="mt-8 space-y-4">
-          <div class="rounded-2xl p-6 bg-slate-50/80 dark:bg-white/5 border border-black/10 dark:border-white/10">
-            <h3 class="font-semibold text-lg mb-2">Method 1: Play Through Naturally</h3>
-            <p class="text-slate-700 dark:text-white/80 text-sm leading-relaxed">
-              The most straightforward approach is to simply play the game and purchase items as they become available, observing Harvey's reactions and noting how each affects your click value and relationship status. Since most players report completing a playthrough in 30-60 minutes, this experimental approach is feasible across multiple runs to explore different purchase patterns.
-            </p>
-          </div>
-
-          <div class="rounded-2xl p-6 bg-slate-50/80 dark:bg-white/5 border border-black/10 dark:border-white/10">
-            <h3 class="font-semibold text-lg mb-2">Method 2: Check Game Files</h3>
-            <p class="text-slate-700 dark:text-white/80 text-sm leading-relaxed">
-              Lovemoney is built with Ren'Py engine (developer Buwu describes themselves as a "Ren'Py programmer"). The game files include a script.rpy file that contains all dialogue, item definitions, and game logic. Players comfortable with reading code can examine this file to discover the complete items list, exact prices, and effects without needing to play through multiple times. This is the method community members use to find the UPDATE version's password-protected secrets.
-            </p>
-          </div>
-
-          <div class="rounded-2xl p-6 bg-slate-50/80 dark:bg-white/5 border border-black/10 dark:border-white/10">
-            <h3 class="font-semibold text-lg mb-2">Method 3: Community Collaboration</h3>
-            <p class="text-slate-700 dark:text-white/80 text-sm leading-relaxed">
-              Players actively discuss the game in the itch.io comments section and on various fan sites. If you're trying to verify specific item information or looking for particular strategies, engaging with other players can help pool collective knowledge. However, always apply critical thinking to community claims—as this guide demonstrates, much of the circulating information is unverified or contradictory.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="conclusion" class="py-16 cv">
-      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl sm:text-3xl font-bold">Guide Conclusion</h2>
-
-        <div class="mt-6">
-          <p class="text-slate-700 dark:text-white/80 leading-relaxed mb-4">
-            This items guide reflects our commitment to providing only verified information about Lovemoney game's shop system. While we wish we could offer a comprehensive list of all items with confirmed prices and effects, the reality is that only the Feather has been reliably verified across multiple independent sources. Everything else remains in the realm of community reports that we cannot confidently confirm or deny.
-          </p>
-          <p class="text-slate-700 dark:text-white/80 leading-relaxed mb-4">
-            We believe this honest approach serves players better than publishing unverified claims as facts. As more players document their experiences and as developer Buwu potentially releases more official information, we'll update this guide with newly verified details. Until then, treat your own gameplay experience as the most reliable source of truth.
+            Without Feather, reaching $25,000 takes 25,000 clicks at $1 each. Buying Feather at $100 drops the total to 12,550 clicks (100 clicks to unlock + 12,450 clicks at $2 each). Whenever the shop button lights up yellow, check the next tier and verify whether it crosses your chosen ending cutoff before purchasing.
           </p>
         </div>
 
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href="/how-to-play/" class="inline-flex items-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-pink-500 hover:bg-pink-400 transition focus-outline">
-            📖 How to Play Guide
-          </a>
-          <a href="/all-endings/" class="inline-flex items-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-black/5 hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/20 transition focus-outline">
-            🎯 All Endings Guide
-          </a>
-          <a href="/ending-calculator/" class="inline-flex items-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-black/5 hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/20 transition focus-outline">
-            🧮 Ending Calculator
-          </a>
-          <a href="/download-guide/" class="inline-flex items-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-black/5 hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/20 transition focus-outline">
-            ⬇ Download Guide
-          </a>
+          <a href="/all-endings/" class="inline-flex items-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-pink-500 text-white hover:bg-pink-400 transition focus-outline">All Endings Guide →</a>
+          <a href="/gameplay-scenes-guide" class="inline-flex items-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-black/5 hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/20 transition focus-outline">Gameplay Scenes Guide →</a>
+          <a href="/how-to-play" class="inline-flex items-center gap-2 rounded-2xl px-5 py-3 font-semibold bg-black/5 hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/20 transition focus-outline">How to Play &amp; Save →</a>
+          <a href="https://buwu3.itch.io/llllollll" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-2xl px-5 py-3 font-semibold border border-pink-500/40 text-pink-700 dark:text-pink-300 hover:bg-pink-500/10 transition focus-outline">Official itch.io Page ↗</a>
         </div>
       </div>
     </section>

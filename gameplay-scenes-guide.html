@@ -50,8 +50,8 @@
     <meta name="theme-color" content="#0B0B12" media="(prefers-color-scheme: dark)">
 
     <!-- Tailwind CDN -->
-    <script>tailwind.config = { darkMode: 'class' };</script>
     <script src="https://cdn.tailwindcss.com/3.4.10"></script>
+    <script>tailwind.config = { darkMode: 'class' };</script>
 
     <!-- FAQ Schema -->
     <script type="application/ld+json">
@@ -161,7 +161,7 @@
     </style>
 </head>
 
-<body class="bg-white text-slate-900 dark:bg-[#0B0B12] dark:text-[#EAEAF0] antialiased selection:bg-pink-500/30">
+<body data-format="other" class="bg-white text-slate-900 dark:bg-[#0B0B12] dark:text-[#EAEAF0] antialiased selection:bg-pink-500/30">
     <a href="#content"
         class="sr-only focus:not-sr-only focus:outline-none focus:ring-2 focus:ring-pink-500 px-3 py-2 bg-black text-white absolute left-2 top-2 rounded z-50">Skip
         to content</a>
@@ -212,9 +212,9 @@
 
     <main id="content">
         <!-- HERO -->
-        <section class="py-12 sm:py-16 border-b border-black/10 dark:border-white/10">
+        <section class="py-6 sm:py-14 border-b border-black/10 dark:border-white/10">
             <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-                <nav class="flex items-center gap-2 text-sm text-slate-600 dark:text-white/60 mb-6">
+                <nav class="flex items-center gap-2 text-sm text-slate-600 dark:text-white/60 mb-3">
                     <a href="/" class="hover:text-pink-500 transition">Home</a>
                     <span>→</span>
                     <a href="/#guides" class="hover:text-pink-500 transition">Guides</a>
@@ -226,30 +226,64 @@
                     LoveMoney Scene Guide — All Gameplay Phases & Scene Unlocks
                 </h1>
                 <p class="mt-4 text-lg text-slate-700 dark:text-white/80 leading-relaxed">
-                    This guide covers all <strong>gameplay scenes and phases</strong> in LoveMoney, including what to
-                    expect at each stage, how to unlock specific content, and content warnings for sensitive material.
-                    Perfect for players who want to know what's ahead before committing to certain paths.
+                    Every LoveMoney scene unlocks by progression milestone or shop choice: stay on safe items (Feather, Brush, Wreath) for the mild <strong>Savior</strong> scenes, buy <strong>Soap</strong> to enter the explicit 18+ Intimacy phase, or click the hidden dark purple box in the top-right corner of the <strong>UPDATE</strong> start screen for secret password scenes.
                 </p>
+                <p class="mt-3 text-sm text-slate-500 dark:text-white/60">LoveMoney Game · Updated December 6, 2026 · No separate “no-blur” patch needed for official itch.io builds</p>
+
+                <!-- Quick Unlock Summary Table -->
+                <h2 class="mt-5 text-xl font-bold">Quick Scene Unlock Summary</h2>
+                <div class="mt-3 overflow-x-auto rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-white/5">
+                    <table class="min-w-full text-left text-sm">
+                        <thead class="bg-slate-100 dark:bg-white/10">
+                            <tr>
+                                <th scope="col" class="px-4 py-3 font-bold">Scene Group</th>
+                                <th scope="col" class="px-4 py-3 font-bold">How to Unlock</th>
+                                <th scope="col" class="px-4 py-3 font-bold">Rating / Blur Note</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-black/10 dark:divide-white/10">
+                            <tr>
+                                <th scope="row" class="px-4 py-3 font-semibold">Intro &amp; Safe Shop Scenes</th>
+                                <td class="px-4 py-3">$0–$25,000 using Feather, Brush, and Wreath only</td>
+                                <td class="px-4 py-3">Mild / Safe; leads to The Savior ending</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="px-4 py-3 font-semibold">Soap / 18+ Intimacy Scenes</th>
+                                <td class="px-4 py-3">Purchase Soap (final item) in Harvey's shop</td>
+                                <td class="px-4 py-3">Explicit 18+ (unblurred in official itch.io build; only YouTube videos add blur)</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="px-4 py-3 font-semibold">UPDATE Secret Password Scenes</th>
+                                <td class="px-4 py-3">Click hidden dark purple box at upper-right of UPDATE start screen</td>
+                                <td class="px-4 py-3">Lore &amp; horror twist; UPDATE build only</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <figure class="mt-6 mx-auto max-w-[630px] overflow-hidden rounded-2xl border border-black/10 bg-slate-50 dark:border-white/10 dark:bg-white/5">
+                    <img src="/images/lovemoney-official-cover.webp" alt="Official LoveMoney artwork showing Harvey Harvington" width="630" height="500" class="w-full h-auto max-h-[min(70vh,500px)] object-contain mx-auto" loading="lazy" />
+                </figure>
 
                 <!-- Content Warning -->
-                <div class="mt-6 p-6 rounded-2xl bg-red-50/80 dark:bg-red-900/10 border-2 border-red-500">
+                <div class="mt-6 p-5 rounded-2xl bg-red-50/80 dark:bg-red-900/10 border border-red-400">
                     <h2 class="font-semibold text-red-900 dark:text-red-200 flex items-center gap-2 text-lg">
-                        <span aria-hidden="true">🔞</span> 18+ Content Warning
+                        <span aria-hidden="true">🔞</span> 18+ Content Warning &amp; No-Blur Note
                     </h2>
                     <p class="mt-2 text-sm text-red-800 dark:text-red-300">
-                        LoveMoney contains <strong>explicit adult content</strong> that varies based on your choices.
-                        This guide describes scene types without graphic detail. By continuing, you confirm you're 18+
-                        and understand the game's mature nature.
+                        LoveMoney contains explicit adult content in the Soap branch. The official itch.io download is already unblurred—see our <a href="/uncensored-version" class="underline font-semibold">Uncensored &amp; No-Blur Guide</a> for safe official files.
                     </p>
                 </div>
 
                 <div class="mt-6 flex flex-wrap items-center gap-3">
                     <a href="#scene-phases"
-                        class="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold bg-pink-500 hover:bg-pink-400 transition focus-outline">View
+                        class="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold bg-pink-500 text-white hover:bg-pink-400 transition focus-outline">View
                         Scene Phases</a>
                     <a href="/all-endings/"
                         class="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold bg-black/5 hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/20 transition focus-outline">All
                         Endings Guide</a>
+                    <a href="/lovemoney-update/"
+                        class="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold bg-black/5 hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/20 transition focus-outline">UPDATE Password Guide</a>
                 </div>
             </div>
         </section>
