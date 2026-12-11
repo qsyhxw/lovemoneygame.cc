@@ -21,7 +21,7 @@
       "name": "LoveMoney 原版 itch.io 下载包列表（OLD / UPDATE）",
       "type": "page_hash",
       "url": "https://buwu3.itch.io/llllollll",
-      "extract": "<div class=\"upload_list_widget[^>]*>(.*?)<div class=\"game_comments_widget",
+      "extract": "<div[^>]*class=\"upload_list_widget[^>]*>(.*?)<div[^>]*class=\"game_comments_widget",
       "strip_html": true,
       "min_chars": 100,
       "affected": [
@@ -36,7 +36,7 @@
       "name": "LoveMoney PERFECT itch.io 下载包列表（PC / Mac / Android）",
       "type": "page_hash",
       "url": "https://buwu3.itch.io/lovemoney-perfect",
-      "extract": "<div class=\"upload_list_widget[^>]*>(.*?)<div class=\"game_comments_widget",
+      "extract": "<div[^>]*class=\"upload_list_widget[^>]*>(.*?)<div[^>]*class=\"game_comments_widget",
       "strip_html": true,
       "min_chars": 80,
       "affected": [
