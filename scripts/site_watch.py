@@ -9,6 +9,7 @@ newest issue per source), so the workflow only needs `issues: write`.
 First run for a source records a baseline issue and closes it immediately.
 Env: GITHUB_TOKEN, GITHUB_REPOSITORY (owner/repo). Without them, dry-run only.
 """
+from email.utils import parsedate_to_datetime
 import argparse, base64, gzip, hashlib, html, json, os, re, sys, time
 import urllib.error, urllib.parse, urllib.request, urllib.robotparser
 import xml.etree.ElementTree as ET
@@ -21,6 +22,18 @@ STATE_RE = re.compile(r"<!-- site-watch-state (\S+) -->")
 
 class WatchError(Exception):
     pass
+
+
+def rate_limit_delay(value, attempt):
+    fallback = 30 * (2 ** attempt)
+    try:
+        seconds = int(value)
+    except ValueError:
+        try:
+            seconds = parsedate_to_datetime(value).timestamp() - time.time()
+        except (ValueError, TypeError, OverflowError, OSError):
+            return fallback
+    return max(fallback, seconds)
 
 
 def http_get(url, headers=None, tries=3):
@@ -39,7 +52,16 @@ def http_get(url, headers=None, tries=3):
             last = e
             if isinstance(e, urllib.error.HTTPError) and e.code in (401, 403, 404):
                 break
-            time.sleep(5 * (i + 1))
+            if i + 1 == tries:
+                break
+            delay = 5 * (i + 1)
+            if isinstance(e, urllib.error.HTTPError) and e.code == 429:
+                delay = rate_limit_delay((e.headers or {}).get("Retry-After", ""), i)
+                if delay > 120:
+                    print(f"{url}: Retry-After exceeds retry budget, stopping", file=sys.stderr)
+                    break
+                print(f"{url}: HTTP 429, retrying in {delay:.1f}s", file=sys.stderr)
+            time.sleep(delay)
     raise WatchError(f"fetch failed {url}: {last}")
 
 
@@ -223,10 +245,17 @@ def run_sentinel(cfg, issues):
     label = cfg.get("label", "auto-sentinel")
     issues.ensure_label(label, "d93f0b")
     failures = []
+    last_request = {}
     for src in cfg["sources"]:
         key = f"sentinel:{src['id']}"
         try:
-            fp, summary, rows = snapshot(src)
+            host = urllib.parse.urlsplit(src.get("url", "")).hostname
+            if host and host in last_request:
+                time.sleep(max(0, 10 - (time.monotonic() - last_request[host])))
+            try:
+                fp, summary, rows = snapshot(src)
+            finally:
+                last_request[host] = time.monotonic()
             prev, prev_url = issues.last_state(label, key)
             state = {"fp": fp, "summary": summary, "at": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())}
             if prev is None:
