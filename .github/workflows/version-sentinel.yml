@@ -19,7 +19,9 @@ concurrency:
 jobs:
   sentinel:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
+    outputs:
+      retry_ids: ${{ steps.check.outputs.retry_ids }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -28,11 +30,48 @@ jobs:
         with:
           python-version: '3.12'
       - name: Check sources and open issues on change
+        id: check
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GMAIL_USERNAME: ${{ secrets.GMAIL_USERNAME }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           PATCH_ALERT_EMAIL: ${{ secrets.PATCH_ALERT_EMAIL }}
-        run: >
-          python scripts/site_watch.py sentinel --config config/sentinel.json
-          ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
+        run: |
+          set +e
+          args=(sentinel --config config/sentinel.json --defer-429-file "$RUNNER_TEMP/retry-ids.txt")
+          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          python scripts/site_watch.py "${args[@]}"
+          rc=$?
+          ids=""
+          if [ -f "$RUNNER_TEMP/retry-ids.txt" ]; then
+            ids="$(tr -d '\r\n' < "$RUNNER_TEMP/retry-ids.txt")"
+          fi
+          echo "retry_ids=$ids" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+  sentinel-retry:
+    needs: sentinel
+    if: ${{ always() && !cancelled() && needs.sentinel.outputs.retry_ids != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Retry rate-limited sources on a fresh runner
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GMAIL_USERNAME: ${{ secrets.GMAIL_USERNAME }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          PATCH_ALERT_EMAIL: ${{ secrets.PATCH_ALERT_EMAIL }}
+          RETRY_IDS: ${{ needs.sentinel.outputs.retry_ids }}
+        run: |
+          args=(sentinel --config config/sentinel.json --only "$RETRY_IDS")
+          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          python scripts/site_watch.py "${args[@]}"

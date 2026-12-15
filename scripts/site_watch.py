@@ -10,7 +10,7 @@ First run for a source records a baseline issue and closes it immediately.
 Env: GITHUB_TOKEN, GITHUB_REPOSITORY (owner/repo). Without them, dry-run only.
 """
 from email.utils import parsedate_to_datetime
-import argparse, base64, gzip, hashlib, html, json, os, re, sys, time
+import argparse, base64, gzip, hashlib, html, http.cookiejar, json, os, re, sys, time
 import urllib.error, urllib.parse, urllib.request, urllib.robotparser
 import xml.etree.ElementTree as ET
 
@@ -18,10 +18,33 @@ UA = "site-watch/1.0 (+notify-only; fan site content freshness)"
 API = "https://api.github.com"
 BODY_LIMIT = 60000
 STATE_RE = re.compile(r"<!-- site-watch-state (\S+) -->")
+HOST_SPACING = 10
+RATE_LIMIT_COOLDOWN = 30
+TWO_PART_TLDS = frozenset({"co.uk", "org.uk", "ac.uk", "com.au", "net.au", "org.au", "co.jp", "ne.jp", "com.cn", "net.cn", "org.cn"})
+_COOKIE_JAR = http.cookiejar.CookieJar()
+urllib.request.install_opener(urllib.request.build_opener(urllib.request.HTTPCookieProcessor(_COOKIE_JAR)))
+LAST_RATE_LIMIT = {}
 
 
 class WatchError(Exception):
     pass
+
+
+class RateLimitError(WatchError):
+    pass
+
+
+def rate_limit_key(url):
+    """Group subdomains under one site bucket (e.g. *.itch.io -> itch.io)."""
+    host = (urllib.parse.urlsplit(url or "").hostname or "").lower().rstrip(".")
+    if not host or "." not in host:
+        return host
+    parts = host.split(".")
+    if all(p.isdigit() for p in parts):
+        return host
+    if len(parts) >= 3 and ".".join(parts[-2:]) in TWO_PART_TLDS:
+        return ".".join(parts[-3:])
+    return ".".join(parts[-2:])
 
 
 def rate_limit_delay(value, attempt):
@@ -36,11 +59,26 @@ def rate_limit_delay(value, attempt):
     return max(fallback, seconds)
 
 
+def _rate_limit_diag(headers):
+    if not headers:
+        return ""
+    bits = []
+    for k in ("Retry-After", "Server", "Cf-Ray"):
+        v = headers.get(k)
+        if v:
+            bits.append(f"{k.lower()}={v}")
+    return f" ({', '.join(bits)})" if bits else ""
+
+
 def http_get(url, headers=None, tries=3):
     last = None
+    bucket = rate_limit_key(url)
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
+            req = urllib.request.Request(
+                url,
+                headers={"User-Agent": UA, "Accept-Encoding": "gzip", **(headers or {})},
+            )
             with urllib.request.urlopen(req, timeout=40) as r:
                 data = r.read()
             if data[:2] == b"\x1f\x8b":
@@ -50,18 +88,24 @@ def http_get(url, headers=None, tries=3):
             return data
         except (urllib.error.URLError, TimeoutError, WatchError) as e:
             last = e
+            is_429 = isinstance(e, urllib.error.HTTPError) and e.code == 429
+            if is_429 and bucket:
+                LAST_RATE_LIMIT[bucket] = time.monotonic()
             if isinstance(e, urllib.error.HTTPError) and e.code in (401, 403, 404):
                 break
             if i + 1 == tries:
                 break
             delay = 5 * (i + 1)
-            if isinstance(e, urllib.error.HTTPError) and e.code == 429:
+            if is_429:
+                diag = _rate_limit_diag(e.headers)
                 delay = rate_limit_delay((e.headers or {}).get("Retry-After", ""), i)
                 if delay > 120:
-                    print(f"{url}: Retry-After exceeds retry budget, stopping", file=sys.stderr)
+                    print(f"{url}: Retry-After exceeds retry budget{diag}, stopping", file=sys.stderr)
                     break
-                print(f"{url}: HTTP 429, retrying in {delay:.1f}s", file=sys.stderr)
+                print(f"{url}: HTTP 429{diag}, retrying in {delay:.1f}s", file=sys.stderr)
             time.sleep(delay)
+    if isinstance(last, urllib.error.HTTPError) and last.code == 429:
+        raise RateLimitError(f"fetch failed {url}: {last}")
     raise WatchError(f"fetch failed {url}: {last}")
 
 
@@ -241,58 +285,116 @@ def snapshot(src):
     raise WatchError("unknown source type " + t)
 
 
-def run_sentinel(cfg, issues):
+def select_sources(sources, only=None):
+    if not only:
+        return list(sources)
+    wanted = [s.strip() for s in only.split(",") if s.strip()]
+    known = {s["id"] for s in sources}
+    unknown = [sid for sid in wanted if sid not in known]
+    if unknown:
+        raise WatchError(f"unknown source id(s) in --only: {', '.join(unknown)}")
+    want_set = set(wanted)
+    return [s for s in sources if s["id"] in want_set]
+
+
+def _check_source(cfg, src, label, issues, last_request):
+    key = f"sentinel:{src['id']}"
+    bucket = rate_limit_key(src.get("url", ""))
+    if bucket and bucket in last_request:
+        spacing = RATE_LIMIT_COOLDOWN if bucket in LAST_RATE_LIMIT else HOST_SPACING
+        wait = spacing - (time.monotonic() - last_request[bucket])
+        if wait > 0:
+            time.sleep(wait)
+    try:
+        fp, summary, rows = snapshot(src)
+    finally:
+        if bucket:
+            last_request[bucket] = time.monotonic()
+    prev, prev_url = issues.last_state(label, key)
+    state = {"fp": fp, "summary": summary, "at": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())}
+    if prev is None:
+        url = issues.create(f"[哨兵基线] {src['id']} 已记录", f"首次记录基线：`{fp}`，之后有变化才会通知。",
+                            label, key, state, close=True)
+        print(f"{src['id']}: baseline {url}")
+        return
+    if prev.get("fp") == fp:
+        print(f"{src['id']}: unchanged")
+        return
+    body = [f"**来源**：{src.get('name', src['id'])}（{src['type']}）  ", f"**检测时间**：{state['at']}  ",
+            f"**上次记录**：{prev.get('at')} {prev_url or ''}", "", "### 变化"]
+    if rows:
+        old = set(prev.get("summary", {}).get("ids", []))
+        new_rows = [r for r in rows if r["id"] not in old] or rows[:1]
+        body += [f"- {r.get('date', '')} [{r['title']}]({r['url']})" for r in new_rows]
+    elif "values" in summary:
+        ov = prev.get("summary", {}).get("values", {})
+        body += [f"- `{k}`: `{ov.get(k)}` → `{v}`" for k, v in summary["values"].items() if ov.get(k) != v]
+    else:
+        body.append(f"- 页面内容指纹 `{prev['fp']}` → `{fp}`（{summary['chars']} 字符）。开头：{summary['head'][:600]}")
+    if src.get("note"):
+        body += ["", f"> {src['note']}"]
+    body += ["", "### 可能受影响的页面"]
+    body += [f"- {p}" for p in src.get("affected", [])] or ["- （配置未列出，处理时从生成源依赖查找）"]
+    body += ["", "### 建议处理分类（处理时勾选）", "- [ ] 数值直接修改（生成源/data 中的字段）",
+             "- [ ] 需要人工判断（推荐、Tier、路线、机制解释）", "- [ ] 可能需要新建页面（进 01 题库评估）",
+             "- [ ] 无需改动（说明原因）", handoff(cfg, "weihu")]
+    title_hint = rows[0]["title"][:60] if rows else fp
+    url = issues.create(f"[哨兵] {src['id']} 有更新：{title_hint}", "\n".join(body), label, key, state)
+    changes = body[body.index("### 变化") + 1: body.index("### 可能受影响的页面") - 1]
+    note(f"{src.get('name', src['id'])} 有更新", url,
+         "\n".join(f"   {x}" for x in changes if x.strip() and not x.startswith(">")) + "\n   可能受影响：" + ("；".join(src.get("affected", [])) or "见 Issue"))
+    print(f"{src['id']}: CHANGED -> {url}")
+
+
+def run_sentinel(cfg, issues, only=None, deferred=None):
     label = cfg.get("label", "auto-sentinel")
     issues.ensure_label(label, "d93f0b")
+    LAST_RATE_LIMIT.clear()
     failures = []
     last_request = {}
-    for src in cfg["sources"]:
-        key = f"sentinel:{src['id']}"
+    succeeded_buckets = set()
+    rate_limited = []
+    sources = select_sources(cfg["sources"], only)
+
+    for src in sources:
+        bucket = rate_limit_key(src.get("url", ""))
         try:
-            host = urllib.parse.urlsplit(src.get("url", "")).hostname
-            if host and host in last_request:
-                time.sleep(max(0, 10 - (time.monotonic() - last_request[host])))
-            try:
-                fp, summary, rows = snapshot(src)
-            finally:
-                last_request[host] = time.monotonic()
-            prev, prev_url = issues.last_state(label, key)
-            state = {"fp": fp, "summary": summary, "at": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())}
-            if prev is None:
-                url = issues.create(f"[哨兵基线] {src['id']} 已记录", f"首次记录基线：`{fp}`，之后有变化才会通知。",
-                                    label, key, state, close=True)
-                print(f"{src['id']}: baseline {url}")
-                continue
-            if prev.get("fp") == fp:
-                print(f"{src['id']}: unchanged")
-                continue
-            body = [f"**来源**：{src.get('name', src['id'])}（{src['type']}）  ", f"**检测时间**：{state['at']}  ",
-                    f"**上次记录**：{prev.get('at')} {prev_url or ''}", "", "### 变化"]
-            if rows:
-                old = set(prev.get("summary", {}).get("ids", []))
-                new_rows = [r for r in rows if r["id"] not in old] or rows[:1]
-                body += [f"- {r.get('date', '')} [{r['title']}]({r['url']})" for r in new_rows]
-            elif "values" in summary:
-                ov = prev.get("summary", {}).get("values", {})
-                body += [f"- `{k}`: `{ov.get(k)}` → `{v}`" for k, v in summary["values"].items() if ov.get(k) != v]
-            else:
-                body.append(f"- 页面内容指纹 `{prev['fp']}` → `{fp}`（{summary['chars']} 字符）。开头：{summary['head'][:600]}")
-            if src.get("note"):
-                body += ["", f"> {src['note']}"]
-            body += ["", "### 可能受影响的页面"]
-            body += [f"- {p}" for p in src.get("affected", [])] or ["- （配置未列出，处理时从生成源依赖查找）"]
-            body += ["", "### 建议处理分类（处理时勾选）", "- [ ] 数值直接修改（生成源/data 中的字段）",
-                     "- [ ] 需要人工判断（推荐、Tier、路线、机制解释）", "- [ ] 可能需要新建页面（进 01 题库评估）",
-                     "- [ ] 无需改动（说明原因）", handoff(cfg, "weihu")]
-            title_hint = rows[0]["title"][:60] if rows else fp
-            url = issues.create(f"[哨兵] {src['id']} 有更新：{title_hint}", "\n".join(body), label, key, state)
-            changes = body[body.index("### 变化") + 1: body.index("### 可能受影响的页面") - 1]
-            note(f"{src.get('name', src['id'])} 有更新", url,
-                 "\n".join(f"   {x}" for x in changes if x.strip() and not x.startswith(">")) + "\n   可能受影响：" + ("；".join(src.get("affected", [])) or "见 Issue"))
-            print(f"{src['id']}: CHANGED -> {url}")
+            _check_source(cfg, src, label, issues, last_request)
+            if bucket:
+                succeeded_buckets.add(bucket)
+        except RateLimitError as e:
+            if bucket:
+                LAST_RATE_LIMIT[bucket] = time.monotonic()
+            rate_limited.append((src, e))
+            print(f"{src['id']}: RATE_LIMITED (pass 1) {e}", file=sys.stderr)
         except Exception as e:  # one bad source must not hide others
             failures.append(f"{src['id']}: {e}")
             print(f"{src['id']}: FAILED {e}", file=sys.stderr)
+
+    # Second pass only for buckets that had at least one success in pass 1 (intermittent 429).
+    remaining_429 = []
+    for src, first_err in rate_limited:
+        bucket = rate_limit_key(src.get("url", ""))
+        if bucket and bucket not in succeeded_buckets:
+            remaining_429.append((src, first_err))
+            continue
+        try:
+            print(f"{src['id']}: retrying in second pass after cooldown", file=sys.stderr)
+            _check_source(cfg, src, label, issues, last_request)
+        except RateLimitError as e:
+            remaining_429.append((src, e))
+        except Exception as e:
+            failures.append(f"{src['id']}: {e}")
+            print(f"{src['id']}: FAILED {e}", file=sys.stderr)
+
+    for src, err in remaining_429:
+        if deferred is not None:
+            deferred.append(src["id"])
+            print(f"{src['id']}: DEFERRED_429 {err}", file=sys.stderr)
+        else:
+            failures.append(f"{src['id']}: {err}")
+            print(f"{src['id']}: FAILED {err}", file=sys.stderr)
+
     return failures
 
 
@@ -408,11 +510,20 @@ def main():
     ap.add_argument("mode", choices=["sentinel", "competitors"])
     ap.add_argument("--config", required=True)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--only", default="", help="Comma-separated sentinel source IDs to check")
+    ap.add_argument("--defer-429-file", default="", help="Write remaining HTTP 429 source IDs to this file for a retry job")
     a = ap.parse_args()
     with open(a.config, encoding="utf-8") as f:
         cfg = json.load(f)
     issues = Issues(a.dry_run)
-    failures = (run_sentinel if a.mode == "sentinel" else run_competitors)(cfg, issues)
+    deferred = [] if (a.mode == "sentinel" and a.defer_429_file) else None
+    if a.mode == "sentinel":
+        failures = run_sentinel(cfg, issues, only=a.only or None, deferred=deferred)
+    else:
+        failures = run_competitors(cfg, issues)
+    if a.defer_429_file:
+        with open(a.defer_429_file, "w", encoding="utf-8") as f:
+            f.write(",".join(deferred or []))
     try:
         send_digest(cfg, a.mode, failures, a.dry_run)
     except Exception as e:  # email trouble must not hide the Issues already opened
@@ -420,7 +531,12 @@ def main():
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as f:
-            f.write(("Failures:\n- " + "\n- ".join(failures)) if failures else "All sources checked.\n")
+            if failures:
+                f.write("Failures:\n- " + "\n- ".join(failures) + "\n")
+            if deferred:
+                f.write("Deferred HTTP 429 sources for retry job: " + ", ".join(deferred) + "\n")
+            if not failures and not deferred:
+                f.write("All sources checked.\n")
     sys.exit(1 if failures else 0)
 
 
