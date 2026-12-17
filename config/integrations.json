@@ -21,6 +21,11 @@
         "harvey-harvington-voice-actor.html",
         "harvey-harvington-wife/index.html",
         "harvey-harvington.html",
+        "helping-your-boyfriend/all-endings/index.html",
+        "helping-your-boyfriend/characters/index.html",
+        "helping-your-boyfriend/download-and-controls/index.html",
+        "helping-your-boyfriend/index.html",
+        "helping-your-boyfriend/phone-number-and-address/index.html",
         "how-to-get-lovemoney.html",
         "how-to-play.html",
         "index.html",
@@ -109,6 +114,11 @@
         "harvey-harvington-voice-actor.html",
         "harvey-harvington-wife/index.html",
         "harvey-harvington.html",
+        "helping-your-boyfriend/all-endings/index.html",
+        "helping-your-boyfriend/characters/index.html",
+        "helping-your-boyfriend/download-and-controls/index.html",
+        "helping-your-boyfriend/index.html",
+        "helping-your-boyfriend/phone-number-and-address/index.html",
         "how-to-get-lovemoney.html",
         "how-to-play.html",
         "index.html",
@@ -436,6 +446,11 @@
         "harvey-harvington-abs.html",
         "harvey-harvington-voice-actor.html",
         "harvey-harvington-wife/index.html",
+        "helping-your-boyfriend/all-endings/index.html",
+        "helping-your-boyfriend/characters/index.html",
+        "helping-your-boyfriend/download-and-controls/index.html",
+        "helping-your-boyfriend/index.html",
+        "helping-your-boyfriend/phone-number-and-address/index.html",
         "how-to-get-lovemoney.html",
         "how-to-play.html",
         "index.html",
@@ -1090,6 +1105,34 @@
           "location": "body",
           "tag": "script",
           "text_sha256": "85bb3cb6934c175c282e5f9c6e922aa1bba03ab56336f2183f425e5dd31d6b31"
+        }
+      ]
+    },
+    {
+      "id": "hyb-hub-interactive",
+      "enabled": true,
+      "authorization": "2026-12-17 GAME_HUB addition: interactive filters, copy controls, and mobile nav for /helping-your-boyfriend/.",
+      "include": [
+        "helping-your-boyfriend/about/index.html",
+        "helping-your-boyfriend/all-endings/index.html",
+        "helping-your-boyfriend/characters/index.html",
+        "helping-your-boyfriend/contact/index.html",
+        "helping-your-boyfriend/download-and-controls/index.html",
+        "helping-your-boyfriend/index.html",
+        "helping-your-boyfriend/phone-number-and-address/index.html"
+      ],
+      "exclude": [],
+      "checks": [
+        {
+          "attrs": {
+            "src": "/assets/helping-your-boyfriend/hub.js"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "count": 1,
+          "location": "body",
+          "tag": "script"
         }
       ]
     }

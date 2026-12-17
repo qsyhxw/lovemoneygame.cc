@@ -1,0 +1,206 @@
+{
+  "game": {
+    "name": "Helping Your Boyfriend",
+    "slug": "helping-your-boyfriend",
+    "base_path": "/helping-your-boyfriend/",
+    "site_origin": "https://lovemoneygame.cc",
+    "site_name": "LoveMoney Game",
+    "version": "1.0.2",
+    "updated": "2026-12-17",
+    "updated_display": "December 17, 2026",
+    "release_date": "October 1, 2026",
+    "developers": "Zieelane & Mousefishdog",
+    "engine": "Unity (Naninovel)",
+    "official_url": "https://zieelane.itch.io/helping-your-boyfriend",
+    "contact_email": "qsyhxw@gmail.com",
+    "endings_count": 4,
+    "minigames_count": 5,
+    "languages": [
+      "English",
+      "Thai",
+      "Portuguese (Brazil)",
+      "Spanish (Latin America)",
+      "French",
+      "Russian",
+      "Arabic"
+    ]
+  },
+  "nav": [
+    { "label": "Overview", "url": "/helping-your-boyfriend/" },
+    { "label": "All Endings", "url": "/helping-your-boyfriend/all-endings/" },
+    { "label": "Phone & Address", "url": "/helping-your-boyfriend/phone-number-and-address/" },
+    { "label": "Characters", "url": "/helping-your-boyfriend/characters/" },
+    { "label": "Download & Controls", "url": "/helping-your-boyfriend/download-and-controls/" }
+  ],
+  "pages": [
+    {
+      "id": "hub",
+      "path": "helping-your-boyfriend/index.html",
+      "url": "/helping-your-boyfriend/",
+      "format": "hub",
+      "title": "Helping Your Boyfriend Guide & Wiki (v1.0.2)",
+      "description": "Helping Your Boyfriend guide (v1.0.2): unlock all 4 endings, copy phone 015767438 and the Silverwood address, check characters, and download free.",
+      "h1": "Helping Your Boyfriend Guide & Wiki",
+      "og_image": "/assets/helping-your-boyfriend/promo/hero-adrian.webp",
+      "ads": true
+    },
+    {
+      "id": "endings",
+      "path": "helping-your-boyfriend/all-endings/index.html",
+      "url": "/helping-your-boyfriend/all-endings/",
+      "format": "location",
+      "title": "Helping Your Boyfriend All Endings Guide (1–4)",
+      "description": "Step-by-step walkthrough for all 4 Helping Your Boyfriend endings with Adrian and Ian affection thresholds, route finder, and save checkpoints.",
+      "h1": "Helping Your Boyfriend All Endings Guide (1–4)",
+      "og_image": "/assets/helping-your-boyfriend/gameplay/night1-pill-choice.webp",
+      "ads": true
+    },
+    {
+      "id": "puzzle",
+      "path": "helping-your-boyfriend/phone-number-and-address/index.html",
+      "url": "/helping-your-boyfriend/phone-number-and-address/",
+      "format": "location",
+      "title": "Helping Your Boyfriend Phone Number, Address & Key Guide",
+      "description": "Exact Helping Your Boyfriend phone number (015767438), Silverwood address, key requirement, and locked-room call walkthrough for Endings 3 and 4.",
+      "h1": "Helping Your Boyfriend Phone Number, Address & Key Guide",
+      "og_image": "/assets/helping-your-boyfriend/gameplay/arm-phone-clue.webp",
+      "ads": true
+    },
+    {
+      "id": "characters",
+      "path": "helping-your-boyfriend/characters/index.html",
+      "url": "/helping-your-boyfriend/characters/",
+      "format": "database",
+      "title": "Helping Your Boyfriend Characters & Voice Cast",
+      "description": "Helping Your Boyfriend character roster covering Dr. Adrian Winchester, Ian Winchester, Oliver Freeman, and MC with voice cast and route impact.",
+      "h1": "Helping Your Boyfriend Characters & Voice Cast",
+      "og_image": "/assets/helping-your-boyfriend/gameplay/adrian-hospital-intro.webp",
+      "ads": true
+    },
+    {
+      "id": "download",
+      "path": "helping-your-boyfriend/download-and-controls/index.html",
+      "url": "/helping-your-boyfriend/download-and-controls/",
+      "format": "platform",
+      "title": "Helping Your Boyfriend Download & Controls (v1.0.2)",
+      "description": "Download Helping Your Boyfriend free on Windows, macOS, and Android (v1.0.2), check iOS and Steam status, keyboard QTE controls, and minigame tips.",
+      "h1": "Helping Your Boyfriend Download, Platforms & Controls",
+      "og_image": "/assets/helping-your-boyfriend/gameplay/doll-disassembly-minigame.webp",
+      "ads": true
+    },
+    {
+      "id": "about",
+      "path": "helping-your-boyfriend/about/index.html",
+      "url": "/helping-your-boyfriend/about/",
+      "format": "other",
+      "title": "About the Helping Your Boyfriend Guide Hub | LoveMoney Game",
+      "description": "About this unofficial Helping Your Boyfriend guide section on LoveMoney Game, including version tracking and correction policy.",
+      "h1": "About This Helping Your Boyfriend Guide Hub",
+      "og_image": "/assets/helping-your-boyfriend/promo/hero-adrian.webp",
+      "ads": false
+    },
+    {
+      "id": "contact",
+      "path": "helping-your-boyfriend/contact/index.html",
+      "url": "/helping-your-boyfriend/contact/",
+      "format": "other",
+      "title": "Contact | Helping Your Boyfriend Guide Hub",
+      "description": "Send factual corrections, new patch notes, or feedback for the Helping Your Boyfriend guide hub on LoveMoney Game.",
+      "h1": "Contact & Corrections",
+      "og_image": "/assets/helping-your-boyfriend/promo/hero-adrian.webp",
+      "ads": false
+    }
+  ],
+  "endings": [
+    {
+      "id": "ending-1",
+      "number": 1,
+      "name": "My Boyfriend Is the Best",
+      "short_tag": "Stay Route",
+      "adrian": "High (or any if Night 1 pill refused)",
+      "ian": "Low",
+      "key_choices": "Refuse Ian's pill on Night 1, OR take the pill and choose \"Don't\" when offered the Day 3 scalpel prompt.",
+      "outcome": "You remain under Adrian's care while the closing newspaper praises him as an eligible bachelor."
+    },
+    {
+      "id": "ending-2",
+      "number": 2,
+      "name": "Nobody's Home",
+      "short_tag": "Unassisted Escape",
+      "adrian": "High (> -3) or skip the phone call",
+      "ian": "Low",
+      "key_choices": "Take Ian's Night 1 pill, spit out Adrian's Day 2 medicine, use the scalpel on Day 3, then leave without completing Oliver's call and address.",
+      "outcome": "You escape the confrontation but never summon Oliver to the house, leaving the mystery unresolved."
+    },
+    {
+      "id": "ending-3",
+      "number": 3,
+      "name": "The Empty Cage",
+      "short_tag": "Solo Rescue",
+      "adrian": "Low (<= -3 to loot the key)",
+      "ian": "Low (< 40)",
+      "key_choices": "Keep Adrian <= -3, loot the key from his body, unlock the hidden room, dial 015767438, and give 742 Silverwood Creek Lane, Silverwood Springs, CA 95401 while keeping Ian < 40.",
+      "outcome": "Oliver rescues you from the house, while Ian stays distant from your recovery."
+    },
+    {
+      "id": "ending-4",
+      "number": 4,
+      "name": "Moving Forward",
+      "short_tag": "Best / Ian Rescue",
+      "adrian": "Low (<= -3 to loot the key)",
+      "ian": "High (>= 40; > 14 by Night 2)",
+      "key_choices": "Complete the same key, locked-room phone (015767438), and Silverwood address rescue route as Ending 3, while raising Ian's affection to 40+ with supportive replies.",
+      "outcome": "Oliver rescues you and you reach the most hopeful ending, staying in touch with Ian as you both recover."
+    }
+  ],
+  "characters": [
+    {
+      "order": 1,
+      "name": "Dr. Adrian Winchester",
+      "role_key": "antagonist",
+      "role_label": "Doctor Boyfriend",
+      "voice": "Vertin Vii",
+      "avatar": "/assets/helping-your-boyfriend/avatars/adrian.webp",
+      "affection_rule": "Keep <= -3 to unlock body-search for the locked-room key on Day 3.",
+      "summary": "30-year-old Head of Diagnostic Pathology at Valleybrook Hospital. Warm and doting on the surface, obsessive and controlling behind closed doors."
+    },
+    {
+      "order": 2,
+      "name": "Ian Winchester",
+      "role_key": "ally",
+      "role_label": "Adrian's Brother",
+      "voice": "BigG",
+      "avatar": "/assets/helping-your-boyfriend/avatars/ian.webp",
+      "affection_rule": "> 14 by Night 2 unlocks his free-time scene; >= 40 upgrades Ending 3 into Ending 4.",
+      "summary": "The masked night visitor who offers the first pill and later gives you a miniature scalpel. Dreams of opening a flower shop once free."
+    },
+    {
+      "order": 3,
+      "name": "Oliver Freeman",
+      "role_key": "ally",
+      "role_label": "Outside Rescuer",
+      "voice": "Omong",
+      "avatar": "/assets/helping-your-boyfriend/avatars/oliver.webp",
+      "affection_rule": "No affection bar; reached by dialing 015767438 and choosing the exact Silverwood address.",
+      "summary": "An outside contact who has searched for you for nearly a month. Answering his location question unlocks Endings 3 and 4."
+    },
+    {
+      "order": 4,
+      "name": "Protagonist (MC)",
+      "role_key": "player",
+      "role_label": "Playable Character",
+      "voice": "Unvoiced (Custom)",
+      "avatar": "/assets/helping-your-boyfriend/avatars/protagonist.webp",
+      "affection_rule": "Customizable name, pronouns (he/she/they), and body type.",
+      "summary": "Confined indoors by a leg illness and waking late at night to take apart dolls until the Night 1 pill triggers the escape investigation."
+    }
+  ],
+  "platforms": [
+    { "platform": "Windows (PC)", "available": "Yes (Free)", "file": "Helping-Your-Boyfriend-PC-1.0.2.zip (212 MB)", "source": "Official itch.io page" },
+    { "platform": "macOS", "available": "Yes (Free)", "file": "Helping-Your-Boyfriend-MAC-1.0.2.zip (220 MB)", "source": "Official itch.io page" },
+    { "platform": "Android", "available": "Yes (Free APK)", "file": "Helping-Your-Boyfriend-Android-1.0.2.apk (204 MB)", "source": "Official itch.io page" },
+    { "platform": "Web Browser", "available": "No official web build", "file": "Download required (Unity/Naninovel build)", "source": "Not hosted on itch.io web player" },
+    { "platform": "iOS (iPhone / iPad)", "available": "Not available", "file": "No App Store or IPA release listed", "source": "Confirmed on itch.io v1.0.2" },
+    { "platform": "Steam", "available": "Not available", "file": "itch.io exclusive as of December 2026", "source": "No Steam store page listed" }
+  ]
+}
