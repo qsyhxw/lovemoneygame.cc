@@ -1,0 +1,215 @@
+{
+  "game": "Dating Killmulator",
+  "slug": "dating-killmulator",
+  "hub_url": "/dating-killmulator/",
+  "site_url": "https://lovemoneygame.cc",
+  "version": "Patch 2.7 / Dec 2026 Optimization",
+  "updated": "2026-12-17",
+  "footer": {
+    "tagline": "Unofficial Dating Killmulator guide, character database, route choices, endings & cloud save reference.",
+    "disclaimer": "Unofficial fan guide. Not affiliated with or endorsed by Coolom Games.",
+    "version": "Patch 2.7 / Dec 2026 Optimization",
+    "official": [
+      { "label": "Official itch.io (Part 1)", "url": "https://coolom-games.itch.io/datingkillmulator" },
+      { "label": "Official itch.io (Part 2)", "url": "https://coolom-games.itch.io/dating-killmulator-2" },
+      { "label": "Official Account Support", "url": "https://datingkillmulator.com/SUPPORT/" }
+    ],
+    "info": [
+      { "label": "About", "url": "/dating-killmulator/about/" },
+      { "label": "Contact", "url": "/dating-killmulator/contact/" },
+      { "label": "Privacy", "url": "/privacy/#dating-killmulator" },
+      { "label": "More games", "url": "/#more-games" }
+    ]
+  },
+  "latest_updates": [
+    {
+      "date": "2026-12-17",
+      "title": "How to Save & Bind User ID (Official Support Flow)",
+      "url": "/dating-killmulator/how-to-save/",
+      "note": "Added step-by-step PlayFab User ID to Email conversion and Season 1 Quiz recovery."
+    },
+    {
+      "date": "2026-12-17",
+      "title": "All Endings, Chapter 9 Twist & Caleb Fate Guide",
+      "url": "/dating-killmulator/endings/",
+      "note": "Mapped Cain, Abel, and Florian finales plus the official Season 2 carry-over flags."
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Where to Play: Platforms, Part 2 & Dec 2026 Patch",
+      "url": "/dating-killmulator/platforms/",
+      "note": "Verified HTML5, Windows, macOS, Linux, and Android builds after the Dec 2026 optimization update."
+    }
+  ],
+  "pages": [
+    {
+      "slug": "",
+      "url": "/dating-killmulator/",
+      "file": "dating-killmulator/index.html",
+      "title": "Dating Killmulator Guide & Wiki",
+      "nav_label": "Hub",
+      "section": "Hub",
+      "format": "hub",
+      "nav": false,
+      "card": 0,
+      "footer": false,
+      "thumb": "/assets/dating-killmulator/promo/dk-hero.webp",
+      "updated": "2026-12-17",
+      "related": ["characters", "routes", "endings", "walkthrough"]
+    },
+    {
+      "slug": "characters",
+      "url": "/dating-killmulator/characters/",
+      "file": "dating-killmulator/characters/index.html",
+      "title": "All Characters & Profiles",
+      "nav_label": "Characters",
+      "section": "Database",
+      "format": "database",
+      "nav": true,
+      "card": 1,
+      "card_desc": "Searchable database of all 9 cast members: Cain, Abel, Florian, Caleb, Emily, José, Harper, Maya & Ned.",
+      "footer": true,
+      "thumb": "/assets/dating-killmulator/icons/char-cain.webp",
+      "updated": "2026-12-17",
+      "related": ["routes", "endings", "walkthrough", "platforms"]
+    },
+    {
+      "slug": "routes",
+      "url": "/dating-killmulator/routes/",
+      "file": "dating-killmulator/routes/index.html",
+      "title": "Routes & Choices Guide",
+      "nav_label": "Routes",
+      "section": "Guides",
+      "format": "location",
+      "nav": true,
+      "card": 2,
+      "card_desc": "Cain, Abel, and Florian Love Meter thresholds, dialogue strategy, and locked-choice avoidance.",
+      "footer": true,
+      "thumb": "/assets/dating-killmulator/icons/char-abel.webp",
+      "updated": "2026-12-17",
+      "related": ["endings", "characters", "walkthrough", "how-to-save"]
+    },
+    {
+      "slug": "endings",
+      "url": "/dating-killmulator/endings/",
+      "file": "dating-killmulator/endings/index.html",
+      "title": "All Endings & Caleb Choice",
+      "nav_label": "Endings",
+      "section": "Guides",
+      "format": "location",
+      "nav": true,
+      "card": 3,
+      "card_desc": "Season 1 finales, Chapter 9 'Red Flags' ending explained, and what to do with Caleb for Part 2.",
+      "footer": true,
+      "thumb": "/assets/dating-killmulator/icons/char-caleb.webp",
+      "updated": "2026-12-17",
+      "related": ["routes", "walkthrough", "characters", "platforms"]
+    },
+    {
+      "slug": "walkthrough",
+      "url": "/dating-killmulator/walkthrough/",
+      "file": "dating-killmulator/walkthrough/index.html",
+      "title": "Walkthrough (Ch. 1–14)",
+      "nav_label": "Walkthrough",
+      "section": "Guides",
+      "format": "location",
+      "nav": true,
+      "card": 4,
+      "card_desc": "Chapter-by-chapter checkpoints covering Ch. 3, Ch. 4, the Ch. 5 scripted fight, and Ch. 9.",
+      "footer": true,
+      "thumb": "/assets/dating-killmulator/icons/char-florian.webp",
+      "updated": "2026-12-17",
+      "related": ["endings", "routes", "how-to-save", "characters"]
+    },
+    {
+      "slug": "how-to-save",
+      "url": "/dating-killmulator/how-to-save/",
+      "file": "dating-killmulator/how-to-save/index.html",
+      "title": "How to Save & Account Fix",
+      "nav_label": "How to Save",
+      "section": "Support",
+      "format": "fix",
+      "nav": true,
+      "card": 5,
+      "card_desc": "Find your Custom User ID, link an email account, and recover lost progress via the official quiz.",
+      "footer": true,
+      "thumb": "/assets/dating-killmulator/icons/dk-logo-icon.webp",
+      "updated": "2026-12-17",
+      "related": ["platforms", "walkthrough", "routes", "endings"]
+    },
+    {
+      "slug": "platforms",
+      "url": "/dating-killmulator/platforms/",
+      "file": "dating-killmulator/platforms/index.html",
+      "title": "Where to Play & Part 2",
+      "nav_label": "Platforms",
+      "section": "Support",
+      "format": "platform",
+      "nav": true,
+      "card": 6,
+      "card_desc": "HTML5 browser, Windows, macOS, Linux, Android, Steam status, paid DLC, and Part 1 vs. Part 2.",
+      "footer": true,
+      "thumb": "/assets/dating-killmulator/icons/char-harper.webp",
+      "updated": "2026-12-17",
+      "related": ["how-to-save", "characters", "walkthrough", "endings"]
+    },
+    {
+      "slug": "about",
+      "url": "/dating-killmulator/about/",
+      "file": "dating-killmulator/about/index.html",
+      "title": "About This Dating Killmulator Guide",
+      "nav_label": "About",
+      "section": "Trust",
+      "format": "other",
+      "nav": false,
+      "card": 0,
+      "footer": false,
+      "plain": true,
+      "no_ads": true,
+      "updated": "2026-12-17",
+      "related": []
+    },
+    {
+      "slug": "contact",
+      "url": "/dating-killmulator/contact/",
+      "file": "dating-killmulator/contact/index.html",
+      "title": "Contact Dating Killmulator Guide",
+      "nav_label": "Contact",
+      "section": "Trust",
+      "format": "other",
+      "nav": false,
+      "card": 0,
+      "footer": false,
+      "plain": true,
+      "no_ads": true,
+      "updated": "2026-12-17",
+      "related": []
+    }
+  ],
+  "hub_faq": [
+    {
+      "q": "Where can I play Dating Killmulator for free?",
+      "a": "You can play the full 8–9 hour game for free directly in your web browser on Coolom Games' official itch.io page, or download standalone builds for Windows, macOS, Linux, and Android. See our <a href=\"/dating-killmulator/platforms/\">Platforms &amp; Part 2 guide</a> for file sizes and version details."
+    },
+    {
+      "q": "How do you save your progress in Dating Killmulator?",
+      "a": "There is no manual save-slot button. Progress syncs automatically through a PlayFab cloud account. Open the in-game Account menu to copy your Custom User ID, then link it to an email and password on the official Support Portal. Follow our <a href=\"/dating-killmulator/how-to-save/\">How to Save &amp; Account Fix guide</a> for step-by-step screenshots."
+    },
+    {
+      "q": "Who are the main romance routes in Dating Killmulator?",
+      "a": "There are three official Main routes that carry over into Part 2: Cain Montgomery, Abel Conti, and Florian Seth. Compare their Love Meter requirements in the <a href=\"/dating-killmulator/routes/\">Routes &amp; Choices guide</a> before Chapter 9."
+    },
+    {
+      "q": "What should I do with Caleb in Chapter 5?",
+      "a": "First, losing the turn-based fight against Caleb is scripted, not a bug. Afterward, deciding whether to kill or spare Caleb is tracked as an official Yes/No Season 2 carry-over flag. Check the <a href=\"/dating-killmulator/endings/#caleb-choice\">All Endings &amp; Caleb Choice guide</a> for full branch consequences."
+    },
+    {
+      "q": "What happens at the end of Chapter 9 ('Red Flags')?",
+      "a": "Chapter 9 ends with an affinity-gated Cain backstory choice followed by a message from the protagonist's mother revealing that Cain's parents hired your father to set Abel's house on fire. Read the <a href=\"/dating-killmulator/endings/#chapter-9-ending\">Chapter 9 ending section</a> for full story details."
+    },
+    {
+      "q": "Is Dating Killmulator Part 2 out, and is it separate from Part 1?",
+      "a": "Yes. Dating Killmulator Part 2 (starting at Chapter 15, 'Judgement Day') launched on March 25, 2026 on a separate official itch.io page. Your PlayFab account carries over your name, bar color, Caleb decision, and chosen Main—see <a href=\"/dating-killmulator/platforms/#part-1-vs-part-2\">Part 1 vs. Part 2</a> for download info."
+    }
+  ]
+}

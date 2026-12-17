@@ -1,0 +1,163 @@
+/* Dating Killmulator Hub-specific layout */
+.dk-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  background: var(--dk-dark-bg);
+  color: var(--dk-dark-ink);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  border: 2px solid var(--dk-accent);
+}
+
+.dk-hero h1 {
+  color: #ffffff;
+  margin: 0 0 8px;
+  font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+}
+
+.dk-hero-status {
+  margin: 0 0 10px;
+  font-size: 0.86rem;
+  color: var(--dk-dark-link);
+  font-weight: 600;
+}
+
+.dk-hero-lead {
+  margin: 0 0 12px;
+  font-size: 0.94rem;
+  color: var(--dk-dark-ink);
+}
+
+.dk-hero-media {
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #4d2842;
+  background: #120c16;
+}
+
+.dk-hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: cover;
+}
+
+/* 6 Task Entry Cards (placed above first H2; 2x3 symmetric on 390px) */
+.dk-task-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 22px;
+}
+
+.dk-task-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--dk-surface);
+  border: 1.5px solid var(--dk-line);
+  border-radius: 12px;
+  text-decoration: none !important;
+  color: var(--dk-ink) !important;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.dk-task-card:hover,
+.dk-task-card:focus-visible {
+  border-color: var(--dk-accent);
+  background: var(--dk-pale);
+  transform: translateY(-1px);
+}
+
+.dk-task-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  border: 2px solid var(--dk-line);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.dk-task-title {
+  display: block;
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: var(--dk-ink);
+  line-height: 1.25;
+}
+
+.dk-task-desc {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.84rem;
+  color: var(--dk-muted);
+  line-height: 1.4;
+}
+
+/* Updates List */
+.dk-updates-list {
+  list-style: none;
+  margin: 12px 0 22px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.dk-updates-list li {
+  background: var(--dk-surface);
+  border: 1px solid var(--dk-line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: baseline;
+}
+
+.dk-update-date {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--dk-accent-dark);
+  background: var(--dk-pale);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+@media (max-width: 820px) {
+  .dk-hero {
+    grid-template-columns: 1fr;
+    padding: 14px;
+    gap: 10px;
+  }
+  .dk-hero-media img {
+    max-height: 150px;
+  }
+  .dk-hero-lead {
+    display: none;
+  }
+  .dk-task-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .dk-task-card {
+    padding: 9px 10px;
+    align-items: center;
+    gap: 8px;
+  }
+  .dk-task-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .dk-task-title {
+    font-size: 0.86rem;
+  }
+  .dk-task-desc {
+    display: none;
+  }
+}

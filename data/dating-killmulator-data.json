@@ -1,0 +1,327 @@
+{
+  "game": "Dating Killmulator",
+  "slug": "dating-killmulator",
+  "developer": "Coolom Games",
+  "version": "Patch 2.7 / Dec 2026 Optimization",
+  "updated": "2026-12-17",
+  "official": {
+    "itch_part1": "https://coolom-games.itch.io/datingkillmulator",
+    "itch_part2": "https://coolom-games.itch.io/dating-killmulator-2",
+    "support": "https://datingkillmulator.com/SUPPORT/",
+    "portal": "https://datingkillmulator.com/"
+  },
+  "characters": [
+    {
+      "id": "cain",
+      "name": "Cain Montgomery",
+      "role": "Main Love Interest",
+      "category": "main",
+      "status": "Alive",
+      "age": "25",
+      "height": "191 cm (6'2\")",
+      "mbti": "ISTJ-T",
+      "occupation": "Millionaire & Substitute Teacher",
+      "debut": "Chapter 1",
+      "icon": "/assets/dating-killmulator/icons/char-cain.webp",
+      "summary": "Calm, protective millionaire serial killer with a secret government arrangement and a traumatic childhood pact. His route rewards loyalty, directness, and checking in on him during crises.",
+      "route_anchor": "/dating-killmulator/routes/#cain"
+    },
+    {
+      "id": "abel",
+      "name": "Abel Conti",
+      "role": "Main Love Interest",
+      "category": "main",
+      "status": "Alive",
+      "age": "22",
+      "height": "187 cm (6'2\")",
+      "mbti": "ESFP-A",
+      "occupation": "Performing Arts Student",
+      "debut": "Chapter 1",
+      "icon": "/assets/dating-killmulator/icons/char-abel.webp",
+      "summary": "Impulsive, hot-headed, and playful killer who hides burn scars under his signature sleeve. Responds best to bold, unapologetic dialogue rather than moralizing or clingy replies.",
+      "route_anchor": "/dating-killmulator/routes/#abel"
+    },
+    {
+      "id": "florian",
+      "name": "Florian Seth",
+      "role": "Main Love Interest",
+      "category": "main",
+      "status": "Alive",
+      "age": "Unknown (1920s–30s)",
+      "height": "183 cm (6'1\")",
+      "mbti": "Unknown",
+      "occupation": "Student / Ex-WW2 Soldier",
+      "debut": "Chapter 1",
+      "icon": "/assets/dating-killmulator/icons/char-florian.webp",
+      "summary": "Composed, pale, and calculating figure (formerly Dainis Seth) who acts as a calm foil to Cain and Abel while hiding obsessive devotion to the protagonist.",
+      "route_anchor": "/dating-killmulator/routes/#florian"
+    },
+    {
+      "id": "caleb",
+      "name": "Caleb",
+      "role": "Antagonist / Investigator",
+      "category": "antagonist",
+      "status": "Deceased",
+      "age": "20s–30s",
+      "height": "~183 cm (6'0\"+)",
+      "mbti": "Unknown",
+      "occupation": "Ex-Police Officer (CIA Lanyard)",
+      "debut": "Chapter 3",
+      "icon": "/assets/dating-killmulator/icons/char-caleb.webp",
+      "summary": "Aggressive investigator hunting Cain and Abel after Cain murdered his father Grant. Your Chapter 5 decision on Caleb's fate is a core Season 1 to Part 2 carry-over flag.",
+      "route_anchor": "/dating-killmulator/endings/#caleb-choice"
+    },
+    {
+      "id": "emily",
+      "name": "Emily",
+      "role": "Rival / Toxic Friend",
+      "category": "side",
+      "status": "Alive",
+      "age": "20s",
+      "height": "Unknown",
+      "mbti": "Unknown",
+      "occupation": "University Student",
+      "debut": "Chapter 1",
+      "icon": "/assets/dating-killmulator/icons/char-emily.webp",
+      "summary": "Narcissistic classmate who regularly insults the protagonist and crushes on Abel. Her Chapter 14 confession triggers a major turning point with both Abel and José.",
+      "route_anchor": "/dating-killmulator/walkthrough/#chapter-14"
+    },
+    {
+      "id": "jose",
+      "name": "José Gutiérrez",
+      "role": "Side Antagonist",
+      "category": "antagonist",
+      "status": "Deceased",
+      "age": "20s",
+      "height": "~183 cm (6'0\")",
+      "mbti": "Unknown",
+      "occupation": "Ex-Student (Montgomery Univ.)",
+      "debut": "Chapter 1",
+      "icon": "/assets/dating-killmulator/icons/char-jose.webp",
+      "summary": "Performs a fake feminist persona early on before pivoting to an aggressive social-media arc after Chapter 11. Later dies from poisoning; community guides note a secret proposal branch.",
+      "route_anchor": "/dating-killmulator/endings/#secret-branches"
+    },
+    {
+      "id": "harper",
+      "name": "Harper Badda",
+      "role": "Supporting Ally",
+      "category": "side",
+      "status": "Alive",
+      "age": "20s",
+      "height": "Tall",
+      "mbti": "Unknown",
+      "occupation": "University Student",
+      "debut": "Chapter 8",
+      "icon": "/assets/dating-killmulator/icons/char-harper.webp",
+      "summary": "Calm, honest, and kind introverted student dating Maya. Appears in Chapter 8 ('Never Talk to Me Again') and receives a visual redesign in Part 2 Chapter 15 ('Judgement Day').",
+      "route_anchor": "/dating-killmulator/walkthrough/#part-2-bridge"
+    },
+    {
+      "id": "maya",
+      "name": "Maya",
+      "role": "Supporting Ally",
+      "category": "side",
+      "status": "Alive",
+      "age": "20s",
+      "height": "Unknown",
+      "mbti": "Unknown",
+      "occupation": "University Student",
+      "debut": "Early Chapters",
+      "icon": "/assets/dating-killmulator/icons/char-maya.webp",
+      "summary": "Warm, generous student who cooks soup for the protagonist and dates Harper. Acts as a grounded comedic voice contrasting the chaotic leads.",
+      "route_anchor": "/dating-killmulator/characters/#char-maya"
+    },
+    {
+      "id": "ned",
+      "name": "Ned Morti",
+      "role": "Mysterious Side Character",
+      "category": "side",
+      "status": "Alive",
+      "age": "20s",
+      "height": "~183 cm (6'0\")",
+      "mbti": "Unknown",
+      "occupation": "University Student",
+      "debut": "Mid Chapters",
+      "icon": "/assets/dating-killmulator/icons/char-ned.webp",
+      "summary": "Eccentric chain-smoking student wearing wire-rimmed glasses. Clashes with Abel in Chapter 12 ('Words of Love') and shares subtle WW2-era lore hints tied to Florian's past.",
+      "route_anchor": "/dating-killmulator/characters/#char-ned"
+    }
+  ],
+  "endings": [
+    {
+      "id": "cain-finale",
+      "name": "Cain Route Finale (Season 1)",
+      "type": "Main Route",
+      "chapter": "Chapters 9–14",
+      "requirement": "Maintain high Cain Love Meter (~75%+ by Ch. 9–10) and select Cain as your Main",
+      "carryover": "Sets Main = Cain for Dating Killmulator Part 2"
+    },
+    {
+      "id": "abel-finale",
+      "name": "Abel Route Finale (Season 1)",
+      "type": "Main Route",
+      "chapter": "Chapters 12–14",
+      "requirement": "Prioritize bold, loyalty-aligned choices with Abel and avoid siding with his rivals",
+      "carryover": "Sets Main = Abel for Dating Killmulator Part 2"
+    },
+    {
+      "id": "florian-finale",
+      "name": "Florian Route Finale (Season 1)",
+      "type": "Main Route",
+      "chapter": "Chapters 13–14",
+      "requirement": "Match Florian's composed framing, read past his facade without pushing him away, and select Florian",
+      "carryover": "Sets Main = Florian for Dating Killmulator Part 2"
+    },
+    {
+      "id": "chapter-9-twist",
+      "name": "Chapter 9 'Red Flags' Ending & Locked Choice",
+      "type": "Mid-Season Cliffhanger",
+      "chapter": "Chapter 9",
+      "requirement": "High Cain affection unlocks the gated backstory dialogue; lower affection leaves him heartbroken",
+      "carryover": "Reveals protagonist's father was hired by Cain's parents to burn Abel's house"
+    },
+    {
+      "id": "caleb-fate",
+      "name": "Caleb Fate Branch (Spare vs. Kill)",
+      "type": "Major Moral Flag",
+      "chapter": "Chapter 5",
+      "requirement": "After the scripted loss and shooting, decide whether to finish Caleb off or leave him comatose",
+      "carryover": "Tracked as an official Yes/No Season 2 flag ('Did you kill Caleb?')"
+    },
+    {
+      "id": "jose-secret",
+      "name": "José Secret Proposal Branch",
+      "type": "Community-Reported Secret",
+      "chapter": "Mid–Late Season 1",
+      "requirement": "Requires consistently high José-aligned dialogue choices before his late-season fate",
+      "carryover": "Side outcome; does not replace the three main Season 2 routes"
+    }
+  ],
+  "chapters": [
+    {
+      "num": "Ch. 1",
+      "title": "Love at First Stab?",
+      "focus": "Intro, Makeup Choice & Badges",
+      "checkpoint": "Choosing 'No makeup' opens time to meet Sugarball, inspect the bathroom (badge), and watch the news; 'Slow makeup' unlocks the makeup badge."
+    },
+    {
+      "num": "Ch. 3",
+      "title": "A Match Made in Hell",
+      "focus": "Caleb's Investigation Begins",
+      "checkpoint": "Caleb aggressively questions the protagonist; non-compliance escalates police hostility and locks in early tension."
+    },
+    {
+      "num": "Ch. 4",
+      "title": "Singin' in the Rain",
+      "focus": "Armed Standoff",
+      "checkpoint": "Caleb corners you without his CIA lanyard and threatens to shoot unless Cain drops his knife."
+    },
+    {
+      "num": "Ch. 5",
+      "title": "A Gunshot",
+      "focus": "Scripted Fight & Caleb's Fate",
+      "checkpoint": "The turn-based fight against Caleb is scripted to be lost—not a bug. After Caleb is shot into a coma, choose whether to finish him off (recorded for Part 2)."
+    },
+    {
+      "num": "Ch. 8",
+      "title": "Never Talk to Me Again",
+      "focus": "Harper Debut & Escalation",
+      "checkpoint": "Introduces Harper Badda and shifts university social dynamics ahead of the summer break climax."
+    },
+    {
+      "num": "Ch. 9",
+      "title": "Red Flags",
+      "focus": "Cain Affection Gate & Arson Twist",
+      "checkpoint": "Last day before summer break. Requires high Cain affinity to unlock his key backstory reply, followed by your mother's message linking your dad to Abel's house fire."
+    },
+    {
+      "num": "Ch. 11–12",
+      "title": "Words of Love & Shifting Rivals",
+      "focus": "Affinity Checks & Ned Clash",
+      "checkpoint": "José shifts his persona; Abel clashes with Ned over his burn sleeve; low Love Meter scores lock out high-affinity route branches."
+    },
+    {
+      "num": "Ch. 13–14",
+      "title": "Season One Finale",
+      "focus": "Emily's Confession & Route Climax",
+      "checkpoint": "Emily admits she ignored an assault on MC; Caleb's arc closes; your chosen Main (Cain, Abel, or Florian) locks in for Part 2."
+    },
+    {
+      "num": "Ch. 15+",
+      "title": "Judgement Day (Part 2)",
+      "focus": "Season 2 Launch (Separate itch.io Page)",
+      "checkpoint": "Released March 25, 2026 on a separate itch.io page; imports your PlayFab account (name, bar color, Caleb flag, and Main)."
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "HTML5 Web Browser (itch.io / Official)",
+      "availability": "Available (Recommended)",
+      "price": "Free (8–9h) + Optional Paid DLC (+2h)",
+      "size": "No download",
+      "notes": "Coolom Games explicitly recommends the browser version as the full, always-updated build."
+    },
+    {
+      "platform": "Windows (64-bit / 32-bit)",
+      "availability": "Available (itch.io)",
+      "price": "Free",
+      "size": "342 MB / 334 MB",
+      "notes": "Updated Dec 2026 with the Huge Optimization Update."
+    },
+    {
+      "platform": "macOS (Universal)",
+      "availability": "Available (itch.io)",
+      "price": "Free",
+      "size": "413 MB",
+      "notes": "Universal build supporting Intel and Apple Silicon Macs."
+    },
+    {
+      "platform": "Linux",
+      "availability": "Available (itch.io)",
+      "price": "Free",
+      "size": "332 MB",
+      "notes": "Standalone archive via official itch.io downloads."
+    },
+    {
+      "platform": "Android",
+      "availability": "Available (itch.io APK / Mobile)",
+      "price": "Free",
+      "size": "226 MB",
+      "notes": "Marked 'Requires Modern Devices'; optimized in the Dec 2026 patch."
+    },
+    {
+      "platform": "Steam (PC)",
+      "availability": "In Development",
+      "price": "TBA",
+      "size": "TBA",
+      "notes": "Developer confirmed Steam release is still in progress and Part 2 will likely be separate."
+    }
+  ],
+  "save_symptoms": [
+    {
+      "symptom": "No manual Save / Load slot button in menu",
+      "cause": "Dating Killmulator uses automatic PlayFab cloud accounts rather than local visual-novel save slots.",
+      "fix": "Register an email + password account or copy your in-game Custom User ID from Account so progress stays synced."
+    },
+    {
+      "symptom": "Browser progress vanished after clearing cookies",
+      "cause": "Guest sessions store your Custom User ID locally; clearing browser storage disconnects the session.",
+      "fix": "Open the official Support Portal and convert your saved User ID to an email account, or complete the Season 1 Quiz to create a fresh synced account."
+    },
+    {
+      "symptom": "Moving from itch.io browser to Android or PC",
+      "cause": "Different devices do not auto-link guest sessions.",
+      "fix": "In-game open Account → click 'Click here to show your ID', then bind it to an email + password on datingkillmulator.com/SUPPORT/."
+    },
+    {
+      "symptom": "Lost account after buying Gems",
+      "cause": "Unlinked guest session or forgotten login.",
+      "fix": "Use the 'I lost my account (I bought gems)' form on the official Support Portal with your purchase email."
+    },
+    {
+      "symptom": "Starting Part 2 without a Part 1 account",
+      "cause": "Part 2 (Chapter 15+) lives on a separate itch.io page and checks PlayFab carry-over flags.",
+      "fix": "Use 'Create an account only for Season 2' on the Support Portal and answer the 4-question Season 1 Quiz (Name, Bar Color, Caleb Choice, Main)."
+    }
+  ]
+}
