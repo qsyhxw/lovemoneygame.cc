@@ -117,8 +117,8 @@
       "number": 1,
       "name": "My Boyfriend Is the Best",
       "short_tag": "Stay Route",
-      "adrian": "High (or any if Night 1 pill refused)",
-      "ian": "Low",
+      "adrian": "Not required (or High on stay path)",
+      "ian": "Any / Not required",
       "key_choices": "Refuse Ian's pill on Night 1, OR take the pill and choose \"Don't\" when offered the Day 3 scalpel prompt.",
       "outcome": "You remain under Adrian's care while the closing newspaper praises him as an eligible bachelor."
     },
@@ -127,9 +127,9 @@
       "number": 2,
       "name": "Nobody's Home",
       "short_tag": "Unassisted Escape",
-      "adrian": "High (> -3) or skip the phone call",
-      "ian": "Low",
-      "key_choices": "Take Ian's Night 1 pill, spit out Adrian's Day 2 medicine, use the scalpel on Day 3, then leave without completing Oliver's call and address.",
+      "adrian": "Any (> -3 blocks the key)",
+      "ian": "Any / Not required",
+      "key_choices": "Take Ian's Night 1 pill, spit out Adrian's Day 2 medicine, use the scalpel on Day 3, then leave without calling Oliver or after giving the wrong address.",
       "outcome": "You escape the confrontation but never summon Oliver to the house, leaving the mystery unresolved."
     },
     {

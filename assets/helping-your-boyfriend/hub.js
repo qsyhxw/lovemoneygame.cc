@@ -100,13 +100,13 @@
 
       if (pill === "refuse" || scalpel === "dont") {
         match = "ending-1";
-        summary = "Ending 1: My Boyfriend Is the Best (Triggered by refusing Ian's Night 1 pill or leaving the scalpel unused on Day 3).";
+        summary = "Ending 1: My Boyfriend Is the Best (Triggered by refusing Ian's Night 1 pill or leaving the scalpel unused on Day 3; Ian affection is not required).";
       } else if (call === "no") {
         match = "ending-2";
-        summary = "Ending 2: Nobody's Home (Use scalpel and survive, then exit without calling Oliver with the full address).";
+        summary = "Ending 2: Nobody's Home (Use the scalpel and survive, then exit without calling Oliver or after giving the wrong address; Ian affection is not required).";
       } else if (ian === "low") {
         match = "ending-3";
-        summary = "Ending 3: The Empty Cage (Requires Adrian <= -3 for key, phone 015767438 + Silverwood address, Ian < 40).";
+        summary = "Ending 3: The Empty Cage (Requires Adrian <= -3 for the key, phone 015767438 + correct Silverwood address, and Ian < 40).";
       }
 
       if (resultEl) resultEl.textContent = summary;

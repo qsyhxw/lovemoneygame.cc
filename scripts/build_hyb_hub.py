@@ -360,8 +360,8 @@ def build_endings(page: dict) -> str:
             </label>
             <label>Locked-Room Call:
               <select class="hyb-select" name="call">
-                <option value="yes">Loot key &amp; call Oliver</option>
-                <option value="no">Skip call / leave directly</option>
+                <option value="yes">Call Oliver &amp; give correct address (Adrian &lt;= -3)</option>
+                <option value="no">Skip call or give wrong address</option>
               </select>
             </label>
             <label>Ian Affection:
@@ -407,7 +407,7 @@ def build_endings(page: dict) -> str:
         <h2>Hidden Affection Thresholds That Unlock Routes</h2>
         <ol class="hyb-steps">
           <li><strong>Ian &gt; 14 by the end of Night 2:</strong> Unlocks Ian's free-time scene so you can build enough points toward Ending 4.</li>
-          <li><strong>Adrian &lt;= -3 before Day 3 Investigation:</strong> Unlocks the body-search interaction after the confrontation so you can pick up the locked-room key. Warm answers lock you out of the key and force Ending 2.</li>
+          <li><strong>Adrian &lt;= -3 before Day 3 Investigation:</strong> Unlocks the body-search interaction after the confrontation so you can pick up the locked-room key. If Adrian's affection stays above -3, the body-search prompt does not appear, leading toward Ending 2 (or Ending 1 if you leave the scalpel unused).</li>
           <li><strong>Ian &gt;= 40 at the end of the rescue call:</strong> Upgrades Ending 3 (The Empty Cage) into Ending 4 (Moving Forward).</li>
         </ol>
         <figure class="hyb-figure">
@@ -430,7 +430,7 @@ def build_endings(page: dict) -> str:
           <li><strong>Slot 1 — Before Night 1 Pill:</strong> Lets you run Ending 1 quickly without replaying the intro customization.</li>
           <li><strong>Slot 2 — Day 2 Morning &amp; Exploration:</strong> Ensures you record the arm phone clue and inspect the package in Adrian's room before evening medicine.</li>
           <li><strong>Slot 3 — Before Day 3 Scalpel Choice:</strong> Separates Ending 1 ("Don't"), Ending 2 (leave directly), and Endings 3–4 (key + locked room call) if your affection stats already qualify.</li>
-          <li><strong>Do not mix up Game Overs with endings:</strong> Running out of time during QTE struggles restarts from your last save. Switch to Easy difficulty in the bell menu if timed prompts feel tight.</li>
+          <li><strong>Do not mix up Game Overs with endings:</strong> Running out of time during QTE struggles restarts from your last save. Switch to Easy mode in the bell menu for extra time on timed prompts.</li>
         </ol>
         <figure class="hyb-figure">
           <img src="/assets/helping-your-boyfriend/gameplay/adrian-yandere-closeup.webp" alt="Close-up scene of Dr. Adrian Winchester smiling intently during the bedroom conversation" width="960" height="570" loading="lazy" />
@@ -477,7 +477,7 @@ def build_puzzle(page: dict) -> str:
 
       <figure class="hyb-figure hyb-figure-hero">
         <img src="/assets/helping-your-boyfriend/gameplay/arm-phone-clue.webp" alt="Protagonist's arm on Day 2 morning showing the handwritten digits of the rescue phone number" width="960" height="527" />
-        <figcaption>Day 2 morning arm clue: the handwritten digits read 015767438 from top to bottom before the ink smears later.</figcaption>
+        <figcaption>The handwritten clue appears on your arm on Day 2 morning. Enter 015767438 on the locked-room phone, including the leading zero.</figcaption>
       </figure>
 
       <section id="copy-answers" class="hyb-answer-box">
@@ -587,7 +587,7 @@ def build_characters(page: dict) -> str:
     ])
     faqs = [
         ("Who voices Adrian, Ian, and Oliver in Helping Your Boyfriend?", "According to the official itch.io credits, Vertin Vii voices Dr. Adrian Winchester, BigG voices Ian Winchester, and Omong voices Oliver Freeman."),
-        ("Who is the stranger that gives you the pill on Night 1?", "The night intruder is Ian Winchester, Adrian's brother. He reveals his identity on Night 2, provides the miniature scalpel, and unlocks Ending 4 if his affection reaches 40 or higher."),
+        ("Who is the stranger that gives you the pill on Night 1?", "The night intruder is Ian Winchester, Adrian's brother. He reveals his identity on Night 2, provides the miniature scalpel, and unlocks Ending 4 when his affection reaches at least 40 alongside the completed rescue call to Oliver (key, phone 015767438, and Silverwood address)."),
         ("Can you customize the protagonist in Helping Your Boyfriend?", "Yes. At the start of a new game you customize your name, pronouns (he/she/they), and body type.")
     ]
     faq_html, faq_ld = render_faq(faqs)
@@ -669,7 +669,7 @@ def build_characters(page: dict) -> str:
         </div>
         <ol class="hyb-steps" style="margin-top:18px;">
           <li><strong>Managing Adrian:</strong> Affectionate answers keep you on Ending 1 or block the Day 3 key search. Pick skeptical responses if you are aiming for Endings 3 or 4.</li>
-          <li><strong>Managing Ian:</strong> Supportive replies ("I'm your friend") push Ian past 14 on Night 2 and past 40 by Day 3, unlocking Ending 4 (Moving Forward).</li>
+          <li><strong>Managing Ian:</strong> Supportive replies ("I'm your friend") help you reach 15 or more by the end of Night 2 and at least 40 by Day 3; pair that with Oliver's completed rescue call to unlock Ending 4 (Moving Forward).</li>
           <li><strong>Reaching Oliver:</strong> Oliver has no affection meter; you only need the locked-room key, the nine-digit number <code>015767438</code>, and the verified Silverwood address.</li>
         </ol>
       </section>
@@ -787,8 +787,8 @@ def build_download(page: dict) -> str:
         </figure>
         <ol class="hyb-steps">
           <li><strong>Switch tools deliberately in the doll task:</strong> Cut stitches first, then switch to the hand tool to drag each detached part (Eyes, Ears, Arms, Legs, Cotton) into its slot.</li>
-          <li><strong>Turn off Auto/Skip before Day 3:</strong> Fast-forwarding into a QTE cuts your reaction window. Keep both hands near Arrow Keys + Spacebar when the confrontation begins.</li>
-          <li><strong>Use Easy mode if stuck on timed prompts:</strong> Difficulty only widens minigame timers and does not lock you out of any of the 4 endings.</li>
+          <li><strong>Turn off Auto/Skip before Day 3:</strong> Turning off Auto or Skip helps prevent skipping straight into a QTE prompt unexpectedly. Keep both hands near Arrow Keys + Spacebar when the confrontation begins.</li>
+          <li><strong>Use Easy mode if stuck on timed prompts:</strong> Easy mode gives you more time during timed minigames and QTE struggles on Day 3.</li>
         </ol>
       </section>
 

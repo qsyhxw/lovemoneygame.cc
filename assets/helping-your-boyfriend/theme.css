@@ -341,14 +341,14 @@ h3 {
   min-height: 44px;
   padding: 8px 16px;
   border-radius: 10px;
-  border: 1px solid var(--hyb-border-strong);
-  background: var(--hyb-accent);
-  color: #fff;
+  border: 1px solid #ff8fb3;
+  background: #c8235b;
+  color: #ffffff;
   font-weight: 700;
   font-size: 0.92rem;
   cursor: pointer;
 }
-.hyb-btn:hover { background: #dc2f69; text-decoration: none; }
+.hyb-btn:hover { background: #a91c4c; text-decoration: none; }
 .hyb-btn-ghost {
   background: var(--hyb-surface-2);
   color: var(--hyb-text);
@@ -363,8 +363,16 @@ h3 {
   align-items: center;
   margin: 12px 0 16px;
 }
+.hyb-controls-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 100%;
+  font-size: 0.9rem;
+}
 .hyb-input, .hyb-select {
   min-height: 44px;
+  max-width: 100%;
   padding: 8px 12px;
   border-radius: 10px;
   border: 1px solid var(--hyb-border);
