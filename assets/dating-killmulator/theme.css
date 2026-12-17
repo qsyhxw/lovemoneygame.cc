@@ -373,10 +373,16 @@ body.dating-killmulator-theme {
   min-height: 44px;
   padding: 8px 10px;
   border-radius: 8px;
-  border: 1.5px solid var(--dk-line);
+  border: 1.5px solid #7c5c75;
   background: #ffffff;
   color: var(--dk-ink);
   font-size: 0.95rem;
+}
+.dk-filter-bar input:focus-visible,
+.dk-filter-bar select:focus-visible {
+  outline: 2.5px solid var(--dk-accent);
+  outline-offset: 2px;
+  border-color: var(--dk-accent-dark);
 }
 
 .dk-filter-status {

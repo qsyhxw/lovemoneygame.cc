@@ -1,0 +1,6 @@
+# Lock LF line endings for Dating Killmulator generated assets and scripts to prevent cross-platform hash drift
+assets/dating-killmulator/*.css text eol=lf
+assets/dating-killmulator/*.js text eol=lf
+data/dating-killmulator-*.json text eol=lf
+dating-killmulator/**/*.html text eol=lf
+scripts/build_dating_killmulator.py text eol=lf

@@ -75,6 +75,11 @@
   transform: translateY(-1px);
 }
 
+.dk-task-card > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .dk-task-icon {
   width: 52px;
   height: 52px;
@@ -150,7 +155,12 @@
     align-items: center;
     gap: 8px;
   }
-  .dk-task-icon {
+  .dk-task-card > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dk-task-icon {
     width: 40px;
     height: 40px;
   }
