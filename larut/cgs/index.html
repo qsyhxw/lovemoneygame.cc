@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Larut All 9 CGs Guide &amp; Unlock Table (v1.1)</title>
+  <meta name="description" content="Filterable list of all 9 wayang CGs in Larut: 7 story-guaranteed scenes, 2 ending-exclusive mirrors, exact script triggers, and manual save tips.">
+  <link rel="canonical" href="https://lovemoneygame.cc/larut/cgs/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Larut All 9 CGs Guide &amp; Unlock Table (v1.1)">
+  <meta property="og:description" content="Filterable list of all 9 wayang CGs in Larut: 7 story-guaranteed scenes, 2 ending-exclusive mirrors, exact script triggers, and manual save tips.">
+  <meta property="og:url" content="https://lovemoneygame.cc/larut/cgs/">
+  <meta property="og:image" content="https://lovemoneygame.cc/assets/larut/frames/cg-meet.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/larut/theme.css?v=b9d6510d">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F98FBQ2ZGS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-F98FBQ2ZGS');
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Larut Guide","item":"https://lovemoneygame.cc/larut/"},{"@type":"ListItem","position":2,"name":"All 9 CGs Guide","item":"https://lovemoneygame.cc/larut/cgs/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are any of Larut's 9 CGs missable during a normal run?","acceptedAnswer":{"@type":"Answer","text":"7 CGs unlock automatically during the linear story. Only the 2 ending-exclusive CG(s) (CG end1, CG end2) depend on your remorse ending branch, requiring either a branch save or a second playthrough."}},{"@type":"Question","name":"Does Larut v1.1 have an unlockable CG Gallery?","acceptedAnswer":{"@type":"Answer","text":"No. Checking screens.rpy confirms there is no Gallery screen built into v1.1, so players who want to revisit favorite artwork should keep manual Ren'Py save slots."}},{"@type":"Question","name":"Which CGs are tied to the two endings?","acceptedAnswer":{"@type":"Answer","text":"The 2 ending-exclusive CG file(s) listed in this build are CG end1, CG end2: the No Remorse finale triggers at remorse 2 or lower, while the Remorse finale triggers at remorse 3 or higher."}}]}</script>
+</head>
+<body class="larut-theme larut-guide" data-format="database">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="/larut/">
+        <img class="brand-mark" src="/assets/larut/icons/nav-download.webp" alt="" width="34" height="34">
+        <span class="brand-text">
+          <span class="brand-title">Larut</span>
+          <span class="brand-sub">Visual Novel Guide</span>
+        </span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="larut-nav">Menu</button>
+      <nav id="larut-nav" class="site-nav" aria-label="Larut guide navigation">
+        <a href="/larut/endings/">Endings</a>
+        <a href="/larut/choices/">Choices</a>
+        <a href="/larut/cgs/" aria-current="page">CG Guide</a>
+        <a href="/larut/characters/">Characters</a>
+        <a href="/larut/folklore/">Folklore</a>
+        <a href="/larut/download/">Download</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="guide-main">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/larut/">Larut Guide</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">All 9 CGs Guide</span></nav>
+    <h1>Larut All 9 CGs &amp; Unlock Database</h1>
+    <p class="byline"><span>Larut Guide · Updated 2026-12-24 · v1.1</span><span class="pill">7 Guaranteed · 2 Ending-Exclusive</span></p>
+    <div class="answer-box">
+      <span class="answer-label">Direct Answer</span>
+      <p>Larut features <strong>9 wayang-inspired CGs</strong>: <strong>7 unlock automatically</strong> during any full playthrough and <strong>2 are ending-exclusive</strong> (<code class="code-path">CG end1</code> for <code class="code-path">remorse &lt;= 2</code> and <code class="code-path">CG end2</code> for <code class="code-path">remorse &gt;= 3</code>). Version 1.1 has no built-in CG Gallery menu, so keep manual Ren'Py saves if you want to rewatch artwork.</p>
+    </div>
+    <div data-filter-root>
+      <div class="filter-bar">
+        <div class="filter-field">
+          <label for="cg-search">Search CGs or Scene Label</label>
+          <input id="cg-search" type="search" placeholder="e.g. mirror, nbcomb, end2..." data-filter-search>
+        </div>
+        <div class="filter-field">
+          <label for="cg-cat">Unlock Type</label>
+          <select id="cg-cat" data-filter-cat>
+            <option value="all">All (9)</option>
+            <option value="Guaranteed">Guaranteed (7)</option>
+            <option value="Ending-Exclusive">Ending-Exclusive (2)</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="cg-sort">Sort Order</label>
+          <select id="cg-sort" data-filter-sort>
+            <option value="order">Story Order (1–9)</option>
+            <option value="name-asc">Name (A–Z)</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-secondary" data-filter-reset>Reset</button>
+      </div>
+      <div class="filter-meta">
+        <span data-filter-count aria-live="polite">Showing 9 of 9 entries</span>
+        <span>Data: Larut v1.1 script.rpy &amp; screens.rpy</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>CG</th><th>Internal ID</th><th>Scene &amp; Act</th><th>Type</th><th>Requirement</th><th>Unlock / Save Note</th></tr></thead>
+          <tbody data-filter-body>
+          <tr data-slug="cg-meet" data-name="Shoreline Rescue" data-cat="Guaranteed" data-order="1"><td><div class="cell-entity"><img src="/assets/larut/frames/cg-meet.webp" alt="" width="72" height="40" loading="lazy"><a href="#profile-cg-meet">#1 Shoreline Rescue</a></div></td><td><code class="code-path">cg meet</code></td><td><code class="code-path">beachmeet</code> (Prologue)</td><td><span class="badge badge-remorse">Guaranteed</span></td><td>Any</td><td>Guaranteed on every playthrough during the opening 15 minutes.</td></tr>
+          <tr data-slug="cg-mirror1" data-name="Restored Reflection" data-cat="Guaranteed" data-order="2"><td><div class="cell-entity"><img src="/assets/larut/frames/cg-mirror1.webp" alt="" width="72" height="40" loading="lazy"><a href="#profile-cg-mirror1">#2 Restored Reflection</a></div></td><td><code class="code-path">cg mirror1</code></td><td><code class="code-path">mirror1</code> (Act I)</td><td><span class="badge badge-remorse">Guaranteed</span></td><td>Any</td><td>Guaranteed story scene; creates the visual mirror motif echoed in both finales.</td></tr>
+          <tr data-slug="cg-death1" data-name="Under the Queen&#x27;s Portrait" data-cat="Guaranteed" data-order="3"><td><div class="cell-entity"><img src="/assets/larut/frames/cg-death1.webp" alt="" width="72" height="40" loading="lazy"><a href="#profile-cg-death1">#3 Under the Queen&#x27;s Portrait</a></div></td><td><code class="code-path">cg death1</code></td><td><code class="code-path">pmconfront</code> (Act II)</td><td><span class="badge badge-remorse">Guaranteed</span></td><td>Any</td><td>Guaranteed; once reached, the main menu background permanently shifts to the shattered window.</td></tr>
+          <tr data-slug="cg-hair" data-name="The Queen Brushes Kandita&#x27;s Hair" data-cat="Guaranteed" data-order="4"><td><div class="cell-entity"><img src="/assets/larut/frames/cg-hair.webp" alt="" width="72" height="40" loading="lazy"><a href="#profile-cg-hair">#4 The Queen Brushes Kandita&#x27;s Hair</a></div></td><td><code class="code-path">cg hair</code></td><td><code class="code-path">hairbrush</code> (Act II)</td><td><span class="badge badge-remorse">Guaranteed</span></td><td>Any</td><td>Guaranteed regardless of your Menu #4 choice.</td></tr>
+          <tr data-slug="cg-nb" data-name="Nyi Blorong by the Windowsill" data-cat="Guaranteed" data-order="5"><td><div class="cell-entity"><img src="/assets/larut/frames/cg-nb.webp" alt="" width="72" height="40" loading="lazy"><a href="#profile-cg-nb">#5 Nyi Blorong by the Windowsill</a></div></td><td><code class="code-path">cg nb</code></td><td><code class="code-path">nbcomb</code> (Act III)</td><td><span class="badge badge-remorse">Guaranteed</span></td><td>Any</td><td>Guaranteed story scene; save right after if you want to replay the Act III eavesdrop.</td></tr>
+          <tr data-slug="cg-death2" data-name="The Avian Lord Falls" data-cat="Guaranteed" data-order="6"><td><div class="cell-entity"><img src="/assets/larut/frames/cg-death2.webp" alt="" width="72" height="40" loading="lazy"><a href="#profile-cg-death2">#6 The Avian Lord Falls</a></div></td><td><code class="code-path">cg death2</code></td><td><code class="code-path">jaconfront</code> (Act III)</td><td><span class="badge badge-remorse">Guaranteed</span></td><td>Any</td><td>Guaranteed regardless of whether you eavesdropped in Menu #5.</td></tr>
+          <tr data-slug="cg-death3" data-name="Don&#x27;t Look" data-cat="Guaranteed" data-order="7"><td><div class="cell-entity"><img src="/assets/larut/frames/cg-death3.webp" alt="" width="72" height="40" loading="lazy"><a href="#profile-cg-death3">#7 Don&#x27;t Look</a></div></td><td><code class="code-path">cg death3</code></td><td><code class="code-path">nbconfront</code> (Climax)</td><td><span class="badge badge-remorse">Guaranteed</span></td><td>Any</td><td>Guaranteed in both routes; save just before Menu #7 to branch cleanly into CG #8 and CG #9.</td></tr>
+          <tr data-slug="cg-end1" data-name="No Remorse Mirror (Ending 1)" data-cat="Ending-Exclusive" data-order="8"><td><div class="cell-entity"><img src="/assets/larut/frames/cg-end1.webp" alt="" width="72" height="40" loading="lazy"><a href="#profile-cg-end1">#8 No Remorse Mirror (Ending 1)</a></div></td><td><code class="code-path">CG end1</code></td><td><code class="code-path">noremorse</code> (Finale)</td><td><span class="badge badge-exclusive">Ending-Exclusive</span></td><td>remorse &lt;= 2</td><td>Keep total Listen / Ask choices to 2 or fewer (or pick &#x27;It doesn&#x27;t matter anyway.&#x27; at Menu #7 with remorse = 2).</td></tr>
+          <tr data-slug="cg-end2" data-name="Remorse Mirror (Ending 2)" data-cat="Ending-Exclusive" data-order="9"><td><div class="cell-entity"><img src="/assets/larut/frames/cg-end2.webp" alt="" width="72" height="40" loading="lazy"><a href="#profile-cg-end2">#9 Remorse Mirror (Ending 2)</a></div></td><td><code class="code-path">CG end2</code></td><td><code class="code-path">remorseful</code> (Finale)</td><td><span class="badge badge-exclusive">Ending-Exclusive</span></td><td>remorse &gt;= 3</td><td>Pick at least 3 of the 5 Listen / Ask prompts (or pick &#x27;Ask her to tell you?&#x27; at Menu #7 with remorse = 2).</td></tr>
+            <tr class="empty-row" hidden><td colspan="6">No CGs match your current filter. Click Reset to view all 9 scenes.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <h2 id="cg-gallery-cards">All 9 CG Cards &amp; Visual Notes</h2>
+    <p>Each card below previews the in-game artwork and links directly from the summary table above. For the ending-exclusive finale mirrors (CG end1, CG end2), use the <a href="/larut/endings/#dual-ending-save">Menu #7 dual-ending save method</a>.</p>
+    <div class="cg-grid">
+        <article class="cg-card" id="profile-cg-meet"><img src="/assets/larut/frames/cg-meet.webp" alt="Wayang-styled scene showing Kanjeng Ratu Kidul comforting Kandita on the South Sea shore" width="1200" height="675" loading="lazy"><h3>#1 Shoreline Rescue</h3><div class="cg-meta"><span class="badge badge-remorse">Guaranteed</span><span class="badge badge-gold">beachmeet</span><span class="badge badge-neutral">Any</span></div><p>Unlocks automatically when Kanjeng Ratu Kidul finds the exiled Kandita collapsed on the beach.</p><p><strong>Unlock Tip:</strong> Guaranteed on every playthrough during the opening 15 minutes.</p></article>
+        <article class="cg-card" id="profile-cg-mirror1"><img src="/assets/larut/frames/cg-mirror1.webp" alt="Kandita reaching toward a circular wayang-framed mirror after her scars are healed" width="1200" height="675" loading="lazy"><h3>#2 Restored Reflection</h3><div class="cg-meta"><span class="badge badge-remorse">Guaranteed</span><span class="badge badge-gold">mirror1</span><span class="badge badge-neutral">Any</span></div><p>Unlocks right after the Queen heals Kandita&#x27;s face and grants her the title Nyi Roro Kidul.</p><p><strong>Unlock Tip:</strong> Guaranteed story scene; creates the visual mirror motif echoed in both finales.</p></article>
+        <article class="cg-card" id="profile-cg-death1"><img src="/assets/larut/frames/cg-death1.webp" alt="Red-curtained palace room with Kanjeng Ratu Kidul&#x27;s framed portrait looming over the Pati Marjara confrontation" width="1200" height="675" loading="lazy"><h3>#3 Under the Queen&#x27;s Portrait</h3><div class="cg-meta"><span class="badge badge-remorse">Guaranteed</span><span class="badge badge-gold">pmconfront</span><span class="badge badge-neutral">Any</span></div><p>Triggers during the fatal confrontation with Pati Marjara and flips persistent.end = True.</p><p><strong>Unlock Tip:</strong> Guaranteed; once reached, the main menu background permanently shifts to the shattered window.</p></article>
+        <article class="cg-card" id="profile-cg-hair"><img src="/assets/larut/frames/cg-hair.webp" alt="Kanjeng Ratu Kidul standing behind Kandita and gently brushing Kandita&#x27;s dark curls at the vanity" width="1200" height="675" loading="lazy"><h3>#4 The Queen Brushes Kandita&#x27;s Hair</h3><div class="cg-meta"><span class="badge badge-remorse">Guaranteed</span><span class="badge badge-gold">hairbrush</span><span class="badge badge-neutral">Any</span></div><p>Appears when Kanjeng Ratu Kidul has Kandita sit at the vanity and brushes her hair, intercut with intrusive flashes of Pati Marjara.</p><p><strong>Unlock Tip:</strong> Guaranteed regardless of your Menu #4 choice.</p></article>
+        <article class="cg-card" id="profile-cg-nb"><img src="/assets/larut/frames/cg-nb.webp" alt="Nyi Blorong seated calmly by the bedroom windowsill in warm twilight light right before gifting Kandita a wooden comb" width="1200" height="675" loading="lazy"><h3>#5 Nyi Blorong by the Windowsill</h3><div class="cg-meta"><span class="badge badge-remorse">Guaranteed</span><span class="badge badge-gold">nbcomb</span><span class="badge badge-neutral">Any</span></div><p>Unlocks when Kandita wakes up to see Nyi Blorong waiting by the window, right before Nyi Blorong gifts her a delicate wooden comb.</p><p><strong>Unlock Tip:</strong> Guaranteed story scene; save right after if you want to replay the Act III eavesdrop.</p></article>
+        <article class="cg-card" id="profile-cg-death2"><img src="/assets/larut/frames/cg-death2.webp" alt="Wayang mural composition of Jaka Aruwali&#x27;s winged avian form clutching an ornate reflection during the Act III climax" width="1200" height="675" loading="lazy"><h3>#6 The Avian Lord Falls</h3><div class="cg-meta"><span class="badge badge-remorse">Guaranteed</span><span class="badge badge-gold">jaconfront</span><span class="badge badge-neutral">Any</span></div><p>Triggers during the confrontation with Jaka Aruwali after he drops his polite noble facade.</p><p><strong>Unlock Tip:</strong> Guaranteed regardless of whether you eavesdropped in Menu #5.</p></article>
+        <article class="cg-card" id="profile-cg-death3"><img src="/assets/larut/frames/cg-death3.webp" alt="Aftermath view of wooden palace floorboards with an outstretched hand and pearl jewelry" width="1200" height="675" loading="lazy"><h3>#7 Don&#x27;t Look</h3><div class="cg-meta"><span class="badge badge-remorse">Guaranteed</span><span class="badge badge-gold">nbconfront</span><span class="badge badge-neutral">Any</span></div><p>Flashes in brief horror cuts right after the fatal confrontation with Nyi Blorong.</p><p><strong>Unlock Tip:</strong> Guaranteed in both routes; save just before Menu #7 to branch cleanly into CG #8 and CG #9.</p></article>
+        <article class="cg-card" id="profile-cg-end1"><img src="/assets/larut/frames/cg-end1.webp" alt="Cracked dark blue mirror showing Nyi Roro Kidul staring forward with cold composure" width="1200" height="675" loading="lazy"><h3>#8 No Remorse Mirror (Ending 1)</h3><div class="cg-meta"><span class="badge badge-exclusive">Ending-Exclusive</span><span class="badge badge-gold">noremorse</span><span class="badge badge-neutral">remorse &lt;= 2</span></div><p>Exclusive to the No Remorse Ending; pairs with the solo Humming.ogg track.</p><p><strong>Unlock Tip:</strong> Keep total Listen / Ask choices to 2 or fewer (or pick &#x27;It doesn&#x27;t matter anyway.&#x27; at Menu #7 with remorse = 2).</p></article>
+        <article class="cg-card" id="profile-cg-end2"><img src="/assets/larut/frames/cg-end2.webp" alt="Shattered dark mirror with haunted eyes and shadowed hands clawing across the glass" width="1200" height="675" loading="lazy"><h3>#9 Remorse Mirror (Ending 2)</h3><div class="cg-meta"><span class="badge badge-exclusive">Ending-Exclusive</span><span class="badge badge-gold">remorseful</span><span class="badge badge-neutral">remorse &gt;= 3</span></div><p>Exclusive to the Remorse Ending; pairs with amb_sea.ogg ocean ambience.</p><p><strong>Unlock Tip:</strong> Pick at least 3 of the 5 Listen / Ask prompts (or pick &#x27;Ask her to tell you?&#x27; at Menu #7 with remorse = 2).</p></article>
+    </div>
+    <section id="faq" class="faq-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <article class="faq-item">
+        <h3>Are any of Larut&#x27;s 9 CGs missable during a normal run?</h3>
+        <p>7 CGs unlock automatically during the linear story. Only the 2 ending-exclusive CG(s) (CG end1, CG end2) depend on your remorse ending branch, requiring either a branch save or a second playthrough.</p>
+      </article>
+      <article class="faq-item">
+        <h3>Does Larut v1.1 have an unlockable CG Gallery?</h3>
+        <p>No. Checking screens.rpy confirms there is no Gallery screen built into v1.1, so players who want to revisit favorite artwork should keep manual Ren&#x27;Py save slots.</p>
+      </article>
+      <article class="faq-item">
+        <h3>Which CGs are tied to the two endings?</h3>
+        <p>The 2 ending-exclusive CG file(s) listed in this build are CG end1, CG end2: the No Remorse finale triggers at remorse 2 or lower, while the Remorse finale triggers at remorse 3 or higher.</p>
+      </article>
+      </div>
+    </section>
+    <section class="related-section" aria-label="Related Larut guides">
+      <h2>Related Larut Guides</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/larut/endings/"><strong>All 2 Endings &amp; Remorse Guide</strong><span>Hit remorse &gt;= 3 for the Remorse Ending or stay &lt;= 2 for No Remorse, plus the single-save Menu #7 branch spot.</span></a>
+        <a class="related-card" href="/larut/choices/"><strong>Walkthrough &amp; All 7 Choices</strong><span>Full 18-scene flow showing which 2 menus are flavor-only and which 5 prompts (4 Listen + 1 Ask) add +1 remorse.</span></a>
+        <a class="related-card" href="/larut/characters/"><strong>All 7 Characters Database</strong><span>Filterable cast roster with official portraits, dialogue line counts, faction roles, and fates across the South Sea court.</span></a>
+        <a class="related-card" href="/larut/download/"><strong>Download, Android APK &amp; Fixes</strong><span>All 7 official v1.1 itch.io packages, Android APK touch UI, Larut-1719989986 save folders, and title-reset fix.</span></a>
+        <a class="related-card" href="/larut/"><strong>Larut Guide Hub</strong><span>Return to the full South Sea visual novel index, status summary, and quick remorse checker.</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" data-reg="larut">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <strong>Larut Guide &amp; Wiki</strong>
+          <p>Unofficial Larut visual novel guide covering the remorse ending threshold, all choices, 9 CGs, cast database, Indonesian folklore context, and v1.1 downloads.</p>
+          <span class="footer-version">v1.1 (Windows / macOS / Linux / Android / HTML5)</span>
+        </div>
+        <div class="footer-col">
+          <h2>Guides &amp; Lore</h2>
+          <a href="/larut/endings/">Endings</a>
+          <a href="/larut/choices/">Choices</a>
+          <a href="/larut/folklore/">Folklore</a>
+        </div>
+        <div class="footer-col">
+          <h2>Database &amp; Support</h2>
+          <a href="/larut/cgs/">CG Guide</a>
+          <a href="/larut/characters/">Characters</a>
+          <a href="/larut/download/">Download</a>
+        </div>
+        <div class="footer-col">
+          <h2>Official Links</h2>
+          <a href="https://senjagames.itch.io/larut" target="_blank" rel="noopener noreferrer">Official itch.io Page</a>
+          <a href="https://senjagames.itch.io/larut/devlog/827813/version-11-presskit-and-android-release" target="_blank" rel="noopener noreferrer">Official v1.1 Release Notes</a>
+          <a href="https://www.youtube.com/watch?v=AypAWmt9CXs" target="_blank" rel="noopener noreferrer">Official Trailer (YouTube)</a>
+        </div>
+      </div>
+      <div class="footer-info">
+        <span>Unofficial fan guide. Not affiliated with or endorsed by Senja Games.</span>
+        <div class="footer-info-links">
+          <a href="/larut/about/">About</a>
+          <a href="/larut/contact/">Contact</a>
+          <a href="/privacy/#larut">Privacy</a>
+          <a href="/#more-games">More games</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script defer src="/assets/larut/larut-hub.js?v=9acc9adf"></script>
+</body>
+</html>
