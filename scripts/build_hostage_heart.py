@@ -166,6 +166,7 @@ def compute_counts(data: dict) -> dict:
         "bad_count": sum(1 for e in endings if e["category"] == "bad"),
         "credits_count": sum(1 for e in endings if e["credits"]),
         "cg_endings_count": sum(1 for e in endings if e["has_cg"]),
+        "common_endings_count": sum(1 for e in endings if e["route"] == "common"),
         "nuri_endings_count": sum(1 for e in endings if e["route"] == "nuri"),
         "karina_endings_count": sum(1 for e in endings if e["route"] == "karina"),
         "choice_count": len(choices),
@@ -615,6 +616,12 @@ def build_all_endings(pages_cfg, data, counts, theme_v, js_v, updated):
     ]
     faq_html, faq_ld = render_faq_section(faqs, "Endings FAQ")
 
+    nuri_names = ", ".join(e["name"] for e in data["endings"] if e["route"] == "nuri")
+    karina_names = ", ".join(e["name"] for e in data["endings"] if e["route"] == "karina")
+    step1_sub = counts["common_endings_count"]
+    step2_sub = step1_sub + counts["nuri_endings_count"]
+    step3_sub = step2_sub + counts["karina_endings_count"]
+
     body = f"""<main id="main-content" class="page-main">
   {bc_html}
   <div class="page-head">
@@ -721,9 +728,9 @@ def build_all_endings(pages_cfg, data, counts, theme_v, js_v, updated):
   <section class="content-section prose-limit" aria-labelledby="master-save-heading">
     <h2 id="master-save-heading">Fastest 100% Completion Save Route (All {counts["endings_count"]} Endings)</h2>
     <ol class="step-list">
-      <li><strong>Clear the Common bad end (1/{counts["endings_count"]}) &amp; build Slot 1 at Choice 8:</strong> At Common Choice 2, first pick <em>"Refuse to hand the phone over"</em> (or hide the phone in <em>"Back pocket"</em> at Choice 6) to trigger <strong>MC Got Shot</strong> (<code>ending.mc_got_shot</code>), then click <strong>Back to previous choice</strong> to retry immediately. Continue with <em>"Give her the phone"</em> (C2), <em>"You sound familiar."</em> (C3, Nuri +1), <em>"Tell Karina someone is injured."</em> (C4, Karina +1 and zero Nuri penalty), <em>"Heart react."</em> (C5, Karina +1), hide under paper or behind the trash can (C6), and <em>"Tease her"</em> (C7, Nuri +1). Save in Slot 1 at Choice 8 with Nuri 2/3 and Karina 2/3.</li>
-      <li><strong>Clear all {counts["nuri_endings_count"]} Nuri outcomes (6/{counts["endings_count"]}):</strong> From Slot 1, pick <em>"Call out to Selvi"</em>, say <em>"You don't look like a Maya."</em> (Nuri 3/3), save in Slot 2 at Nuri Choice 2, then clear <em>Give Adrien's location -&gt; Stay still</em> (<strong>Nuri Romantic</strong>), <em>Protect Adrien</em> (<strong>Nuri Death</strong>), and <em>Try to stop this</em> (<strong>Nuri Arrested</strong>). Reload Slot 1, skip <em>"You don't look like a Maya."</em> (stays 2/3), save at Nuri Choice 2, and clear <strong>Nuri Normal</strong> (<em>Give Adrien's location -&gt; Stay still</em>) plus <strong>Nuri Confrontation Fail</strong> (<em>Try to stop this</em>).</li>
-      <li><strong>Clear all {counts["karina_endings_count"]} Karina outcomes ({counts["endings_count"]}/{counts["endings_count"]}):</strong> Reload Slot 1, pick <em>"Signal Karina and run"</em>, save at Karina Choice 1, test <em>Give police the layout</em> (<strong>Lawful Path</strong>), then reload and pick <em>Tell the police about Nuri</em> -&gt; <em>"Maya mattered to you."</em> (<strong>Karina Romantic</strong> with 2/3) and any other reply (<strong>Negotiation Fail</strong>). Finally, start a quick skip run omitting C4/C5 Karina +1 picks and choose <em>"Insist the hostages come out first"</em> -&gt; <em>"Maya mattered to you."</em> for <strong>Karina Normal</strong>.</li>
+      <li><strong>Clear the Common bad end ({step1_sub}/{counts["endings_count"]}) &amp; build Slot 1 at Choice 8:</strong> At Common Choice 2, first pick <em>"Refuse to hand the phone over"</em> (or hide the phone in <em>"Back pocket"</em> at Choice 6) to trigger <strong>MC Got Shot</strong> (<code>ending.mc_got_shot</code>), then click <strong>Back to previous choice</strong> to retry immediately. Continue with <em>"Give her the phone"</em> (C2), <em>"You sound familiar."</em> (C3, Nuri +1), <em>"Tell Karina someone is injured."</em> (C4, Karina +1 and zero Nuri penalty), <em>"Heart react."</em> (C5, Karina +1), hide under paper or behind the trash can (C6), and <em>"Tease her"</em> (C7, Nuri +1). Save in Slot 1 at Choice 8 with Nuri 2/3 and Karina 2/3.</li>
+      <li><strong>Clear all {counts["nuri_endings_count"]} Nuri outcomes ({step2_sub}/{counts["endings_count"]}):</strong> From Slot 1, pick <em>"Call out to Selvi"</em> (C8), say <em>"You don't look like a Maya."</em> (Nuri 3/3), save in Slot 2 at Nuri Choice 2, and branch through <em>Give Adrien's location</em> (<em>Stay still</em> / <em>Protect Adrien</em>) and <em>Try to stop this</em>; then reload Slot 1, skip <em>"You don't look like a Maya."</em> (stays 2/3), and repeat Nuri Choice 2 to cover every Nuri ending ({esc(nuri_names)}).</li>
+      <li><strong>Clear all {counts["karina_endings_count"]} Karina outcomes ({step3_sub}/{counts["endings_count"]}):</strong> Reload Slot 1, pick <em>"Signal Karina and run"</em> (C8), save at Karina Choice 1, test <em>Give police the layout</em> (Lawful Path), then reload and pick <em>Tell the police about Nuri</em> -&gt; <em>"Maya mattered to you."</em> (Karina Romantic at 2/3) and any other reply (Negotiation Fail). Finally, start a quick skip run omitting C4/C5 Karina +1 picks, choose <em>"Signal Karina and run"</em> (C8) -&gt; <em>"Tell the police about Nuri"</em> (Karina C1) -&gt; <em>"Insist the hostages come out first"</em> (Negotiate C1, stays 0/3) -&gt; <em>"Maya mattered to you."</em> for Karina Normal ({esc(karina_names)}).</li>
     </ol>
   </section>
 
@@ -782,6 +789,12 @@ def build_nuri_route(pages_cfg, data, counts, theme_v, js_v, updated):
             f'<td>{esc(e["key_choices"])}</td>'
             f'<td>{esc(e["outcome"])}</td></tr>'
         )
+
+    nuri_names = ", ".join(e["name"] for e in data["endings"] if e["route"] == "nuri")
+    karina_names = ", ".join(e["name"] for e in data["endings"] if e["route"] == "karina")
+    step1_sub = counts["common_endings_count"]
+    step2_sub = step1_sub + counts["nuri_endings_count"]
+    step3_sub = step2_sub + counts["karina_endings_count"]
 
     body = f"""<main id="main-content" class="page-main">
   {bc_html}
@@ -901,6 +914,12 @@ def build_karina_route(pages_cfg, data, counts, theme_v, js_v, updated):
             f'<td>{esc(e["outcome"])}</td></tr>'
         )
 
+    nuri_names = ", ".join(e["name"] for e in data["endings"] if e["route"] == "nuri")
+    karina_names = ", ".join(e["name"] for e in data["endings"] if e["route"] == "karina")
+    step1_sub = counts["common_endings_count"]
+    step2_sub = step1_sub + counts["nuri_endings_count"]
+    step3_sub = step2_sub + counts["karina_endings_count"]
+
     body = f"""<main id="main-content" class="page-main">
   {bc_html}
   <div class="page-head">
@@ -943,7 +962,7 @@ def build_karina_route(pages_cfg, data, counts, theme_v, js_v, updated):
     <div class="card-grid-2">
       <div class="info-card">
         <h3>"Give police the layout" Skips Romance</h3>
-        <p>First-time players who escape to Karina and hand over the bank floor plan reach credits early—often in roughly 10–20 minutes—with hostages rescued and Nuri killed. That is <code>ending.lawful_path</code>, a short Credits branch rather than Karina's full Negotiation route.</p>
+        <p>First-time players who escape to Karina and hand over the bank floor plan skip the Negotiation Path and reach credits early with hostages rescued and Nuri killed. That is <code>ending.lawful_path</code>, a short Credits branch rather than Karina's full Negotiation route.</p>
       </div>
       <div class="info-card">
         <h3>Wait vs. Trust Karina Have the Same Outcome</h3>
@@ -1049,6 +1068,12 @@ def build_timed_choices(pages_cfg, data, counts, theme_v, js_v, updated):
             f'<td><ul class="choice-opts">{"".join(opt_items)}</ul></td>'
             f'</tr>'
         )
+
+    nuri_names = ", ".join(e["name"] for e in data["endings"] if e["route"] == "nuri")
+    karina_names = ", ".join(e["name"] for e in data["endings"] if e["route"] == "karina")
+    step1_sub = counts["common_endings_count"]
+    step2_sub = step1_sub + counts["nuri_endings_count"]
+    step3_sub = step2_sub + counts["karina_endings_count"]
 
     body = f"""<main id="main-content" class="page-main">
   {bc_html}
@@ -1199,6 +1224,12 @@ def build_characters(pages_cfg, data, counts, theme_v, js_v, updated):
 
     add_voices = ", ".join(data["additional_voices"])
 
+    nuri_names = ", ".join(e["name"] for e in data["endings"] if e["route"] == "nuri")
+    karina_names = ", ".join(e["name"] for e in data["endings"] if e["route"] == "karina")
+    step1_sub = counts["common_endings_count"]
+    step2_sub = step1_sub + counts["nuri_endings_count"]
+    step3_sub = step2_sub + counts["karina_endings_count"]
+
     body = f"""<main id="main-content" class="page-main">
   {bc_html}
   <div class="page-head">
@@ -1323,6 +1354,12 @@ def build_download_and_fixes(pages_cfg, data, counts, theme_v, js_v, updated):
             f'<td>{esc(fx["cause"])}</td>'
             f'<td>{esc(fx["fix"])}</td></tr>'
         )
+
+    nuri_names = ", ".join(e["name"] for e in data["endings"] if e["route"] == "nuri")
+    karina_names = ", ".join(e["name"] for e in data["endings"] if e["route"] == "karina")
+    step1_sub = counts["common_endings_count"]
+    step2_sub = step1_sub + counts["nuri_endings_count"]
+    step3_sub = step2_sub + counts["karina_endings_count"]
 
     body = f"""<main id="main-content" class="page-main">
   {bc_html}
@@ -1759,13 +1796,16 @@ def run_self_test():
         ("nuri meta endings", f'all {mut_c["nuri_endings_count"]} Nuri endings', re.search(r'<meta name="description"[^>]+>', nuri_html).group(0)),
         ("endings answer", f'{mut_c["endings_count"]} total scripted endings', re.search(r'<div class="answer-box"[\s\S]*?</div>', end_html).group(0)),
         ("endings status", f'Showing {mut_c["endings_count"]} of {mut_c["endings_count"]} endings', re.search(r'<p class="table-status"[^>]*>.*?</p>', end_html).group(0)),
-        ("endings nuri step", f'Clear all {mut_c["nuri_endings_count"]} Nuri outcomes', re.search(r'id="master-save-heading"[\s\S]*?</section>', end_html).group(0)),
+        ("endings nuri step", f'Clear all {mut_c["nuri_endings_count"]} Nuri outcomes ({mut_c["common_endings_count"] + mut_c["nuri_endings_count"]}/{mut_c["endings_count"]})', re.search(r'id="master-save-heading"[\s\S]*?</section>', end_html).group(0)),
         ("choices status", f'Showing {mut_c["choice_count"]} of {mut_c["choice_count"]} choices', re.search(r'<p class="table-status"[^>]*>.*?</p>', ch_html).group(0)),
         ("chars status", f'Showing {mut_c["char_count"]} of {mut_c["char_count"]} characters', re.search(r'<p class="table-status"[^>]*>.*?</p>', char_html).group(0)),
     ]
     for label, needle, block in checks:
         if needle not in block:
             raise RuntimeError(f"Self-test mutation failed for {label}: expected {needle!r} in block")
+    nuri_step_block = re.search(r'id="master-save-heading"[\s\S]*?</section>', end_html).group(0)
+    if "Nuri Death" in nuri_step_block:
+        raise RuntimeError("Self-test mutation failed: removed Nuri Death ending still listed in master-save section")
 
     # Verify trust pages have zero AdSense and zero GA4
     for trust_file in ("hostage-heart/about/index.html", "hostage-heart/contact/index.html"):

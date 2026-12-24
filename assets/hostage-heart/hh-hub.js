@@ -260,7 +260,7 @@
       if (branch === "lawful") {
         return {
           title: "Lawful Path Ending (ending.lawful_path)",
-          badge: "Credits Branch · 10-Min Early Breach",
+          badge: "Credits Branch · Early Breach",
           cls: "badge badge-branch",
           desc: "Police breach immediately, Nuri is shot, hostages survive, and Karina texts about promotion dinner.",
           req: "Note: Affection does not alter this branch; both 'Tell Karina to wait' and 'Trust Karina' lead here."
