@@ -95,7 +95,14 @@
         "wiki/lovemoney-soap-scene/index.html",
         "wiki/lovemoney-true-ending/index.html",
         "wiki/lovemoney-uncensored/index.html",
-        "wiki/toby-harvington/index.html"
+        "wiki/toby-harvington/index.html",
+        "larut/cgs/index.html",
+        "larut/characters/index.html",
+        "larut/choices/index.html",
+        "larut/download/index.html",
+        "larut/endings/index.html",
+        "larut/folklore/index.html",
+        "larut/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -202,7 +209,14 @@
         "wiki/lovemoney-soap-scene/index.html",
         "wiki/lovemoney-true-ending/index.html",
         "wiki/lovemoney-uncensored/index.html",
-        "wiki/toby-harvington/index.html"
+        "wiki/toby-harvington/index.html",
+        "larut/cgs/index.html",
+        "larut/characters/index.html",
+        "larut/choices/index.html",
+        "larut/download/index.html",
+        "larut/endings/index.html",
+        "larut/folklore/index.html",
+        "larut/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -585,7 +599,14 @@
         "wiki/lovemoney-all-endings/index.html",
         "wiki/lovemoney-itch-io/index.html",
         "wiki/lovemoney-uncensored/index.html",
-        "wiki/toby-harvington/index.html"
+        "wiki/toby-harvington/index.html",
+        "larut/cgs/index.html",
+        "larut/characters/index.html",
+        "larut/choices/index.html",
+        "larut/download/index.html",
+        "larut/endings/index.html",
+        "larut/folklore/index.html",
+        "larut/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -1225,6 +1246,36 @@
         {
           "attrs": {
             "src": "/assets/hostage-heart/hh-hub.js?v=43747600"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "count": 1,
+          "location": "body",
+          "tag": "script"
+        }
+      ]
+    },
+    {
+      "id": "larut-hub-js",
+      "enabled": true,
+      "authorization": "2026-12-24 Larut GAME_HUB launch: local mobile navigation, remorse ending calculator, and database filter script.",
+      "include": [
+        "larut/about/index.html",
+        "larut/cgs/index.html",
+        "larut/characters/index.html",
+        "larut/choices/index.html",
+        "larut/contact/index.html",
+        "larut/download/index.html",
+        "larut/endings/index.html",
+        "larut/folklore/index.html",
+        "larut/index.html"
+      ],
+      "exclude": [],
+      "checks": [
+        {
+          "attrs": {
+            "src": "/assets/larut/larut-hub.js?v=9acc9adf"
           },
           "boolean_attrs": [
             "defer"

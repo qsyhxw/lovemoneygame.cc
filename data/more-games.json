@@ -15,6 +15,13 @@
       "icon": "/assets/hostage-heart/icons/hh-logo-icon.webp",
       "title": "Hostage Heart Guide",
       "desc": "All 10 endings, 14 choices (9 timed), Nuri & Karina routes, 7 characters & browser fixes."
+    },
+    {
+      "slug": "larut",
+      "href": "/larut/",
+      "icon": "/assets/larut/icons/nav-download.webp",
+      "title": "Larut Guide & Wiki",
+      "desc": "All 2 endings (remorse >= 3), 7 choices, 9 CGs, 7 characters & Android APK."
     }
   ]
 }
