@@ -3,3 +3,5 @@ Allow: /
 Disallow: /404.html
 
 Sitemap: https://lovemoneygame.cc/sitemap.xml
+Sitemap: https://lovemoneygame.cc/sitemap-recent.xml
+Sitemap: https://lovemoneygame.cc/feed.xml
