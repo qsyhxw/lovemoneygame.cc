@@ -10,6 +10,9 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from more_games_sync import upsert_more_game
+
 ROOT = Path(__file__).resolve().parent.parent
 PAGES_JSON = ROOT / "data" / "hostage-heart-pages.json"
 DATA_JSON = ROOT / "data" / "hostage-heart-data.json"
@@ -1685,42 +1688,14 @@ def sync_privacy(js_v: str):
 
 
 def sync_home_more_games(counts: dict):
-    """Insert or update ONLY the Hostage Heart card inside #more-games without overwriting sibling cards."""
-    h_path = ROOT / "index.html"
-    newline = detect_newline(h_path)
-    raw_lf = h_path.read_bytes().decode("utf-8").replace("\r\n", "\n")
-
-    card_html = (
-        '          <a href="/hostage-heart/" class="group flex items-center gap-4 rounded-xl border border-black/10 dark:border-white/10 p-4 bg-white dark:bg-white/5 hover:border-pink-500 transition">\n'
-        '            <img src="/assets/hostage-heart/icons/hh-logo-icon.webp" alt="" width="64" height="64" class="w-16 h-16 rounded-lg object-cover shrink-0" loading="lazy">\n'
-        '            <div>\n'
-        '              <h3 class="font-bold text-base group-hover:text-pink-600 dark:group-hover:text-pink-300">Hostage Heart Guide</h3>\n'
-        f'              <p class="text-xs text-slate-600 dark:text-white/70 mt-1">All {counts["endings_count"]} endings, {counts["choice_count"]} choices ({counts["timed_count"]} timed), Nuri &amp; Karina routes, {counts["char_count"]} characters &amp; browser fixes.</p>\n'
-        '            </div>\n'
-        '          </a>'
-    )
-
-    sec_m = re.search(r'(<section id="more-games"[\s\S]*?</section>)', raw_lf)
-    if not sec_m:
-        raise RuntimeError("index.html missing #more-games section")
-    sec_html = sec_m.group(1)
-
-    existing_card_pat = re.compile(r'[ \t]*<a href="/hostage-heart/"[\s\S]*?</a>')
-    if existing_card_pat.search(sec_html):
-        new_sec, n = existing_card_pat.subn(card_html, sec_html, count=1)
-        if n < 1:
-            raise RuntimeError("Failed to replace existing Hostage Heart card in index.html")
-    else:
-        # Append inside the grid container right before its closing </div>\n      </div>\n    </section>
-        grid_close = re.compile(r'(\n[ \t]*</div>\n[ \t]*</div>\n[ \t]*</section>)')
-        if not grid_close.search(sec_html):
-            raise RuntimeError("Unexpected #more-games grid closing structure in index.html")
-        new_sec, n = grid_close.subn("\n" + card_html + r"\1", sec_html, count=1)
-        if n < 1:
-            raise RuntimeError("Failed to insert Hostage Heart card in index.html")
-
-    updated = raw_lf[:sec_m.start()] + new_sec + raw_lf[sec_m.end():]
-    write_preserving_eol(h_path, updated, newline)
+    """Upsert Hostage Heart into shared data/more-games.json in place without overwriting sibling cards."""
+    upsert_more_game(ROOT, {
+        "slug": "hostage-heart",
+        "href": "/hostage-heart/",
+        "icon": "/assets/hostage-heart/icons/hh-logo-icon.webp",
+        "title": "Hostage Heart Guide",
+        "desc": f'All {counts["endings_count"]} endings, {counts["choice_count"]} choices ({counts["timed_count"]} timed), Nuri & Karina routes, {counts["char_count"]} characters & browser fixes.',
+    })
 
 
 def sync_gitattributes():

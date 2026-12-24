@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "site": "lovemoneygame.cc",
+  "games": [
+    {
+      "slug": "dating-killmulator",
+      "href": "/dating-killmulator/",
+      "icon": "/assets/dating-killmulator/icons/dk-logo-icon.webp",
+      "title": "Dating Killmulator Guide",
+      "desc": "All 9 characters, 3 main routes, 5 major branches, Ch. 1–14 walkthrough & cloud saves."
+    },
+    {
+      "slug": "hostage-heart",
+      "href": "/hostage-heart/",
+      "icon": "/assets/hostage-heart/icons/hh-logo-icon.webp",
+      "title": "Hostage Heart Guide",
+      "desc": "All 10 endings, 14 choices (9 timed), Nuri & Karina routes, 7 characters & browser fixes."
+    }
+  ]
+}

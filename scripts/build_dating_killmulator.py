@@ -4,9 +4,13 @@ import hashlib
 import html
 import json
 import re
+import struct
+import sys
 from html.parser import HTMLParser
 from pathlib import Path
-from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from more_games_sync import upsert_more_game
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES_JSON = ROOT / "data" / "dating-killmulator-pages.json"
@@ -34,6 +38,45 @@ def short_hash(path: Path) -> str:
     return hashlib.sha256(raw).hexdigest()[:8]
 
 
+def read_image_dims(path: Path):
+    """Stdlib-only pixel dimension reader for WebP (VP8/VP8L/VP8X), PNG, and JPEG."""
+    data = path.read_bytes()
+    if data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) >= 24:
+        w, h = struct.unpack(">II", data[16:24])
+        return int(w), int(h)
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP" and len(data) >= 30:
+        chunk = data[12:16]
+        if chunk == b"VP8X":
+            return 1 + int.from_bytes(data[24:27], "little"), 1 + int.from_bytes(data[27:30], "little")
+        if chunk == b"VP8 " and len(data) >= 30:
+            w, h = struct.unpack("<HH", data[26:30])
+            return w & 0x3FFF, h & 0x3FFF
+        if chunk == b"VP8L" and len(data) >= 25:
+            bits = struct.unpack("<I", data[21:25])[0]
+            return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    if data[:2] == b"\xff\xd8":
+        i, n = 2, len(data)
+        while i < n:
+            if data[i] != 0xFF:
+                i += 1
+                continue
+            while i < n and data[i] == 0xFF:
+                i += 1
+            if i >= n:
+                break
+            marker = data[i]
+            i += 1
+            if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                if i + 7 <= n:
+                    h, w = struct.unpack(">HH", data[i + 3:i + 7])
+                    return int(w), int(h)
+                break
+            if i + 2 > n:
+                break
+            i += struct.unpack(">H", data[i:i + 2])[0]
+    raise ValueError(f"Unsupported or unreadable image header: {path}")
+
+
 def img_dims(web_path: str):
     """Read real pixel width/height from local asset file (single source of truth)."""
     if web_path in _DIM_CACHE:
@@ -42,8 +85,7 @@ def img_dims(web_path: str):
     p = ROOT / rel
     if not p.is_file():
         raise FileNotFoundError(f"Referenced image not found on disk: {p}")
-    with Image.open(p) as im:
-        dims = im.size
+    dims = read_image_dims(p)
     _DIM_CACHE[web_path] = dims
     return dims
 
@@ -1381,31 +1423,13 @@ def sync_privacy():
 
 
 def sync_home_more_games(counts):
-    h_path = ROOT / "index.html"
-    newline = detect_newline(h_path)
-    raw_lf = h_path.read_bytes().decode("utf-8").replace("\r\n", "\n")
-    section_html = f"""    <section id="more-games" class="py-12 border-t border-black/10 dark:border-white/10">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl font-bold mb-6">More Games</h2>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <a href="/dating-killmulator/" class="group flex items-center gap-4 rounded-xl border border-black/10 dark:border-white/10 p-4 bg-white dark:bg-white/5 hover:border-pink-500 transition">
-            <img src="/assets/dating-killmulator/icons/dk-logo-icon.webp" alt="" width="64" height="64" class="w-16 h-16 rounded-lg object-cover shrink-0" loading="lazy">
-            <div>
-              <h3 class="font-bold text-base group-hover:text-pink-600 dark:group-hover:text-pink-300">Dating Killmulator Guide</h3>
-              <p class="text-xs text-slate-600 dark:text-white/70 mt-1">All {counts['char_count']} characters, {counts['main_count']} main routes, {counts['endings_count']} major branches, Ch. 1–14 walkthrough &amp; cloud saves.</p>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>"""
-    pat = re.compile(r'    <section id="more-games"[\s\S]*?</section>')
-    if pat.search(raw_lf):
-        updated = pat.sub(section_html, raw_lf, count=1)
-    elif "  </main>" in raw_lf:
-        updated = raw_lf.replace("  </main>", "\n" + section_html + "\n  </main>", 1)
-    else:
-        raise RuntimeError("index.html missing </main>")
-    write_preserving_eol(h_path, updated, newline)
+    upsert_more_game(ROOT, {
+        "slug": "dating-killmulator",
+        "href": "/dating-killmulator/",
+        "icon": "/assets/dating-killmulator/icons/dk-logo-icon.webp",
+        "title": "Dating Killmulator Guide",
+        "desc": f"All {counts['char_count']} characters, {counts['main_count']} main routes, {counts['endings_count']} major branches, Ch. 1–14 walkthrough & cloud saves.",
+    })
 
 
 def sync_worker_isolation():

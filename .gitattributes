@@ -11,3 +11,7 @@ assets/hostage-heart/*.js text eol=lf
 data/hostage-heart-*.json text eol=lf
 hostage-heart/**/*.html text eol=lf
 scripts/build_hostage_heart.py text eol=lf
+
+# Lock LF line endings for shared More Games registry and sync helper
+data/more-games.json text eol=lf
+scripts/more_games_sync.py text eol=lf
