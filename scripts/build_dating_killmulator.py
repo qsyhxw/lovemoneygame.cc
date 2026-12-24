@@ -163,13 +163,14 @@ def fmt_tokens(text: str, counts: dict) -> str:
 
 
 def render_head(title, desc, canonical, og_img, theme_v, hub_v=None, include_ads=True, schemas=None):
-    ads_block = ""
+    head_blocks = []
     if include_ads:
-        ads_block = f"""  <script async src="{ADSENSE_SRC}" crossorigin="anonymous"></script>
-  <script async src="{GA4_SRC}"></script>
+        head_blocks.append(f'  <script async src="{ADSENSE_SRC}" crossorigin="anonymous"></script>')
+    head_blocks.append(f"""  <script async src="{GA4_SRC}"></script>
   <script>
     {GA4_INLINE}
-  </script>"""
+  </script>""")
+    ads_block = "\n".join(head_blocks)
     hub_css = f'\n  <link rel="stylesheet" href="/assets/dating-killmulator/hub.css?v={hub_v}">' if hub_v else ""
     schema_html = "\n  ".join(json_ld_script(s) for s in (schemas or []))
     if schema_html:

@@ -172,8 +172,8 @@ def build_head(
     scripts = []
     if include_analytics:
         scripts.append(f'  <script async src="{ADSENSE_SRC}" crossorigin="anonymous"></script>')
-        scripts.append(f'  <script async src="{GA4_SRC}"></script>')
-        scripts.append(f"  <script>\n    {GA4_INLINE}\n  </script>")
+    scripts.append(f'  <script async src="{GA4_SRC}"></script>')
+    scripts.append(f"  <script>\n    {GA4_INLINE}\n  </script>")
 
     schema_tags = [f"  {json_ld_script(s)}" for s in schemas]
     return "\n".join(

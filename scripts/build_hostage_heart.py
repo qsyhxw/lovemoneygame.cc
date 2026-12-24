@@ -378,8 +378,8 @@ def render_shell(
     head_scripts = []
     if include_ads_analytics:
         head_scripts.append(f'<script async src="{ADSENSE_SRC}" crossorigin="anonymous"></script>')
-        head_scripts.append(f'<script async src="{GA4_SRC}"></script>')
-        head_scripts.append(f'<script>\n    {GA4_INLINE}\n  </script>')
+    head_scripts.append(f'<script async src="{GA4_SRC}"></script>')
+    head_scripts.append(f'<script>\n    {GA4_INLINE}\n  </script>')
 
     ld_blocks = [json_ld_script(s) for s in (schemas or [])]
 
@@ -1782,11 +1782,13 @@ def run_self_test():
     if "Nuri Death" in nuri_step_block:
         raise RuntimeError("Self-test mutation failed: removed Nuri Death ending still listed in master-save section")
 
-    # Verify trust pages have zero AdSense and zero GA4
+    # Verify trust pages have zero AdSense and still include site-wide GA4
     for trust_file in ("hostage-heart/about/index.html", "hostage-heart/contact/index.html"):
         t_html = by_file[trust_file]
-        if "adsbygoogle" in t_html or "googletagmanager" in t_html:
-            raise RuntimeError(f"Trust page {trust_file} leaked ad or analytics script")
+        if "adsbygoogle" in t_html:
+            raise RuntimeError(f"Trust page {trust_file} leaked ad script")
+        if "googletagmanager" not in t_html:
+            raise RuntimeError(f"Trust page {trust_file} missing site-wide GA4 script")
 
     print(
         f"SELF-TEST PASS: baseline ({base_c['endings_count']} endings, {base_c['choice_count']} choices, "

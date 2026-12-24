@@ -29,7 +29,8 @@ def render_head(page: dict, extra_css: list[str], schema_graph: list[dict]) -> s
         ads_block = """  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920"
       crossorigin="anonymous"></script>
 
-  <!-- Google tag (gtag.js) -->
+"""
+    ads_block += """  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-F98FBQ2ZGS"></script>
   <script>""" + GA4_INLINE + "</script>\n"
 
