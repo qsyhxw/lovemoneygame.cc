@@ -4,3 +4,10 @@ assets/dating-killmulator/*.js text eol=lf
 data/dating-killmulator-*.json text eol=lf
 dating-killmulator/**/*.html text eol=lf
 scripts/build_dating_killmulator.py text eol=lf
+
+# Lock LF line endings for Hostage Heart generated assets and scripts
+assets/hostage-heart/*.css text eol=lf
+assets/hostage-heart/*.js text eol=lf
+data/hostage-heart-*.json text eol=lf
+hostage-heart/**/*.html text eol=lf
+scripts/build_hostage_heart.py text eol=lf

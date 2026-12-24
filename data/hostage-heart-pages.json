@@ -1,0 +1,192 @@
+{
+  "game": "Hostage Heart",
+  "slug": "hostage-heart",
+  "hub_url": "/hostage-heart/",
+  "site_url": "https://lovemoneygame.cc",
+  "version": "v2.3 (Voice Acting Update)",
+  "updated": "2026-12-24",
+  "footer": {
+    "tagline": "Unofficial Hostage Heart v2.3 guide: all {endings_count} endings, {choice_count} choices & timers, {char_count} characters, and browser fixes.",
+    "disclaimer": "Unofficial fan guide. Not affiliated with or endorsed by Tenshi Studios (tenshideve, Milieth, Archayz).",
+    "version": "v2.3 (Voice Acting Update)",
+    "official": [
+      { "label": "Official itch.io Page", "url": "https://tenshistudios.itch.io/hostage-heart" },
+      { "label": "Official Trailer (YouTube)", "url": "https://www.youtube.com/watch?v=7JzNAO7ZIMQ" }
+    ],
+    "info": [
+      { "label": "About", "url": "/hostage-heart/about/" },
+      { "label": "Contact", "url": "/hostage-heart/contact/" },
+      { "label": "Privacy", "url": "/privacy/#hostage-heart" },
+      { "label": "More games", "url": "/#more-games" }
+    ]
+  },
+  "latest_updates": [
+    {
+      "date": "2026-12-24",
+      "title": "All {endings_count} Endings & Interactive Path Finder (v2.3)",
+      "url": "/hostage-heart/all-endings/",
+      "note": "Mapped all {true_count} True Endings, {branch_count} Credits branches, and {bad_count} bad endings directly from v2.3 script conditions."
+    },
+    {
+      "date": "2026-12-24",
+      "title": "Full {choice_count}-Choice Walkthrough & 3.5s Timer Survival Table",
+      "url": "/hostage-heart/timed-choices/",
+      "note": "Logged exact 7s and 3.5s countdowns, timeout jumps, prev_menu_choice autosaves, and hidden affection penalties."
+    },
+    {
+      "date": "2026-12-24",
+      "title": "v2.3 Voice Cast Database & Browser History Fix",
+      "url": "/hostage-heart/characters/",
+      "note": "Added all {char_count} character profiles with full v2.3 voice credits plus the Esc/Right-Click fix for the web History lock."
+    }
+  ],
+  "pages": [
+    {
+      "slug": "",
+      "url": "/hostage-heart/",
+      "file": "hostage-heart/index.html",
+      "title": "Hostage Heart Guide & Wiki (v2.3)",
+      "nav_label": "Hub",
+      "section": "Hub",
+      "format": "hub",
+      "nav": false,
+      "card": 0,
+      "footer": false,
+      "thumb": "/assets/hostage-heart/promo/hh-hero.webp",
+      "updated": "2026-12-24",
+      "related": ["all-endings", "nuri-route", "karina-route", "timed-choices"]
+    },
+    {
+      "slug": "all-endings",
+      "url": "/hostage-heart/all-endings/",
+      "file": "hostage-heart/all-endings/index.html",
+      "title": "Hostage Heart All {endings_count} Endings Guide",
+      "nav_label": "All Endings",
+      "section": "Endings",
+      "format": "database",
+      "nav": true,
+      "card": 1,
+      "card_title": "All {endings_count} Endings",
+      "card_desc": "{true_count} True Endings, {branch_count} Credits branches, {bad_count} bad ends, affection thresholds & interactive path finder.",
+      "footer": true,
+      "thumb": "/assets/hostage-heart/icons/hh-logo-icon.webp",
+      "updated": "2026-12-24",
+      "related": ["nuri-route", "karina-route", "timed-choices", "characters"]
+    },
+    {
+      "slug": "nuri-route",
+      "url": "/hostage-heart/nuri-route/",
+      "file": "hostage-heart/nuri-route/index.html",
+      "title": "Hostage Heart Nuri Route & 3/3 Affection Guide",
+      "nav_label": "Nuri Route",
+      "section": "Routes",
+      "format": "location",
+      "nav": true,
+      "card": 2,
+      "card_title": "Nuri Route Guide",
+      "card_desc": "Exact 3/3 Nuri affection path, Choice 4 penalty trap, 3.5s Stay still check, and all 4 Nuri outcomes.",
+      "footer": true,
+      "thumb": "/assets/hostage-heart/icons/char-nuri.webp",
+      "updated": "2026-12-24",
+      "related": ["all-endings", "karina-route", "timed-choices", "characters"]
+    },
+    {
+      "slug": "karina-route",
+      "url": "/hostage-heart/karina-route/",
+      "file": "hostage-heart/karina-route/index.html",
+      "title": "Hostage Heart Karina Route & Negotiation Guide",
+      "nav_label": "Karina Route",
+      "section": "Routes",
+      "format": "location",
+      "nav": true,
+      "card": 3,
+      "card_title": "Karina Route Guide",
+      "card_desc": "Avoid the 10-minute Lawful Path trap, hit 2/3 Karina affection, and survive the 3.5s Maya negotiation.",
+      "footer": true,
+      "thumb": "/assets/hostage-heart/icons/char-karina.webp",
+      "updated": "2026-12-24",
+      "related": ["all-endings", "nuri-route", "timed-choices", "characters"]
+    },
+    {
+      "slug": "timed-choices",
+      "url": "/hostage-heart/timed-choices/",
+      "file": "hostage-heart/timed-choices/index.html",
+      "title": "Hostage Heart Walkthrough & All {choice_count} Choices",
+      "nav_label": "Choices & Timers",
+      "section": "Walkthrough",
+      "format": "database",
+      "nav": true,
+      "card": 4,
+      "card_title": "All {choice_count} Choices",
+      "card_desc": "Every Common, Nuri, and Karina choice with exact 7s/3.5s timers, fatal traps, and autosave points.",
+      "footer": true,
+      "thumb": "/assets/hostage-heart/icons/char-selvi.webp",
+      "updated": "2026-12-24",
+      "related": ["all-endings", "nuri-route", "karina-route", "download-and-fixes"]
+    },
+    {
+      "slug": "characters",
+      "url": "/hostage-heart/characters/",
+      "file": "hostage-heart/characters/index.html",
+      "title": "Hostage Heart Characters & Voice Cast ({char_count})",
+      "nav_label": "Characters",
+      "section": "Database",
+      "format": "database",
+      "nav": true,
+      "card": 5,
+      "card_title": "Characters & Cast",
+      "card_desc": "Searchable profiles for all {char_count} characters, v2.3 voice actors, faction roles, and Selvi route status.",
+      "footer": true,
+      "thumb": "/assets/hostage-heart/icons/char-lauren.webp",
+      "updated": "2026-12-24",
+      "related": ["nuri-route", "karina-route", "all-endings", "download-and-fixes"]
+    },
+    {
+      "slug": "download-and-fixes",
+      "url": "/hostage-heart/download-and-fixes/",
+      "file": "hostage-heart/download-and-fixes/index.html",
+      "title": "Hostage Heart Download, Saves & Browser Fixes",
+      "nav_label": "Download & Fixes",
+      "section": "Technical",
+      "format": "platform",
+      "nav": true,
+      "card": 6,
+      "card_title": "Download & Fixes",
+      "card_desc": "{platform_count} platform statuses, PC/Mac/Android sizes, save paths, and the browser History stuck fix.",
+      "footer": true,
+      "thumb": "/assets/hostage-heart/icons/char-milosh.webp",
+      "updated": "2026-12-24",
+      "related": ["timed-choices", "all-endings", "characters", "karina-route"]
+    },
+    {
+      "slug": "about",
+      "url": "/hostage-heart/about/",
+      "file": "hostage-heart/about/index.html",
+      "title": "About This Hostage Heart Guide",
+      "nav_label": "About",
+      "section": "Info",
+      "format": "other",
+      "nav": false,
+      "card": 0,
+      "footer": false,
+      "thumb": "/assets/hostage-heart/icons/hh-logo-icon.webp",
+      "updated": "2026-12-24",
+      "related": ["all-endings", "timed-choices", "characters"]
+    },
+    {
+      "slug": "contact",
+      "url": "/hostage-heart/contact/",
+      "file": "hostage-heart/contact/index.html",
+      "title": "Contact | Hostage Heart Guide",
+      "nav_label": "Contact",
+      "section": "Info",
+      "format": "other",
+      "nav": false,
+      "card": 0,
+      "footer": false,
+      "thumb": "/assets/hostage-heart/icons/hh-logo-icon.webp",
+      "updated": "2026-12-24",
+      "related": ["all-endings", "download-and-fixes", "about"]
+    }
+  ]
+}

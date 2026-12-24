@@ -1,0 +1,649 @@
+{
+  "game": "Hostage Heart",
+  "slug": "hostage-heart",
+  "version": "2.3",
+  "updated": "2026-12-24",
+  "official_url": "https://tenshistudios.itch.io/hostage-heart",
+  "trailer_url": "https://www.youtube.com/watch?v=7JzNAO7ZIMQ",
+  "developers": "tenshideve, Milieth, Archayz (Tenshi Studios)",
+  "engine": "Ren'Py",
+  "defaults": {
+    "player_name": "Milosh",
+    "name_max_length": 10,
+    "choice_timeout_sec": 7,
+    "half_timeout_sec": 3.5,
+    "save_directory": "HostageHeart-2079884452",
+    "nuri_affection_threshold": 3,
+    "nuri_affection_max": 3,
+    "karina_affection_threshold": 2,
+    "karina_affection_max": 3
+  },
+  "endings": [
+    {
+      "id": "nuri-romantic",
+      "code": "ending.nuri_romantic",
+      "name": "Nuri Romantic Ending",
+      "category": "true",
+      "category_label": "True Ending",
+      "route": "nuri",
+      "route_label": "Nuri Route",
+      "credits": true,
+      "has_cg": true,
+      "cg_label": "cg nuri_ending",
+      "quick_retry": false,
+      "affection_req": "nuri_affection > 2 (3/3)",
+      "key_choices": "Call out to Selvi -> Give Nuri Adrien's real location -> Stay still. (3.5s timer) with all 3 Nuri +1 picks and zero -1 penalty.",
+      "outcome": "Adrien is dealt with, Detective Karina Volkova opens a manhunt, and you leave EverTrust behind to stay with Nuri.",
+      "image": "/assets/hostage-heart/scenes/cg-nuri-ending.webp"
+    },
+    {
+      "id": "nuri-normal",
+      "code": "ending.nuri_normal",
+      "name": "Nuri Normal Ending",
+      "category": "true",
+      "category_label": "True Ending",
+      "route": "nuri",
+      "route_label": "Nuri Route",
+      "credits": true,
+      "has_cg": false,
+      "cg_label": "None",
+      "quick_retry": false,
+      "affection_req": "nuri_affection <= 2",
+      "key_choices": "Call out to Selvi -> Give Nuri Adrien's real location -> Stay still. (3.5s timer) while missing at least 1 Nuri +1 or taking the Choice 4 -1 penalty.",
+      "outcome": "You return to your desk at EverTrust after the crisis; Nuri visits once more and parts ways with a parting smile ('Never say never.').",
+      "image": "/assets/hostage-heart/scenes/bank-standoff.webp"
+    },
+    {
+      "id": "karina-romantic",
+      "code": "ending.karina_romantic",
+      "name": "Karina Romantic Ending",
+      "category": "true",
+      "category_label": "True Ending",
+      "route": "karina",
+      "route_label": "Karina Route",
+      "credits": true,
+      "has_cg": true,
+      "cg_label": "cg karina_good_end_a & b",
+      "quick_retry": false,
+      "affection_req": "karina_affection >= 2 (2+/3)",
+      "key_choices": "Signal Karina and run -> Tell the police about Nuri -> Maya mattered to you. (3.5s timer) with at least 2 of 3 Karina +1 picks.",
+      "outcome": "The standoff ends without an explosion; afterward Karina brings coffee as you rebuild evidence against EverTrust together ('It's show time.').",
+      "image": "/assets/hostage-heart/scenes/cg-karina-ending.webp"
+    },
+    {
+      "id": "karina-normal",
+      "code": "ending.karina_normal",
+      "name": "Karina Normal Ending",
+      "category": "true",
+      "category_label": "True Ending",
+      "route": "karina",
+      "route_label": "Karina Route",
+      "credits": true,
+      "has_cg": false,
+      "cg_label": "None",
+      "quick_retry": false,
+      "affection_req": "karina_affection < 2 (0-1/3)",
+      "key_choices": "Signal Karina and run -> Tell the police about Nuri -> Maya mattered to you. (3.5s timer) with 0 or 1 Karina +1 picks.",
+      "outcome": "You stay at EverTrust quietly gathering files on the bank's abuses and head out to treat Karina to dinner as friends.",
+      "image": "/assets/hostage-heart/scenes/karina-outside.webp"
+    },
+    {
+      "id": "nuri-arrested",
+      "code": "ending.nuri_arrested",
+      "name": "Nuri Arrested Ending",
+      "category": "branch",
+      "category_label": "Credits Branch",
+      "route": "nuri",
+      "route_label": "Nuri Route",
+      "credits": true,
+      "has_cg": false,
+      "cg_label": "Newspaper epilogue",
+      "quick_retry": false,
+      "affection_req": "nuri_affection > 2 (3/3)",
+      "key_choices": "Call out to Selvi -> Try to stop this -> hold nuri_affection at 3/3 so Nuri spares your life instead of shooting.",
+      "outcome": "Ayu Nuri Lestari (22) lowers her gun and is taken into custody while Adrien survives; you log out of EverTrust for the final time.",
+      "image": "/assets/hostage-heart/scenes/robbers-walkin.webp"
+    },
+    {
+      "id": "lawful-path",
+      "code": "ending.lawful_path",
+      "name": "Lawful Path Ending (Early Breach)",
+      "category": "branch",
+      "category_label": "Credits Branch",
+      "route": "karina",
+      "route_label": "Karina Route",
+      "credits": true,
+      "has_cg": false,
+      "cg_label": "Newspaper + DM epilogue",
+      "quick_retry": false,
+      "affection_req": "None (always triggers)",
+      "key_choices": "Signal Karina and run -> Give police the layout -> either Tell Karina to wait or Trust Karina leads to the exact same ending.",
+      "outcome": "Police storm the bank immediately, Nuri is fatally shot during the breach, all hostages survive, and Karina texts you about her promotion dinner.",
+      "image": "/assets/hostage-heart/scenes/karina-aiming.webp"
+    },
+    {
+      "id": "mc-got-shot",
+      "code": "ending.mc_got_shot",
+      "name": "MC Got Shot (Early Death)",
+      "category": "bad",
+      "category_label": "Early Bad End",
+      "route": "common",
+      "route_label": "Common Route",
+      "credits": false,
+      "has_cg": false,
+      "cg_label": "None",
+      "quick_retry": true,
+      "affection_req": "None",
+      "key_choices": "Choice 2: Refuse to hand the phone over (or 7s timeout); OR Choice 6: hide phone in Back pocket, Inside of sleeve, or let the 7s timer expire.",
+      "outcome": "Selvi catches you defying orders or hiding your phone and shoots you on the spot. Uses prev_menu_choice for instant retry.",
+      "image": "/assets/hostage-heart/scenes/phone-karina-dm.webp"
+    },
+    {
+      "id": "nuri-death",
+      "code": "ending.nuri_death",
+      "name": "Nuri Death (Protect Adrien)",
+      "category": "bad",
+      "category_label": "Early Bad End",
+      "route": "nuri",
+      "route_label": "Nuri Route",
+      "credits": false,
+      "has_cg": false,
+      "cg_label": "None",
+      "quick_retry": true,
+      "affection_req": "None",
+      "key_choices": "Nuri Route -> Give Nuri Adrien's real location -> pick Protect Adrien. or let the 3.5-second timer expire.",
+      "outcome": "Intervening to shield Adrien leads to tactical officers killing Nuri while you scream her name. Supports Back to previous choice.",
+      "image": "/assets/hostage-heart/scenes/bank-standoff.webp"
+    },
+    {
+      "id": "negotiation-fail",
+      "code": "ending.negotiation_fail",
+      "name": "Negotiation Fail (Explosion)",
+      "category": "bad",
+      "category_label": "Early Bad End",
+      "route": "karina",
+      "route_label": "Karina Route",
+      "credits": false,
+      "has_cg": false,
+      "cg_label": "None",
+      "quick_retry": true,
+      "affection_req": "None",
+      "key_choices": "Karina Negotiation Path -> pick any option other than 'Maya mattered to you.' (or let the 3.5-second timer expire).",
+      "outcome": "Nuri triggers the detonator and brings EverTrust Bank down. Supports Back to previous choice.",
+      "image": "/assets/hostage-heart/scenes/timed-choice-maya.webp"
+    },
+    {
+      "id": "nuri-confrontation-fail",
+      "code": "ending.nuri_confrontation_fail",
+      "name": "Nuri Confrontation Fail (No Retry Prompt)",
+      "category": "bad",
+      "category_label": "Early Bad End",
+      "route": "nuri",
+      "route_label": "Nuri Route",
+      "credits": false,
+      "has_cg": false,
+      "cg_label": "None",
+      "quick_retry": false,
+      "affection_req": "nuri_affection <= 2",
+      "key_choices": "Nuri Route -> Try to stop this while holding 2 or fewer Nuri affection points.",
+      "outcome": "Nuri breaks free and shoots you immediately. Unlike the other 3 bad ends, this returns straight to the main menu without a retry prompt.",
+      "image": "/assets/hostage-heart/scenes/robbers-walkin.webp"
+    }
+  ],
+  "choices": [
+    {
+      "order": 1,
+      "id": "common-choice-1",
+      "label": "common_route_choice_1",
+      "route": "common",
+      "route_label": "Common Route",
+      "stage": "Opening Office DMs (5th Anniversary)",
+      "timer_sec": null,
+      "autosave": false,
+      "timeout_outcome": "Untimed",
+      "summary": "Flavor reply to your coworkers' 5th work anniversary messages. Zero effect on affection or endings.",
+      "options": [
+        { "text": "Thank your coworkers.", "effect": "Flavor only (+0)", "risk": "safe" },
+        { "text": "Agree to work drinks.", "effect": "Flavor only (+0)", "risk": "safe" }
+      ]
+    },
+    {
+      "order": 2,
+      "id": "common-choice-2",
+      "label": "common_route_choice_2",
+      "route": "common",
+      "route_label": "Common Route",
+      "stage": "Robbers Demand Phones",
+      "timer_sec": 7,
+      "autosave": true,
+      "timeout_outcome": "ending.mc_got_shot (Instant Death)",
+      "summary": "First lethal timed trap. Hand the phone over within 7 seconds or Selvi shoots you.",
+      "options": [
+        { "text": "Give her the phone", "effect": "Survives -> Common Route 3", "risk": "safe" },
+        { "text": "Refuse to hand the phone over", "effect": "ending.mc_got_shot (Bad End)", "risk": "fatal" },
+        { "text": "Timer expires (7s)", "effect": "ending.mc_got_shot (Bad End)", "risk": "fatal" }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "common-choice-3",
+      "label": "common_route_choice_3",
+      "route": "common",
+      "route_label": "Common Route",
+      "stage": "Recognizing Nuri's Voice",
+      "timer_sec": 7,
+      "autosave": false,
+      "timeout_outcome": "Continues (+0 affection)",
+      "summary": "Mandatory Nuri affection point #1. Missing this locks you out of Nuri Romantic and Nuri Arrested.",
+      "options": [
+        { "text": "You sound familiar.", "effect": "nuri_affection +1 (Required for Nuri 3/3)", "risk": "nuri" },
+        { "text": "Nothing.", "effect": "Continues (+0)", "risk": "safe" },
+        { "text": "Timer expires (7s)", "effect": "Continues (+0)", "risk": "safe" }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "common-choice-4",
+      "label": "common_route_choice_4",
+      "route": "common",
+      "route_label": "Common Route",
+      "stage": "Texting Karina from the Lobby",
+      "timer_sec": 7,
+      "autosave": false,
+      "timeout_outcome": "Continues (+0 both)",
+      "summary": "Critical double-edge choice: exposing Nuri's purple hair gives nuri_affection -1, permanently breaking Nuri 3/3. Reporting the injured man gives karina_affection +1 with zero penalty to Nuri.",
+      "options": [
+        { "text": "Tell Karina someone is injured.", "effect": "karina_affection +1 | Safe for Nuri 3/3 too", "risk": "karina" },
+        { "text": "Tell Karina the leader is the one with the purple hair.", "effect": "nuri_affection -1 (Breaks Nuri 3/3)", "risk": "penalty" },
+        { "text": "Timer expires (7s)", "effect": "Continues (+0 both)", "risk": "safe" }
+      ]
+    },
+    {
+      "order": 5,
+      "id": "common-choice-5",
+      "label": "common_route_choice_5",
+      "route": "common",
+      "route_label": "Common Route",
+      "stage": "Reacting to Karina's Signal Message",
+      "timer_sec": 7,
+      "autosave": false,
+      "timeout_outcome": "Continues (+0)",
+      "summary": "Karina affection point #2. Heart react has no penalty on Nuri's route.",
+      "options": [
+        { "text": "Heart react.", "effect": "karina_affection +1", "risk": "karina" },
+        { "text": "Send a thumbs up.", "effect": "Continues (+0)", "risk": "safe" },
+        { "text": "Timer expires (7s)", "effect": "Continues (+0)", "risk": "safe" }
+      ]
+    },
+    {
+      "order": 6,
+      "id": "common-choice-6",
+      "label": "common_route_choice_6",
+      "route": "common",
+      "route_label": "Common Route",
+      "stage": "Hiding Your Second Phone",
+      "timer_sec": 7,
+      "autosave": true,
+      "timeout_outcome": "ending.mc_got_shot (Instant Death)",
+      "summary": "Second lethal timed trap. Only the two environmental hiding spots survive Selvi's inspection.",
+      "options": [
+        { "text": "Under stack of paper", "effect": "Survives -> Common Route 7", "risk": "safe" },
+        { "text": "Behind trash can", "effect": "Survives -> Common Route 7", "risk": "safe" },
+        { "text": "Back pocket", "effect": "ending.mc_got_shot (Bad End)", "risk": "fatal" },
+        { "text": "Inside of sleeve", "effect": "ending.mc_got_shot (Bad End)", "risk": "fatal" },
+        { "text": "Timer expires (7s)", "effect": "ending.mc_got_shot (Bad End)", "risk": "fatal" }
+      ]
+    },
+    {
+      "order": 7,
+      "id": "common-choice-7",
+      "label": "common_route_choice_7",
+      "route": "common",
+      "route_label": "Common Route",
+      "stage": "Talking Back to Nuri",
+      "timer_sec": 7,
+      "autosave": false,
+      "timeout_outcome": "Continues (+0)",
+      "summary": "Mandatory Nuri affection point #2. Pick 'Tease her' within 7 seconds to stay on track for Nuri 3/3.",
+      "options": [
+        { "text": "Tease her", "effect": "nuri_affection +1 (Required for Nuri 3/3)", "risk": "nuri" },
+        { "text": "Stay silent", "effect": "Continues (+0)", "risk": "safe" },
+        { "text": "Confront her", "effect": "Continues (+0)", "risk": "safe" },
+        { "text": "Timer expires (7s)", "effect": "Continues (+0)", "risk": "safe" }
+      ]
+    },
+    {
+      "order": 8,
+      "id": "common-choice-8",
+      "label": "common_route_choice_8",
+      "route": "common",
+      "route_label": "Common Route",
+      "stage": "Route Lock Decision (Save Here!)",
+      "timer_sec": null,
+      "autosave": false,
+      "timeout_outcome": "Untimed",
+      "summary": "In-game notification warns: 'This choice will determine your character route.' Create your master save slot right here.",
+      "options": [
+        { "text": "Call out to Selvi", "effect": "Locks into Nuri Route (4 possible endings)", "risk": "nuri" },
+        { "text": "Signal Karina and run", "effect": "Locks into Karina Route (4 possible endings)", "risk": "karina" }
+      ]
+    },
+    {
+      "order": 9,
+      "id": "nuri-choice-1",
+      "label": "nuri_route_choice_1",
+      "route": "nuri",
+      "route_label": "Nuri Route",
+      "stage": "Questioning the Name 'Maya'",
+      "timer_sec": null,
+      "autosave": false,
+      "timeout_outcome": "Untimed",
+      "summary": "Mandatory Nuri affection point #3. This brings nuri_affection from 2 to 3, clearing the > 2 check.",
+      "options": [
+        { "text": "\"You don't look like a Maya.\"", "effect": "nuri_affection +1 (Reaches 3/3 if C3 & C7 picked)", "risk": "nuri" },
+        { "text": "\"I don't know anyone named Maya.\"", "effect": "Continues (+0; caps Nuri at 2/3)", "risk": "safe" }
+      ]
+    },
+    {
+      "order": 10,
+      "id": "nuri-choice-2",
+      "label": "nuri_route_choice_2",
+      "route": "nuri",
+      "route_label": "Nuri Route",
+      "stage": "Adrien's Location vs Stopping Nuri (Save Here!)",
+      "timer_sec": null,
+      "autosave": false,
+      "timeout_outcome": "Untimed",
+      "summary": "Splits Nuri's finale into Confront Adrien (Romantic/Normal/Death) or Confront Nuri (Arrested if 3/3, or Instant Fail with no retry prompt if <=2).",
+      "options": [
+        { "text": "Give Nuri Adrien's real location", "effect": "Leads to 3.5s Confront Adrien choice -> Nuri Romantic / Normal / Death", "risk": "nuri" },
+        { "text": "Try to stop this", "effect": "nuri_affection > 2 -> Nuri Arrested; <= 2 -> Nuri Confrontation Fail (no retry)", "risk": "penalty" }
+      ]
+    },
+    {
+      "order": 11,
+      "id": "confront-adrien-choice-1",
+      "label": "confront_adrien_choice_1",
+      "route": "nuri",
+      "route_label": "Nuri Route",
+      "stage": "Confronting Adrien Crowe (Half-Speed Timer)",
+      "timer_sec": 3.5,
+      "autosave": true,
+      "timeout_outcome": "ending.nuri_death (Bad End)",
+      "summary": "Half-length 3.5-second lethal prompt. Click 'Stay still.' immediately or Nuri dies.",
+      "options": [
+        { "text": "Stay still.", "effect": "nuri_affection > 2 -> Nuri Romantic; <= 2 -> Nuri Normal", "risk": "nuri" },
+        { "text": "Protect Adrien.", "effect": "ending.nuri_death (Bad End)", "risk": "fatal" },
+        { "text": "Timer expires (3.5s)", "effect": "ending.nuri_death (Bad End)", "risk": "fatal" }
+      ]
+    },
+    {
+      "order": 12,
+      "id": "karina-choice-1",
+      "label": "karina_route_choice_1",
+      "route": "karina",
+      "route_label": "Karina Route",
+      "stage": "Police Briefing Outside Bank (Save Here!)",
+      "timer_sec": null,
+      "autosave": false,
+      "timeout_outcome": "Untimed",
+      "summary": "Major branch that causes the '10-minute ending' surprise. Telling police about Nuri opens the full Negotiation Path; giving the layout triggers Lawful Path.",
+      "options": [
+        { "text": "Tell the police about Nuri", "effect": "Negotiation Path -> Karina Romantic / Normal / Explosion", "risk": "karina" },
+        { "text": "Give police the layout", "effect": "Lawful Path -> Fast police breach ending (no romance CG)", "risk": "safe" }
+      ]
+    },
+    {
+      "order": 13,
+      "id": "negotiate-choice-1",
+      "label": "negotiate_path_choice_1",
+      "route": "karina",
+      "route_label": "Karina Route",
+      "stage": "Re-entering the Bank to Negotiate",
+      "timer_sec": 7,
+      "autosave": false,
+      "timeout_outcome": "Insist hostages come out first (+0)",
+      "summary": "Karina affection point #3. Essential backup if you missed either Common Choice 4 or Common Choice 5.",
+      "options": [
+        { "text": "Go in first", "effect": "karina_affection +1", "risk": "karina" },
+        { "text": "Insist the hostages come out first", "effect": "Continues (+0)", "risk": "safe" },
+        { "text": "Timer expires (7s)", "effect": "Defaults to Insist hostages come out first (+0)", "risk": "safe" }
+      ]
+    },
+    {
+      "order": 14,
+      "id": "negotiate-choice-2",
+      "label": "negotiate_path_choice_2",
+      "route": "karina",
+      "route_label": "Karina Route",
+      "stage": "Final Negotiation with Nuri (Half-Speed Timer)",
+      "timer_sec": 3.5,
+      "autosave": true,
+      "timeout_outcome": "ending.negotiation_fail (Explosion)",
+      "summary": "Hardest 3.5-second prompt with 4 choices. Only the top line ('Maya mattered to you.') prevents the explosion.",
+      "options": [
+        { "text": "Maya mattered to you.", "effect": "karina_affection >= 2 -> Karina Romantic; < 2 -> Karina Normal", "risk": "karina" },
+        { "text": "This won't bring Maya back.", "effect": "ending.negotiation_fail (Bad End)", "risk": "fatal" },
+        { "text": "There has to be another way.", "effect": "ending.negotiation_fail (Bad End)", "risk": "fatal" },
+        { "text": "Say nothing / Timer expires (3.5s)", "effect": "ending.negotiation_fail (Bad End)", "risk": "fatal" }
+      ]
+    }
+  ],
+  "lawful_followup": {
+    "label": "lawful_path_choice_1",
+    "note": "Inside Lawful Path (after 'Give police the layout'), an untimed dialogue choice asks 'Tell Karina to wait' or 'Trust Karina'. Both branches change a brief line of dialogue and jump to ending.lawful_path."
+  },
+  "characters": [
+    {
+      "order": 1,
+      "id": "nuri",
+      "slug": "nuri",
+      "name": "Nuri",
+      "full_name": "Ayu Nuri Lestari (Age 22)",
+      "role_key": "romance",
+      "role_label": "Love Interest · Robber Leader",
+      "romanceable": "Yes (v2.3)",
+      "voice_actor": "Anna Faye",
+      "avatar": "/assets/hostage-heart/icons/char-nuri.webp",
+      "affection_rule": "nuri_affection > 2 (requires all 3 +1 choices and avoiding the Choice 4 -1 penalty).",
+      "summary": "The masked, purple-haired leader of the EverTrust Bank siege wielding a detonator. Revealed to be Ayu Nuri Lestari, a former EverTrust employee who resigned 18 months ago and returned to confront CEO Adrien Crowe over Maya's death.",
+      "route_notes": "Locked by picking 'Call out to Selvi' at Common Choice 8. Features 4 branch outcomes: Romantic (CG), Normal, Arrested, and Confrontation Fail."
+    },
+    {
+      "order": 2,
+      "id": "karina",
+      "slug": "karina",
+      "name": "Karina",
+      "full_name": "Detective Karina Volkova",
+      "role_key": "romance",
+      "role_label": "Love Interest · Police Detective",
+      "romanceable": "Yes (v2.3)",
+      "voice_actor": "Rebecca Trépanier",
+      "avatar": "/assets/hostage-heart/icons/char-karina.webp",
+      "affection_rule": "karina_affection >= 2 (any 2 of 3 +1 choices across Common C4, C5, and Negotiate C1).",
+      "summary": "The protagonist's ex-girlfriend from two years ago and the police detective commanding perimeter response outside EverTrust Bank. Unlike misleading web summaries that group her with the robbers, Karina is law enforcement texting you from outside.",
+      "route_notes": "Locked by picking 'Signal Karina and run' at Common Choice 8. Choose 'Tell the police about Nuri' to enter her full Negotiation Path rather than the short Lawful Path."
+    },
+    {
+      "order": 3,
+      "id": "selvi",
+      "slug": "selvi",
+      "name": "Selvi",
+      "full_name": "Selvi",
+      "role_key": "robber",
+      "role_label": "Robber Accomplice",
+      "romanceable": "No route in v2.3",
+      "voice_actor": "Talia Rossi",
+      "avatar": "/assets/hostage-heart/icons/char-selvi.webp",
+      "affection_rule": "No affection meter in v2.3.",
+      "summary": "The sharp-tongued, gun-toting accomplice wearing a cat-ear beret who watches the hostages and enforces compliance during the phone checks. Both early Common Route death traps end with Selvi shooting the protagonist.",
+      "route_notes": "Calling out to Selvi at Common Choice 8 triggers Nuri's route, not a Selvi route. The official itch.io roadmap lists 'Additional love interest (TBA)' without confirming the character."
+    },
+    {
+      "order": 4,
+      "id": "milosh",
+      "slug": "milosh",
+      "name": "Milosh (MC)",
+      "full_name": "Milosh (Customizable, max 10 chars)",
+      "role_key": "protagonist",
+      "role_label": "Playable Protagonist",
+      "romanceable": "Playable MC",
+      "voice_actor": "Unvoiced",
+      "avatar": "/assets/hostage-heart/icons/char-milosh.webp",
+      "affection_rule": "Tracks nuri_affection and karina_affection.",
+      "summary": "A male loan officer celebrating his 5th work anniversary at EverTrust Bank's Halcourt Street branch. His name can be customized at the start (up to 10 characters), while pronouns remain fixed as he/him.",
+      "route_notes": "Recognizes Nuri's voice from mentoring her during her EverTrust onboarding and keeps a hidden second phone to contact Karina."
+    },
+    {
+      "order": 5,
+      "id": "adrien",
+      "slug": "adrien",
+      "name": "Adrien Crowe",
+      "full_name": "Adrien Crowe (Age 54)",
+      "role_key": "bank",
+      "role_label": "EverTrust Bank CEO",
+      "romanceable": "No",
+      "voice_actor": "Shea Shell",
+      "avatar": "/assets/hostage-heart/icons/char-adrien.webp",
+      "affection_rule": "No affection meter.",
+      "summary": "The 54-year-old CEO of EverTrust Bank visiting the city branch on a scheduled executive tour. Presented in-game as a blue silhouetted executive with a lanyard badge, he is the sole target of Nuri's one-hour ultimatum.",
+      "route_notes": "Publicly praised for the bank's Recovery Assistance Program while hiding predatory lending practices tied to Maya's tragedy."
+    },
+    {
+      "order": 6,
+      "id": "lauren",
+      "slug": "lauren",
+      "name": "Lauren",
+      "full_name": "Lauren",
+      "role_key": "bank",
+      "role_label": "Branch Manager",
+      "romanceable": "No",
+      "voice_actor": "Rainer Walter",
+      "avatar": "/assets/hostage-heart/icons/char-lauren.webp",
+      "affection_rule": "No affection meter.",
+      "summary": "EverTrust City Branch manager who congratulates Milosh on his 5th work anniversary just before the masked crew storms the lobby and holds her at gunpoint.",
+      "route_notes": "Reappears in the Nuri Arrested and Normal epilogues back on the bank floor."
+    },
+    {
+      "order": 7,
+      "id": "maya",
+      "slug": "maya",
+      "name": "Maya",
+      "full_name": "Maya (Mentioned in Story)",
+      "role_key": "story",
+      "role_label": "Key Backstory Figure",
+      "romanceable": "No (Deceased)",
+      "voice_actor": "Not voiced",
+      "avatar": "/assets/hostage-heart/icons/char-maya.webp",
+      "affection_rule": "Mentioning Maya unlocks Nuri's +1 prompt and Karina's sole survival answer.",
+      "summary": "The deceased figure at the center of Nuri's grudge against EverTrust Bank and Adrien Crowe. She never appears with a sprite, but knowing her significance drives both routes.",
+      "route_notes": "Selecting '\"You don't look like a Maya.\"' grants Nuri +1, while '\"Maya mattered to you.\"' is the only answer that stops the bomb in Karina's Negotiation Path."
+    }
+  ],
+  "additional_voices": [
+    "Kristoff Grey",
+    "Kenkoy",
+    "Khloe Faria",
+    "Hikaru Kanzaki",
+    "Vanessa Benoit",
+    "Tricia Nguyen",
+    "Taylor Williams"
+  ],
+  "platforms": [
+    {
+      "platform": "Web Browser (HTML5)",
+      "status": "Playable Now",
+      "price": "Free",
+      "size": "Streamed in browser",
+      "notes": "Runs directly on itch.io. Saves live in browser storage; press Esc or Right-Click to exit History."
+    },
+    {
+      "platform": "Windows & Linux",
+      "status": "Available (v2.3)",
+      "price": "Free / Name your own price",
+      "size": "126 MB",
+      "notes": "Recommended for smooth audio, fast save/load slots, and reliable Esc/Right-Click controls."
+    },
+    {
+      "platform": "macOS",
+      "status": "Available (v2.3)",
+      "price": "Free / Name your own price",
+      "size": "120 MB",
+      "notes": "Standalone Ren'Py build hosted on the official itch.io page."
+    },
+    {
+      "platform": "Android (APK)",
+      "status": "Available (v2.3)",
+      "price": "Free / Name your own price",
+      "size": "119 MB",
+      "notes": "Better than mobile browser because the system Back gesture exits History and menus cleanly."
+    },
+    {
+      "platform": "Steam (PC)",
+      "status": "Planned (TBA)",
+      "price": "TBA",
+      "size": "TBA",
+      "notes": "Tenshi Studios announced a Steam release with new capsule art; no store page URL is live yet."
+    },
+    {
+      "platform": "iOS (iPhone / iPad)",
+      "status": "Not available",
+      "price": "—",
+      "size": "—",
+      "notes": "No App Store release. iPhone users can try the itch.io HTML5 web build, though desktop or Android is smoother."
+    }
+  ],
+  "fixes": [
+    {
+      "symptom": "Stuck on the History screen in browser with no Close button",
+      "cause": "In v2.3, the History screen has no on-screen Return button on desktop/web (only Android binds the system back gesture explicitly).",
+      "fix": "Press Esc or Right-Click anywhere on the canvas to return straight to your dialogue. Do not click 'Main Menu' inside other game menus or you will exit your unsaved run."
+    },
+    {
+      "symptom": "Game ended in 10–20 minutes with no romance scene",
+      "cause": "Choosing 'Give police the layout' on Karina's route triggers the rapid Lawful Path police breach ending instead of the Negotiation Path.",
+      "fix": "Load your Common Choice 8 or Karina Choice 1 save and choose 'Tell the police about Nuri' (for Karina's full route) or 'Call out to Selvi' (for Nuri's route)."
+    },
+    {
+      "symptom": "3.5-second timed choice is too fast and causes instant death",
+      "cause": "The two climax prompts (Confront Adrien and Final Negotiation) halve the 7-second default timer to 3.5 seconds, and Options has no toggle to disable timers.",
+      "fix": "On lethal timers, click 'Back to previous choice' to reload the automatic prev_menu_choice save immediately, or enable Rollback in Options and keep Q.Save ready."
+    },
+    {
+      "symptom": "Returned to Main Menu after 'Try to stop this' with no retry button",
+      "cause": "ending.nuri_confrontation_fail (triggered when nuri_affection <= 2) exits straight to the title screen without calling bad_ending_choice.",
+      "fix": "Save manually at Common Choice 8 and Nuri Choice 2. To survive 'Try to stop this' and reach Nuri Arrested, you must hold 3/3 Nuri affection."
+    },
+    {
+      "symptom": "Browser saves disappeared after closing tab or switching devices",
+      "cause": "itch.io HTML5 builds store Ren'Py saves in local browser storage, which private windows or cache wipes erase.",
+      "fix": "Download the free Windows/Linux (126 MB), macOS (120 MB), or Android (119 MB) build so saves persist in HostageHeart-2079884452."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How many endings are in Hostage Heart v2.3?",
+      "a": "Hostage Heart v2.3 contains 10 scripted ending labels in total: 4 main True Endings (Nuri Romantic, Nuri Normal, Karina Romantic, Karina Normal), 2 non-romance Credits endings (Nuri Arrested and Lawful Path), and 4 early bad endings."
+    },
+    {
+      "q": "Why did my Hostage Heart playthrough end in 10–20 minutes without romance?",
+      "a": "Picking 'Give police the layout' on Karina's route sends you straight into the short Lawful Path breach ending where Nuri dies and no romance CG plays. Choose 'Tell the police about Nuri' on Karina's route or 'Call out to Selvi' for Nuri's route to see the full 1–2 hour story."
+    },
+    {
+      "q": "How do you exit the History screen if you get stuck in the browser version?",
+      "a": "Press the Esc key or Right-Click inside the game window to close History and return to your current line. Avoid clicking Main Menu in the side navigation if you have not saved yet."
+    },
+    {
+      "q": "Is Karina one of the bank robbers?",
+      "a": "No. Detective Karina Volkova is the protagonist's policewoman ex-girlfriend commanding the response outside EverTrust Bank. The bank robbery crew is led by Nuri (Ayu Nuri Lestari) alongside her accomplice Selvi."
+    },
+    {
+      "q": "Does Selvi have a romance route in Hostage Heart?",
+      "a": "Not in v2.3. Only Nuri and Karina have romance routes right now, and calling out to Selvi at Choice 8 enters Nuri's route. The official itch.io page lists 'Additional love interest (TBA)' under Future Build without naming the character."
+    },
+    {
+      "q": "Can you turn off timed choices in Hostage Heart?",
+      "a": "No toggle exists in the v2.3 Options menu, where regular prompts run for 7 seconds and two climax prompts run for 3.5 seconds. Enable Rollback in Options and use the automatic 'Back to previous choice' prompt after lethal timers to retry instantly."
+    }
+  ]
+}

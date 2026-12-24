@@ -33,6 +33,13 @@
         "helping-your-boyfriend/download-and-controls/index.html",
         "helping-your-boyfriend/index.html",
         "helping-your-boyfriend/phone-number-and-address/index.html",
+        "hostage-heart/all-endings/index.html",
+        "hostage-heart/characters/index.html",
+        "hostage-heart/download-and-fixes/index.html",
+        "hostage-heart/index.html",
+        "hostage-heart/karina-route/index.html",
+        "hostage-heart/nuri-route/index.html",
+        "hostage-heart/timed-choices/index.html",
         "how-to-get-lovemoney.html",
         "how-to-play.html",
         "index.html",
@@ -133,6 +140,13 @@
         "helping-your-boyfriend/download-and-controls/index.html",
         "helping-your-boyfriend/index.html",
         "helping-your-boyfriend/phone-number-and-address/index.html",
+        "hostage-heart/all-endings/index.html",
+        "hostage-heart/characters/index.html",
+        "hostage-heart/download-and-fixes/index.html",
+        "hostage-heart/index.html",
+        "hostage-heart/karina-route/index.html",
+        "hostage-heart/nuri-route/index.html",
+        "hostage-heart/timed-choices/index.html",
         "how-to-get-lovemoney.html",
         "how-to-play.html",
         "index.html",
@@ -546,6 +560,13 @@
         "games-like-lovemoney.html",
         "harvey-character-analysis.html",
         "harvey-harvington.html",
+        "hostage-heart/all-endings/index.html",
+        "hostage-heart/characters/index.html",
+        "hostage-heart/download-and-fixes/index.html",
+        "hostage-heart/index.html",
+        "hostage-heart/karina-route/index.html",
+        "hostage-heart/nuri-route/index.html",
+        "hostage-heart/timed-choices/index.html",
         "lovemoney-app-download.html",
         "lovemoney-full-version.html",
         "lovemoney-game-gallery/index.html",
@@ -1178,6 +1199,36 @@
           "attrs": {
             "src": "/assets/dating-killmulator/dk-hub.js?v=36940bdd"
           },
+          "count": 1,
+          "location": "body",
+          "tag": "script"
+        }
+      ]
+    },
+    {
+      "id": "hh-hub-js",
+      "enabled": true,
+      "authorization": "2026-12-24 Hostage Heart GAME_HUB: mobile navigation toggle, F4 table search/filter/sort, and Ending Path Finder.",
+      "include": [
+        "hostage-heart/about/index.html",
+        "hostage-heart/all-endings/index.html",
+        "hostage-heart/characters/index.html",
+        "hostage-heart/contact/index.html",
+        "hostage-heart/download-and-fixes/index.html",
+        "hostage-heart/index.html",
+        "hostage-heart/karina-route/index.html",
+        "hostage-heart/nuri-route/index.html",
+        "hostage-heart/timed-choices/index.html"
+      ],
+      "exclude": [],
+      "checks": [
+        {
+          "attrs": {
+            "src": "/assets/hostage-heart/hh-hub.js?v=51ea4320"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
           "count": 1,
           "location": "body",
           "tag": "script"
