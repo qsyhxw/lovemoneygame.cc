@@ -1,0 +1,193 @@
+{
+  "game": "Larut",
+  "slug": "larut",
+  "hub_url": "/larut/",
+  "site_url": "https://lovemoneygame.cc",
+  "version": "v1.1",
+  "updated": "2026-12-24",
+  "footer": {
+    "tagline": "Unofficial Larut visual novel guide covering the remorse ending threshold, all choices, 9 CGs, cast database, Indonesian folklore context, and v1.1 downloads.",
+    "disclaimer": "Unofficial fan guide. Not affiliated with or endorsed by Senja Games.",
+    "version": "v1.1 (Windows / macOS / Linux / Android / HTML5)",
+    "official": [
+      { "label": "Official itch.io Page", "url": "https://senjagames.itch.io/larut" },
+      { "label": "Official v1.1 Release Notes", "url": "https://senjagames.itch.io/larut/devlog/827813/version-11-presskit-and-android-release" },
+      { "label": "Official Trailer (YouTube)", "url": "https://www.youtube.com/watch?v=AypAWmt9CXs" }
+    ],
+    "info": [
+      { "label": "About", "url": "/larut/about/" },
+      { "label": "Contact", "url": "/larut/contact/" },
+      { "label": "Privacy", "url": "/privacy/#larut" },
+      { "label": "More games", "url": "/#more-games" }
+    ]
+  },
+  "latest_updates": [
+    {
+      "date": "2026-12-24",
+      "title": "Remorse Threshold & Single-Save Dual-Ending Guide",
+      "url": "/larut/endings/",
+      "note": "Documented the exact remorse >= {remorse_threshold} cutoff, all {remorse_count} scoring prompts, and the hidden persistent.end title screen shift."
+    },
+    {
+      "date": "2026-12-24",
+      "title": "All {choice_menu_count} Choices & {scene_count}-Scene Walkthrough",
+      "url": "/larut/choices/",
+      "note": "Mapped every decision menu in script order, highlighting which Listen prompts unlock hidden South Sea court truths."
+    },
+    {
+      "date": "2026-12-24",
+      "title": "All {cg_count} CGs, {char_count} Characters & v1.1 Android APK Guide",
+      "url": "/larut/download/",
+      "note": "Added searchable CG and character tables plus exact Larut-1719989986 save paths and web performance fixes."
+    }
+  ],
+  "pages": [
+    {
+      "slug": "",
+      "url": "/larut/",
+      "file": "larut/index.html",
+      "title": "Larut Guide & Wiki",
+      "nav_label": "Hub",
+      "section": "Hub",
+      "format": "hub",
+      "nav": false,
+      "card": 0,
+      "footer": false,
+      "thumb": "/assets/larut/promo/larut-hero.webp",
+      "updated": "2026-12-24",
+      "related": ["endings", "choices", "cgs", "characters"]
+    },
+    {
+      "slug": "endings",
+      "url": "/larut/endings/",
+      "file": "larut/endings/index.html",
+      "title": "Larut All Endings & Remorse Guide",
+      "nav_label": "Endings",
+      "section": "Guides",
+      "format": "location",
+      "nav": true,
+      "card": 1,
+      "card_title": "All {ending_count} Endings & Remorse Guide",
+      "card_desc": "Hit remorse >= {remorse_threshold} for the Remorse Ending or stay <= {no_remorse_max} for No Remorse, plus the single-save Menu #{last_scoring_num} branch spot.",
+      "footer": true,
+      "thumb": "/assets/larut/icons/nav-endings.webp",
+      "updated": "2026-12-24",
+      "related": ["choices", "cgs", "characters", "folklore"]
+    },
+    {
+      "slug": "choices",
+      "url": "/larut/choices/",
+      "file": "larut/choices/index.html",
+      "title": "Larut Walkthrough & All Choices",
+      "nav_label": "Choices",
+      "section": "Guides",
+      "format": "location",
+      "nav": true,
+      "card": 2,
+      "card_title": "Walkthrough & All {choice_menu_count} Choices",
+      "card_desc": "Full {scene_count}-scene flow showing which {non_scoring_count} menus are flavor-only and which {remorse_count} prompts (4 Listen + 1 Ask) add +1 remorse.",
+      "footer": true,
+      "thumb": "/assets/larut/icons/nav-choices.webp",
+      "updated": "2026-12-24",
+      "related": ["endings", "cgs", "characters", "folklore"]
+    },
+    {
+      "slug": "cgs",
+      "url": "/larut/cgs/",
+      "file": "larut/cgs/index.html",
+      "title": "Larut All 9 CGs & Unlock Guide",
+      "nav_label": "CG Guide",
+      "section": "Database",
+      "format": "database",
+      "nav": true,
+      "card": 3,
+      "card_title": "All {cg_count} CGs & Unlock Table",
+      "card_desc": "Searchable list of all {guaranteed_cg_count} story-guaranteed CGs and {ending_cg_count} ending-exclusive mirrors, plus manual save tips.",
+      "footer": true,
+      "thumb": "/assets/larut/icons/nav-cgs.webp",
+      "updated": "2026-12-24",
+      "related": ["endings", "choices", "characters", "download"]
+    },
+    {
+      "slug": "characters",
+      "url": "/larut/characters/",
+      "file": "larut/characters/index.html",
+      "title": "Larut Characters & Cast Database",
+      "nav_label": "Characters",
+      "section": "Database",
+      "format": "database",
+      "nav": true,
+      "card": 4,
+      "card_title": "All {char_count} Characters Database",
+      "card_desc": "Filterable cast roster with official portraits, dialogue line counts, faction roles, and fates across the South Sea court.",
+      "footer": true,
+      "thumb": "/assets/larut/icons/char-kr.webp",
+      "updated": "2026-12-24",
+      "related": ["folklore", "choices", "endings", "cgs"]
+    },
+    {
+      "slug": "folklore",
+      "url": "/larut/folklore/",
+      "file": "larut/folklore/index.html",
+      "title": "Larut Story Explained & Nyi Roro Kidul Folklore",
+      "nav_label": "Folklore",
+      "section": "Lore",
+      "format": "other",
+      "nav": true,
+      "card": 5,
+      "card_title": "Story Explained & Folklore",
+      "card_desc": "How Larut separates Kanjeng Ratu Kidul from Kandita (Nyi Roro Kidul), plus what really caused the kingdom's collapse.",
+      "footer": true,
+      "thumb": "/assets/larut/icons/nav-folklore.webp",
+      "updated": "2026-12-24",
+      "related": ["characters", "endings", "choices", "download"]
+    },
+    {
+      "slug": "download",
+      "url": "/larut/download/",
+      "file": "larut/download/index.html",
+      "title": "Larut Download, Android APK & Save Fixes",
+      "nav_label": "Download",
+      "section": "Support",
+      "format": "platform",
+      "nav": true,
+      "card": 6,
+      "card_title": "Download, Android APK & Fixes",
+      "card_desc": "All {pkg_count} official v1.1 itch.io packages, Android APK touch UI, Larut-1719989986 save folders, and title-reset fix.",
+      "footer": true,
+      "thumb": "/assets/larut/icons/nav-download.webp",
+      "updated": "2026-12-24",
+      "related": ["endings", "cgs", "choices", "folklore"]
+    },
+    {
+      "slug": "about",
+      "url": "/larut/about/",
+      "file": "larut/about/index.html",
+      "title": "About This Larut Guide",
+      "nav_label": "About",
+      "section": "Trust",
+      "format": "other",
+      "nav": false,
+      "card": 0,
+      "footer": false,
+      "plain": true,
+      "updated": "2026-12-24",
+      "related": []
+    },
+    {
+      "slug": "contact",
+      "url": "/larut/contact/",
+      "file": "larut/contact/index.html",
+      "title": "Contact the Larut Guide Team",
+      "nav_label": "Contact",
+      "section": "Trust",
+      "format": "other",
+      "nav": false,
+      "card": 0,
+      "footer": false,
+      "plain": true,
+      "updated": "2026-12-24",
+      "related": []
+    }
+  ]
+}

@@ -1,0 +1,643 @@
+{
+  "updated": "2026-12-24",
+  "meta": {
+    "game": "Larut",
+    "subtitle": "A Nyi Roro Kidul Retelling",
+    "developer": "Senja Games",
+    "engine": "Ren'Py",
+    "version": "v1.1",
+    "release_date": "2024-10-25",
+    "v11_date": "2024-11-03",
+    "artbook_date": "2024-11-26",
+    "word_count": "18,000+",
+    "play_time": "2–3 hours",
+    "price": "Free (Name your own price; $3+ USD for Artbook & BG Set)",
+    "platforms": "Windows, macOS, Linux, Android (APK), HTML5",
+    "steam_status": "No Steam store page listed as of 2026-12-24 (itch.io release)",
+    "save_directory": "Larut-1719989986",
+    "remorse_threshold": 3,
+    "itch_url": "https://senjagames.itch.io/larut",
+    "devlog_v11_url": "https://senjagames.itch.io/larut/devlog/827813/version-11-presskit-and-android-release",
+    "trailer_url": "https://www.youtube.com/watch?v=AypAWmt9CXs",
+    "contact_email": "contact@megabonk.org"
+  },
+  "endings": [
+    {
+      "id": "remorseful",
+      "slug": "remorse-ending",
+      "name": "Remorse Ending",
+      "script_label": "remorseful",
+      "condition": "remorse >= 3 (pick at least 3 of the 5 Listen / Ask options)",
+      "cg_slug": "cg-end2",
+      "cg_label": "CG end2 — Shattered Mirror & Reaching Hands",
+      "cg_img": "/assets/larut/frames/cg-end2.webp",
+      "bgm": "amb_sea.ogg (Ocean Waves Ambience)",
+      "outcome": "After Kanjeng Ratu Kidul abdicates, Kandita rules alone as Kanjeng Ratu Roro Kidul, haunted nightly by bloodstains, guilt, and the faces of all three victims with no companion she can trust.",
+      "best_for": "Players who want the full political tragedy behind Pati Marjara, Jaka Aruwali, and Nyi Blorong."
+    },
+    {
+      "id": "noremorse",
+      "slug": "no-remorse-ending",
+      "name": "No Remorse Ending",
+      "script_label": "noremorse",
+      "condition": "remorse <= 2 (pick 0, 1, or 2 Listen / Ask options)",
+      "cg_slug": "cg-end1",
+      "cg_label": "CG end1 — Cracked Mirror & Cold Resolve",
+      "cg_img": "/assets/larut/frames/cg-end1.webp",
+      "bgm": "Humming.ogg (Haunting Solo Humming)",
+      "outcome": "After Kanjeng Ratu Kidul abdicates, Kandita buries her past completely and ascends as Kanjeng Ratu Nyi Roro Kidul, wielding cruelty, fear, and admiration as the only shield that keeps her throne secure.",
+      "best_for": "Players who lean fully into Kandita's obsessive tunnel vision and ruthless ascension."
+    }
+  ],
+  "choices": [
+    {
+      "num": 1,
+      "id": "menu-1-father",
+      "scene_label": "start",
+      "act": "Prologue (Human Palace)",
+      "prompt": "Father confronts Kandita after the bedroom struggle with her stepmother",
+      "affects_remorse": false,
+      "remorse_option": "None (+0)",
+      "neutral_option": "Both options lead to banishment",
+      "options": [
+        { "text": "Plead for forgiveness?", "delta": 0, "effect": "Kandita begs for mercy; the stepmother mocks her plea before Father orders guards to banish her." },
+        { "text": "Try to explain what happened?", "delta": 0, "effect": "Kandita calls it a misunderstanding; the stepmother accuses her of lying before Father orders the same exile." }
+      ],
+      "truth_unlocked": "Flavor dialogue only. Neither choice changes remorse or prevents Kandita's abandonment on the South Sea shore."
+    },
+    {
+      "num": 2,
+      "id": "menu-2-palace-tour",
+      "scene_label": "nbmeet",
+      "act": "Act I (South Sea Palace Tour)",
+      "prompt": "Nyi Blorong invites Kandita to ask questions during the palace tour",
+      "affects_remorse": false,
+      "remorse_option": "None (+0)",
+      "neutral_option": "Loop menu (ask all 3 before leaving)",
+      "options": [
+        { "text": "Ask about Kanjeng Ratu Kidul?", "delta": 0, "effect": "Reveals the Queen's reputation, aloofness, and Nyi Blorong's devotion; loops back to menu." },
+        { "text": "Ask about the palace?", "delta": 0, "effect": "Explains court life and notes that the Queen has not appointed a new lady-in-waiting in years; loops back." },
+        { "text": "Ask about Nyi Blorong?", "delta": 0, "effect": "Explains Nyi Blorong's role as the Queen's right hand; loops back." },
+        { "text": "I have nothing to ask.", "delta": 0, "effect": "Exits the loop and advances immediately to Pati Marjara's introduction (pmmeet)." }
+      ],
+      "truth_unlocked": "Ask all three questions before selecting 'I have nothing to ask.' None of them affect remorse, and skipping them misses key court context."
+    },
+    {
+      "num": 3,
+      "id": "menu-3-pm-convo",
+      "scene_label": "pmconvo",
+      "act": "Act II (Eavesdropping on Pati Marjara)",
+      "prompt": "Kandita overhears Pati Marjara arguing sharply with Kanjeng Ratu Kidul",
+      "affects_remorse": true,
+      "remorse_option": "Listen more? (+1 remorse)",
+      "neutral_option": "Leave it be? (+0)",
+      "options": [
+        { "text": "Listen more?", "delta": 1, "effect": "Adds +1 remorse. Reveals that Pati Marjara's harsh tone comes from urgent administrative warnings rather than personal malice." },
+        { "text": "Leave it be?", "delta": 0, "effect": "Adds +0 remorse. Kandita walks away focused solely on Pati Marjara's apparent disrespect toward the Queen." }
+      ],
+      "truth_unlocked": "Shows Pati Marjara is a blunt minister trying to warn the Queen about real unrest, not a cartoon traitor."
+    },
+    {
+      "num": 4,
+      "id": "menu-4-after-pm",
+      "scene_label": "afterpm",
+      "act": "Act II (After Pati Marjara's Death)",
+      "prompt": "Palace attendants whisper about Pati Marjara's sudden death",
+      "affects_remorse": true,
+      "remorse_option": "Listen to them? (+1 remorse)",
+      "neutral_option": "Leave them be? (+0)",
+      "options": [
+        { "text": "Listen to them?", "delta": 1, "effect": "Adds +1 remorse. Kandita hears the court reeling from the loss of its chief administrator and senses how destabilizing the killing was." },
+        { "text": "Leave them be?", "delta": 0, "effect": "Adds +0 remorse. Kandita shuts out the palace rumors and dismisses anyone who questions her devotion." }
+      ],
+      "truth_unlocked": "Exposes the immediate fallout inside the court once Pati Marjara is no longer managing affairs and keeping rebels in check."
+    },
+    {
+      "num": 5,
+      "id": "menu-5-ja-marriage",
+      "scene_label": "nbcomb",
+      "act": "Act III (Jaka Aruwali's Marriage Proposal)",
+      "prompt": "Kandita catches Jaka Aruwali discussing a political marriage with the Queen",
+      "affects_remorse": true,
+      "remorse_option": "Listen to them? (+1 remorse)",
+      "neutral_option": "Leave it be? (+0)",
+      "options": [
+        { "text": "Listen to them?", "delta": 1, "effect": "Adds +1 remorse. Reveals the Queen is willingly weighing the marriage alliance as a strategic lifeline for her weakened territory." },
+        { "text": "Leave it be?", "delta": 0, "effect": "Adds +0 remorse. Kandita storms off convinced Jaka Aruwali is forcing himself on the Queen to steal her throne." }
+      ],
+      "truth_unlocked": "Crucial lore reveal: Kanjeng Ratu Kidul is not disgusted by Jaka Aruwali's courtship—she explicitly tells him she is not peeved and considers the territorial pact."
+    },
+    {
+      "num": 6,
+      "id": "menu-6-after-ja",
+      "scene_label": "jaafter",
+      "act": "Act III (After Jaka Aruwali's Death)",
+      "prompt": "Servants panic after the visiting noble Jaka Aruwali is killed",
+      "affects_remorse": true,
+      "remorse_option": "Listen to them? (+1 remorse)",
+      "neutral_option": "Leave them be? (+0)",
+      "options": [
+        { "text": "Listen to them?", "delta": 1, "effect": "Adds +1 remorse. Kandita absorbs the diplomatic panic triggered by murdering a foreign envoy." },
+        { "text": "Leave them be?", "delta": 0, "effect": "Adds +0 remorse. Kandita writes off his death as 'good riddance' despite the surrounding chaos." }
+      ],
+      "truth_unlocked": "Highlights how killing Jaka Aruwali destroys the South Sea's last diplomatic escape route."
+    },
+    {
+      "num": 7,
+      "id": "menu-7-nb-confront",
+      "scene_label": "nbconfront",
+      "act": "Climax (Confronting Nyi Blorong — Best Save Spot)",
+      "prompt": "Kandita confronts Nyi Blorong in her room with a dagger hidden behind her kemban",
+      "affects_remorse": true,
+      "remorse_option": "Ask her to tell you? (+1 remorse)",
+      "neutral_option": "It doesn't matter anyway. (+0)",
+      "options": [
+        { "text": "Ask her to tell you?", "delta": 1, "effect": "Adds +1 remorse. Nyi Blorong lays bare the entire chain reaction: killing Pati Marjara emboldened rebels, stalled diplomacy, forced the marriage offer, and pulled her away to clean up Kandita's mess." },
+        { "text": "It doesn't matter anyway.", "delta": 0, "effect": "Adds +0 remorse. Kandita refuses to hear excuses and attacks Nyi Blorong convinced she abandoned the Queen." }
+      ],
+      "truth_unlocked": "The emotional core of Larut: Kandita silently admits 'She was right'—yet still strikes. Save right here with remorse = 2 to branch into both endings from one save."
+    }
+  ],
+  "scenes": [
+    { "order": 1, "label": "start", "act": "Prologue", "summary": "Rumors spread about Princess Kandita's curse; stepmother frames her; Menu #1; Father banishes her.", "cg": "None", "choice": "Menu #1 (+0)" },
+    { "order": 2, "label": "beachmeet", "act": "Prologue", "summary": "Kandita wakes abandoned on the South Sea beach and meets Kanjeng Ratu Kidul.", "cg": "cg meet", "choice": "None" },
+    { "order": 3, "label": "krmeet", "act": "Act I", "summary": "Inside the South Sea palace, the Queen comforts Kandita and offers her a place as lady-in-waiting.", "cg": "None", "choice": "None" },
+    { "order": 4, "label": "nbmeet", "act": "Act I", "summary": "Nyi Blorong welcomes Kandita, tours the palace, and answers optional world-building questions.", "cg": "None", "choice": "Menu #2 (+0 loop)" },
+    { "order": 5, "label": "pmmeet", "act": "Act I", "summary": "First tense meeting with Pati Marjara, who eyes the newcomer warily.", "cg": "None", "choice": "None" },
+    { "order": 6, "label": "healscar", "act": "Act I", "summary": "Kanjeng Ratu Kidul heals Kandita's facial scars and bestows the name Nyi Roro Kidul.", "cg": "None", "choice": "None" },
+    { "order": 7, "label": "mirror1", "act": "Act I", "summary": "Kandita looks at her restored reflection and cements her obsession with serving the Queen.", "cg": "cg mirror1", "choice": "None" },
+    { "order": 8, "label": "pmconvo", "act": "Act II", "summary": "Kandita eavesdrops on Pati Marjara debating policy with the Queen.", "cg": "None", "choice": "Menu #3 (+1 remorse)" },
+    { "order": 9, "label": "pmconfront", "act": "Act II", "summary": "Pati Marjara catches Kandita spying; Kandita kills him. Sets persistent.end = True permanently.", "cg": "cg death1", "choice": "None" },
+    { "order": 10, "label": "afterpm", "act": "Act II", "summary": "Court whispers erupt over Pati Marjara's death.", "cg": "None", "choice": "Menu #4 (+1 remorse)" },
+    { "order": 11, "label": "hairbrush", "act": "Act II", "summary": "Kanjeng Ratu Kidul invites Kandita to sit at her vanity and brushes Kandita's hair while intrusive flashes of Pati Marjara return.", "cg": "cg hair", "choice": "None" },
+    { "order": 12, "label": "jaentry", "act": "Act III", "summary": "Foreign lord Jaka Aruwali arrives at court, immediately triggering Kandita's jealousy.", "cg": "None", "choice": "None" },
+    { "order": 13, "label": "nbcomb", "act": "Act III", "summary": "Kandita wakes to find Nyi Blorong seated by the windowsill and receives a wooden comb gift, followed by eavesdropping on Jaka's marriage talks.", "cg": "cg nb", "choice": "Menu #5 (+1 remorse)" },
+    { "order": 14, "label": "jaconfront", "act": "Act III", "summary": "Kandita confronts Jaka Aruwali alone and kills him in his monstrous form.", "cg": "cg death2", "choice": "None" },
+    { "order": 15, "label": "jaafter", "act": "Act III", "summary": "The palace falls into panic over the slain envoy.", "cg": "None", "choice": "Menu #6 (+1 remorse)" },
+    { "order": 16, "label": "nbabsence", "act": "Act III", "summary": "Nyi Blorong disappears repeatedly to handle kingdom crises, fueling Kandita's paranoia.", "cg": "None", "choice": "None" },
+    { "order": 17, "label": "nbconfront", "act": "Climax", "summary": "Kandita confronts Nyi Blorong with a hidden dagger; final remorse prompt; third killing.", "cg": "cg death3", "choice": "Menu #7 (+1 remorse)" },
+    { "order": 18, "label": "remorseful / noremorse", "act": "Finale", "summary": "Script checks if remorse >= 3 and branches into Remorse Ending (CG end2) or No Remorse Ending (CG end1).", "cg": "CG end2 / CG end1", "choice": "Automatic branch" }
+  ],
+  "cgs": [
+    {
+      "num": 1,
+      "id": "cg-meet",
+      "slug": "cg-meet",
+      "name": "Shoreline Rescue",
+      "file_id": "cg meet",
+      "scene_label": "beachmeet",
+      "act": "Prologue",
+      "unlock_type": "Guaranteed",
+      "remorse_req": "Any",
+      "img": "/assets/larut/frames/cg-meet.webp",
+      "alt": "Wayang-styled scene showing Kanjeng Ratu Kidul comforting Kandita on the South Sea shore",
+      "summary": "Unlocks automatically when Kanjeng Ratu Kidul finds the exiled Kandita collapsed on the beach.",
+      "save_tip": "Guaranteed on every playthrough during the opening 15 minutes."
+    },
+    {
+      "num": 2,
+      "id": "cg-mirror1",
+      "slug": "cg-mirror1",
+      "name": "Restored Reflection",
+      "file_id": "cg mirror1",
+      "scene_label": "mirror1",
+      "act": "Act I",
+      "unlock_type": "Guaranteed",
+      "remorse_req": "Any",
+      "img": "/assets/larut/frames/cg-mirror1.webp",
+      "alt": "Kandita reaching toward a circular wayang-framed mirror after her scars are healed",
+      "summary": "Unlocks right after the Queen heals Kandita's face and grants her the title Nyi Roro Kidul.",
+      "save_tip": "Guaranteed story scene; creates the visual mirror motif echoed in both finales."
+    },
+    {
+      "num": 3,
+      "id": "cg-death1",
+      "slug": "cg-death1",
+      "name": "Under the Queen's Portrait",
+      "file_id": "cg death1",
+      "scene_label": "pmconfront",
+      "act": "Act II",
+      "unlock_type": "Guaranteed",
+      "remorse_req": "Any",
+      "img": "/assets/larut/frames/cg-death1.webp",
+      "alt": "Red-curtained palace room with Kanjeng Ratu Kidul's framed portrait looming over the Pati Marjara confrontation",
+      "summary": "Triggers during the fatal confrontation with Pati Marjara and flips persistent.end = True.",
+      "save_tip": "Guaranteed; once reached, the main menu background permanently shifts to the shattered window."
+    },
+    {
+      "num": 4,
+      "id": "cg-hair",
+      "slug": "cg-hair",
+      "name": "The Queen Brushes Kandita's Hair",
+      "file_id": "cg hair",
+      "scene_label": "hairbrush",
+      "act": "Act II",
+      "unlock_type": "Guaranteed",
+      "remorse_req": "Any",
+      "img": "/assets/larut/frames/cg-hair.webp",
+      "alt": "Kanjeng Ratu Kidul standing behind Kandita and gently brushing Kandita's dark curls at the vanity",
+      "summary": "Appears when Kanjeng Ratu Kidul has Kandita sit at the vanity and brushes her hair, intercut with intrusive flashes of Pati Marjara.",
+      "save_tip": "Guaranteed regardless of your Menu #4 choice."
+    },
+    {
+      "num": 5,
+      "id": "cg-nb",
+      "slug": "cg-nb",
+      "name": "Nyi Blorong by the Windowsill",
+      "file_id": "cg nb",
+      "scene_label": "nbcomb",
+      "act": "Act III",
+      "unlock_type": "Guaranteed",
+      "remorse_req": "Any",
+      "img": "/assets/larut/frames/cg-nb.webp",
+      "alt": "Nyi Blorong seated calmly by the bedroom windowsill in warm twilight light right before gifting Kandita a wooden comb",
+      "summary": "Unlocks when Kandita wakes up to see Nyi Blorong waiting by the window, right before Nyi Blorong gifts her a delicate wooden comb.",
+      "save_tip": "Guaranteed story scene; save right after if you want to replay the Act III eavesdrop."
+    },
+    {
+      "num": 6,
+      "id": "cg-death2",
+      "slug": "cg-death2",
+      "name": "The Avian Lord Falls",
+      "file_id": "cg death2",
+      "scene_label": "jaconfront",
+      "act": "Act III",
+      "unlock_type": "Guaranteed",
+      "remorse_req": "Any",
+      "img": "/assets/larut/frames/cg-death2.webp",
+      "alt": "Wayang mural composition of Jaka Aruwali's winged avian form clutching an ornate reflection during the Act III climax",
+      "summary": "Triggers during the confrontation with Jaka Aruwali after he drops his polite noble facade.",
+      "save_tip": "Guaranteed regardless of whether you eavesdropped in Menu #5."
+    },
+    {
+      "num": 7,
+      "id": "cg-death3",
+      "slug": "cg-death3",
+      "name": "Don't Look",
+      "file_id": "cg death3",
+      "scene_label": "nbconfront",
+      "act": "Climax",
+      "unlock_type": "Guaranteed",
+      "remorse_req": "Any",
+      "img": "/assets/larut/frames/cg-death3.webp",
+      "alt": "Aftermath view of wooden palace floorboards with an outstretched hand and pearl jewelry",
+      "summary": "Flashes in brief horror cuts right after the fatal confrontation with Nyi Blorong.",
+      "save_tip": "Guaranteed in both routes; save just before Menu #7 to branch cleanly into CG #8 and CG #9."
+    },
+    {
+      "num": 8,
+      "id": "cg-end1",
+      "slug": "cg-end1",
+      "name": "No Remorse Mirror (Ending 1)",
+      "file_id": "CG end1",
+      "scene_label": "noremorse",
+      "act": "Finale",
+      "unlock_type": "Ending-Exclusive",
+      "remorse_req": "remorse <= 2",
+      "img": "/assets/larut/frames/cg-end1.webp",
+      "alt": "Cracked dark blue mirror showing Nyi Roro Kidul staring forward with cold composure",
+      "summary": "Exclusive to the No Remorse Ending; pairs with the solo Humming.ogg track.",
+      "save_tip": "Keep total Listen / Ask choices to 2 or fewer (or pick 'It doesn't matter anyway.' at Menu #7 with remorse = 2)."
+    },
+    {
+      "num": 9,
+      "id": "cg-end2",
+      "slug": "cg-end2",
+      "name": "Remorse Mirror (Ending 2)",
+      "file_id": "CG end2",
+      "scene_label": "remorseful",
+      "act": "Finale",
+      "unlock_type": "Ending-Exclusive",
+      "remorse_req": "remorse >= 3",
+      "img": "/assets/larut/frames/cg-end2.webp",
+      "alt": "Shattered dark mirror with haunted eyes and shadowed hands clawing across the glass",
+      "summary": "Exclusive to the Remorse Ending; pairs with amb_sea.ogg ocean ambience.",
+      "save_tip": "Pick at least 3 of the 5 Listen / Ask prompts (or pick 'Ask her to tell you?' at Menu #7 with remorse = 2)."
+    }
+  ],
+  "characters": [
+    {
+      "id": "kandita",
+      "slug": "kandita",
+      "name": "Kandita / Nyi Roro Kidul",
+      "role": "Protagonist & Narrator",
+      "faction": "Protagonist",
+      "dialogue_lines": 101,
+      "dialogue_detail": "27 as Kandita + 74 as Nyi Roro Kidul (plus full first-person narration)",
+      "name_color": "#c6baba",
+      "fate": "Survives & ascends the South Sea throne (haunted in Remorse; ruthless in No Remorse)",
+      "icon": "/assets/larut/icons/char-kandita.webp",
+      "summary": "A banished human princess scarred by her stepmother's black magic and abuse. Saved by Kanjeng Ratu Kidul and renamed Nyi Roro Kidul, her desperation for safety and belonging twists into murderous jealousy.",
+      "folklore_note": "Modeled on Sundanese legend Princess Dewi Kadita, who leaps into the Southern Sea after a stepmother's skin curse—reimagined here as the successor to an older Queen."
+    },
+    {
+      "id": "nyi-blorong",
+      "slug": "nyi-blorong",
+      "name": "Nyi Blorong",
+      "role": "Senior Lady-in-Waiting & Right Hand",
+      "faction": "South Sea Court",
+      "dialogue_lines": 128,
+      "dialogue_detail": "128 spoken lines (largest speaking role in script.rpy)",
+      "name_color": "#dac766",
+      "fate": "Killed by Kandita in nbconfront (Act III climax)",
+      "icon": "/assets/larut/icons/char-nb.webp",
+      "summary": "The golden-scaled serpent attendant who guides Kandita through palace life and secretly shields her after the first killings, trying to salvage the crumbling realm while hoping Kandita will stop.",
+      "folklore_note": "Draws on Javanese folklore's serpent-tailed Nyi Blorong, commander and daughter-figure associated with the Southern Sea court."
+    },
+    {
+      "id": "kanjeng-ratu-kidul",
+      "slug": "kanjeng-ratu-kidul",
+      "name": "Kanjeng Ratu Kidul",
+      "role": "Queen of the Southern Sea",
+      "faction": "South Sea Court",
+      "dialogue_lines": 81,
+      "dialogue_detail": "81 spoken lines (variable kr)",
+      "name_color": "#1d8668",
+      "fate": "Abdicates the throne after her court collapses",
+      "icon": "/assets/larut/icons/char-kr.webp",
+      "summary": "The graceful, unreadable sovereign who rescues Kandita on the beach and heals her wounds. Beneath her gentle tone, she navigates a weakening kingdom and grows distant once Kandita destroys her aides.",
+      "folklore_note": "In Javanese royal tradition, Kanjeng Ratu Kidul is the supreme spirit sovereign of the Southern Ocean, distinct from her mortal-born successor."
+    },
+    {
+      "id": "pati-marjara",
+      "slug": "pati-marjara",
+      "name": "Pati Marjara",
+      "role": "Chief Minister & Palace Administrator",
+      "faction": "South Sea Court",
+      "dialogue_lines": 48,
+      "dialogue_detail": "48 spoken lines (variable PM)",
+      "name_color": "#9d5c54",
+      "fate": "First victim (killed in pmconfront; triggers persistent.end)",
+      "icon": "/assets/larut/icons/char-pm.webp",
+      "summary": "A feline-featured veteran minister responsible for resource allocation, diplomacy, and suppressing rebels. His blunt candor with the Queen makes Kandita mistake loyal realism for treason.",
+      "folklore_note": "Marjara derives from the Sanskrit word for cat/feline, echoed in his clawed wayang silhouette and fiercely territorial palace presence."
+    },
+    {
+      "id": "jaka-aruwali",
+      "slug": "jaka-aruwali",
+      "name": "Jaka Aruwali",
+      "role": "Visiting Noble & Political Suitor",
+      "faction": "Outsider & Family",
+      "dialogue_lines": 37,
+      "dialogue_detail": "37 spoken lines (variable JA)",
+      "name_color": "#946fbb",
+      "fate": "Second victim (killed in jaconfront)",
+      "icon": "/assets/larut/icons/char-ja.webp",
+      "summary": "An avian-featured foreign lord who proposes a strategic marriage alliance after Pati Marjara's death weakens the realm. Arrogant toward servants, yet genuinely negotiating a lifeline with the Queen.",
+      "folklore_note": "Represents rival supernatural polities testing the South Sea's waning power; his feathered monstrous form reflects Kandita's perception of outsiders as predators."
+    },
+    {
+      "id": "mother",
+      "slug": "mother",
+      "name": "Mother (Stepmother)",
+      "role": "Human Queen & Catalyst",
+      "faction": "Outsider & Family",
+      "dialogue_lines": 9,
+      "dialogue_detail": "9 spoken lines (prologue only)",
+      "name_color": "#999bec",
+      "fate": "Remains in the human palace after framing Kandita",
+      "icon": "/assets/larut/icons/char-mother.webp",
+      "summary": "The manipulative stepmother who isolates Kandita under the guise of tending her illness, orchestrates the bedroom confrontation, and smiles as Father expels his own daughter.",
+      "folklore_note": "Mirrors the jealous royal consorts in Sundanese Dewi Kadita legends who hire a shaman to afflict the princess with disfiguring sores."
+    },
+    {
+      "id": "father",
+      "slug": "father",
+      "name": "Father (Human King)",
+      "role": "King & Kandita's Father",
+      "faction": "Outsider & Family",
+      "dialogue_lines": 7,
+      "dialogue_detail": "7 spoken lines (prologue only)",
+      "name_color": "#999bec",
+      "fate": "Banishes Kandita from the palace in the prologue",
+      "icon": "/assets/larut/icons/char-father.webp",
+      "summary": "Once protective of Kandita, he believes the stepmother's lies after the shattered mirror incident and abandons his daughter because her scarred face ruins her marriage prospects.",
+      "folklore_note": "Corresponds to King Prabu Siliwangi in classic West Javanese retellings of Dewi Kadita's exile."
+    }
+  ],
+  "folklore_comparisons": [
+    {
+      "aspect": "Kanjeng Ratu Kidul vs. Nyi Roro Kidul",
+      "folklore": "In popular usage the two names are often treated as the same goddess, though Javanese court tradition sometimes separates Kanjeng Ratu Kidul (the sovereign spirit) from Nyi Roro Kidul (her foremost attendant or manifestation).",
+      "larut": "Larut explicitly splits them into two generations: Kanjeng Ratu Kidul is the existing Queen who rescues human Kandita, renames her Nyi Roro Kidul, and later abdicates so Kandita takes the throne."
+    },
+    {
+      "aspect": "Princess Kandita's Curse & Exile",
+      "folklore": "In Sundanese folklore, Princess Dewi Kadita is cursed with disfiguring skin sores by a shaman hired by jealous concubines, flees the palace, and heals upon entering the Southern Ocean.",
+      "larut": "Retains the stepmother's shaman and disfiguring illness, adds an explicit bedroom confrontation with shattered glass, and frames Kandita's abandonment as the root of her attachment trauma."
+    },
+    {
+      "aspect": "Nyi Blorong's Role",
+      "folklore": "Often depicted as a green-and-gold serpent deity who commands the South Sea's forces and grants wealth at a steep price.",
+      "larut": "Portrayed with the largest dialogue count (128 lines) as a compassionate yet exhausted senior attendant trying to hold a crumbling court together while protecting Kandita from her own paranoia."
+    },
+    {
+      "aspect": "Wayang & Batik Visual Language",
+      "folklore": "Traditional Javanese wayang kulit shadow puppets feature elongated profiles, stylized limbs, and ornate gold-and-emerald textiles associated with the Southern Sea.",
+      "larut": "Every character sprite, portrait profile, palace screen, and CG adapts wayang proportions with deep emerald (#13201c / #1d8668) and gold (#dac766) palettes."
+    },
+    {
+      "aspect": "The Meaning of the Title 'Larut'",
+      "folklore": "In Indonesian, 'larut' means both 'to dissolve/melt away' (as in water) and 'growing late into the night / deeply absorbed'.",
+      "larut": "Captures Kandita's identity dissolving into the South Sea and her devotion sinking so deeply into obsession that she loses sight of everyone around her."
+    }
+  ],
+  "packages": [
+    {
+      "filename": "Larut-1.1-win.zip",
+      "platform": "Windows",
+      "size_mb": 128,
+      "price": "Free / Pay what you want",
+      "notes": "Recommended default download for Windows PCs. Extracts cleanly and avoids browser audio/loading lag."
+    },
+    {
+      "filename": "Larut-1.1-pc.zip",
+      "platform": "Windows + Linux",
+      "size_mb": 139,
+      "price": "Free / Pay what you want",
+      "notes": "Combined Windows and Linux Ren'Py distribution archive if you switch between both OSes."
+    },
+    {
+      "filename": "Larut-1.1-mac.zip",
+      "platform": "macOS",
+      "size_mb": 135,
+      "price": "Free / Pay what you want",
+      "notes": "Native macOS app bundle. If Gatekeeper blocks first launch, right-click the app and select Open."
+    },
+    {
+      "filename": "Larut-1.1-linux.tar.bz2",
+      "platform": "Linux",
+      "size_mb": 121,
+      "price": "Free / Pay what you want",
+      "notes": "Smallest desktop download; unpack with tar -xjf and run Larut.sh."
+    },
+    {
+      "filename": "senjagamestudio.larut-1.1-1730658133-release.apk",
+      "platform": "Android",
+      "size_mb": 145,
+      "price": "Free / Pay what you want",
+      "notes": "Official v1.1 Android APK with enlarged textbox, touch-friendly buttons, and larger font compared to desktop/web."
+    },
+    {
+      "filename": "LarutPresskit.zip",
+      "platform": "Media / Creators",
+      "size_mb": 102,
+      "price": "Free",
+      "notes": "Official Senja Games presskit containing selected backgrounds, sprites, logos, and showcase assets."
+    },
+    {
+      "filename": "Larut Artbook and BG Set.zip",
+      "platform": "Bonus PDF + Wallpapers",
+      "size_mb": 66,
+      "price": "$3+ USD",
+      "notes": "20+ page developer artbook (concept sketches, cultural design notes, CG commentary) plus 1080p desktop backgrounds."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "HTML5 browser build stutters, drops BGM/SFX, or freezes between CGs",
+      "cause": "Senja Games notes on the official itch.io page that the web build is not optimized for browser streaming.",
+      "fix": "Download the native Windows (128 MB), macOS (135 MB), Linux (121 MB), or Android APK (145 MB) build instead of playing inside the browser iframe."
+    },
+    {
+      "symptom": "Main menu background turned dark with shattered glass and stays changed on new games",
+      "cause": "Killing Pati Marjara in pmconfront sets persistent.end = True inside Ren'Py's persistent save file.",
+      "fix": "To restore the intact sunset sea title screen (gui/main_menu.png), close the game, open your Larut-1719989986 save folder, and delete or rename the persistent file."
+    },
+    {
+      "symptom": "Cannot find an in-game CG Gallery or Chapter Select to rewatch unlocked scenes",
+      "cause": "Larut v1.1 does not include a built-in Gallery screen in screens.rpy.",
+      "fix": "Keep manual Ren'Py save slots right before cg meet, cg nb, and Menu #7 (nbconfront) so you can revisit scenes or toggle both endings instantly."
+    },
+    {
+      "symptom": "Android phone blocks installing senjagamestudio.larut-1.1-1730658133-release.apk",
+      "cause": "Android blocks sideloaded APKs outside Google Play by default.",
+      "fix": "Enable 'Install unknown apps' for your browser or file manager in Android Settings, install the 145 MB APK directly from senjagames.itch.io/larut, and turn the permission back off afterward."
+    },
+    {
+      "symptom": "Paid $3+ USD on itch.io but cannot access the Artbook and BG Set zip",
+      "cause": "Donation made before logging into an itch.io account or link not claimed from the receipt email.",
+      "fix": "Check your itch.io purchase confirmation email for the download link, or email senjagamestudio@gmail.com with proof of payment as instructed in the Nov 26, 2024 devlog."
+    }
+  ],
+  "faqs": {
+    "hub": [
+      {
+        "q": "How many endings does Larut have?",
+        "a": "Larut has {ending_count} endings: the Remorse Ending (CG end2) and the No Remorse Ending (CG end1). Both are controlled by a hidden remorse counter that checks whether your score is {remorse_threshold} or higher out of {remorse_count}."
+      },
+      {
+        "q": "How long does it take to beat Larut?",
+        "a": "A full playthrough takes roughly 2 to 3 hours across 18,000+ words and {scene_count} script scenes. Using a manual save right before Menu #{last_scoring_num} lets you unlock both endings without replaying from the start."
+      },
+      {
+        "q": "Is Larut available on Steam or Android?",
+        "a": "Larut has no Steam store page listed as of December 24, 2026 and is distributed via itch.io. It supports Windows, macOS, Linux, an official 145 MB Android APK with touch-scaled UI, and an unoptimized HTML5 browser build."
+      },
+      {
+        "q": "Which choices actually affect the ending in Larut?",
+        "a": "Only {remorse_count} choices change your ending: the eavesdropping and final confrontation prompts across Acts II–III (ending with '{last_scoring_plus}' at Menu #{last_scoring_num} in {last_scoring_scene}). The opening choice with Father and the palace tour questions add zero points."
+      },
+      {
+        "q": "Why did Larut's main menu screen change after I played?",
+        "a": "Reaching Pati Marjara's death sets persistent.end to True, permanently switching the title screen background from intact sunset windows to shattered night glass until you clear the persistent file in Larut-1719989986."
+      },
+      {
+        "q": "How many CGs are in Larut and is there a CG Gallery?",
+        "a": "Larut contains {cg_count} wayang-inspired CGs: {guaranteed_cg_count} guaranteed during the main story and {ending_cg_count} exclusive to each ending. Version 1.1 does not include a built-in CG Gallery menu, so manual saves are required to rewatch scenes."
+      }
+    ],
+    "endings": [
+      {
+        "q": "What exact score triggers the Remorse Ending vs. No Remorse Ending?",
+        "a": "The game checks whether remorse is {remorse_threshold} or higher right after the climax in nbconfront. A score of {remorse_threshold} to {remorse_count} triggers the Remorse Ending (CG end2), while 0 to {no_remorse_max} triggers the No Remorse Ending (CG end1)."
+      },
+      {
+        "q": "Can I get both Larut endings in a single playthrough?",
+        "a": "Yes. Keep your remorse score at {no_remorse_max} entering Menu #{last_scoring_num} ({last_scoring_scene}), then save before deciding. Picking '{last_scoring_plus}' reaches {remorse_threshold} (Remorse), while reloading and picking '{last_scoring_zero}' stays at {no_remorse_max} (No Remorse)."
+      },
+      {
+        "q": "Is there a secret third ending where Nyi Blorong survives?",
+        "a": "No. In Larut v1.1, script.rpy contains only two ending labels (remorseful and noremorse), and all three killings occur regardless of which dialogue options you choose."
+      },
+      {
+        "q": "How do I reset the shattered main menu screen back to normal?",
+        "a": "Close Larut, open your Ren'Py save directory named Larut-1719989986, and delete or move the persistent file so persistent.end resets to False."
+      }
+    ],
+    "choices": [
+      {
+        "q": "Do the first two choices with Father or Nyi Blorong affect my ending?",
+        "a": "No. Menu #1 ('Plead for forgiveness?' vs. 'Try to explain what happened?') and Menu #2 (the three palace tour questions with Nyi Blorong) never modify the remorse variable."
+      },
+      {
+        "q": "What do you miss if you always choose 'Leave it be?'",
+        "a": "Skipping the Listen prompts hides the political truth behind the kingdom's collapse: Pati Marjara was holding back rebels, Kanjeng Ratu Kidul was genuinely considering Jaka Aruwali's alliance, and Nyi Blorong was absent trying to repair the fallout."
+      },
+      {
+        "q": "Should I ask all three questions during Nyi Blorong's palace tour?",
+        "a": "Yes. Menu #2 loops back to the question list after each answer until you click 'I have nothing to ask.', so you can read all three lore dialogues with zero penalty."
+      }
+    ],
+    "cgs": [
+      {
+        "q": "Are any of Larut's {cg_count} CGs missable during a normal run?",
+        "a": "{guaranteed_cg_count} CGs unlock automatically during the linear story. Only the {ending_cg_count} ending-exclusive CG(s) ({ending_cg_names}) depend on your remorse ending branch, requiring either a branch save or a second playthrough."
+      },
+      {
+        "q": "Does Larut v1.1 have an unlockable CG Gallery?",
+        "a": "No. Checking screens.rpy confirms there is no Gallery screen built into v1.1, so players who want to revisit favorite artwork should keep manual Ren'Py save slots."
+      },
+      {
+        "q": "Which CGs are tied to the two endings?",
+        "a": "The {ending_cg_count} ending-exclusive CG file(s) listed in this build are {ending_cg_names}: the No Remorse finale triggers at remorse {no_remorse_max} or lower, while the Remorse finale triggers at remorse {remorse_threshold} or higher."
+      }
+    ],
+    "characters": [
+      {
+        "q": "Who has the most dialogue in Larut?",
+        "a": "Among spoken character lines in script.rpy, Nyi Blorong leads with 128 lines, followed by Kandita / Nyi Roro Kidul with 101 spoken lines (plus extensive first-person narration) and Kanjeng Ratu Kidul with 81 lines."
+      },
+      {
+        "q": "Are Kandita and Nyi Roro Kidul the same character in Larut?",
+        "a": "Yes. Kandita is the protagonist's birth name as a banished human princess; after Kanjeng Ratu Kidul heals her scars in healscar, the script switches her speaker tag from Kandita to Nyi Roro Kidul."
+      },
+      {
+        "q": "Who are the three victims in Larut?",
+        "a": "Kandita kills Pati Marjara first in pmconfront, Jaka Aruwali second in jaconfront, and Nyi Blorong last in nbconfront."
+      }
+    ],
+    "folklore": [
+      {
+        "q": "Why are Kanjeng Ratu Kidul and Nyi Roro Kidul two different people in Larut?",
+        "a": "While popular media often merges both names, Javanese court folklore sometimes distinguishes Kanjeng Ratu Kidul as the overarching spirit queen and Nyi Roro Kidul as her attendant. Larut builds its whole generational succession tragedy around that distinction."
+      },
+      {
+        "q": "What does the Indonesian word 'Larut' mean?",
+        "a": "'Larut' translates both to dissolving in liquid and to sinking deep into the night or becoming completely absorbed—reflecting Kandita's transformation into the Southern Sea ruler."
+      },
+      {
+        "q": "Was Kanjeng Ratu Kidul actually in danger from Pati Marjara or Jaka Aruwali?",
+        "a": "No. Selecting the Listen prompts proves Pati Marjara was warning the Queen about real rebel threats and Jaka Aruwali's marriage proposal was a mutual political lifeline negotiated because the realm had grown vulnerable."
+      }
+    ],
+    "download": [
+      {
+        "q": "Should I play Larut in the browser or download it?",
+        "a": "Download the native build if possible. Senja Games explicitly warns that the HTML5 web build is not optimized and may suffer performance or audio glitches compared to the 128 MB Windows, 135 MB macOS, 121 MB Linux, or 145 MB Android APK downloads."
+      },
+      {
+        "q": "Where are Larut save files stored on PC, Mac, and Linux?",
+        "a": "Ren'Py stores Larut saves inside the folder named Larut-1719989986: %APPDATA%\\RenPy\\Larut-1719989986 on Windows, ~/Library/RenPy/Larut-1719989986 on macOS, and ~/.renpy/Larut-1719989986 on Linux."
+      },
+      {
+        "q": "What is included in the $3 Larut Artbook and BG Set?",
+        "a": "Donating $3 USD or more on itch.io unlocks a 66 MB zip containing a 20+ page artbook with concept sketches, cultural design commentary, and character notes alongside a 1080p desktop background set."
+      },
+      {
+        "q": "Is the Larut Android APK different from the desktop build?",
+        "a": "Yes. Released with v1.1 on November 3, 2024, the 145 MB APK features enlarged textboxes, bigger dialogue fonts, and larger touch-friendly buttons tailored for phone screens."
+      }
+    ]
+  }
+}
