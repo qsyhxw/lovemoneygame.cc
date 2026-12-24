@@ -69,6 +69,15 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
+.site-header a:focus-visible,
+.site-header button:focus-visible,
+.site-footer a:focus-visible,
+.hub-band a:focus-visible,
+.hub-band button:focus-visible {
+  outline: 3px solid var(--hh-timer-fill);
+  outline-offset: 2px;
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;

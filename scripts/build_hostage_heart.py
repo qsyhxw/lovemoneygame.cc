@@ -523,7 +523,7 @@ def build_hub(pages_cfg, data, counts, theme_v, hub_v, js_v, updated):
           </div>
           <div class="threshold-row">
             <strong>Karina requires 2/3 (karina_affection &gt;= 2)</strong>
-            <p>Tell police about Nuri (not the layout) to skip the 10-minute Lawful Path and reach her 3.5s Maya prompt.</p>
+            <p>Tell police about Nuri (not the layout) to skip the short Lawful Path breach and reach her 3.5s Maya prompt.</p>
           </div>
           <div class="threshold-row">
             <strong>Stuck on Browser History?</strong>
@@ -544,7 +544,7 @@ def build_hub(pages_cfg, data, counts, theme_v, hub_v, js_v, updated):
   <section class="content-section prose-limit" aria-labelledby="about-game-heading">
     <h2 id="about-game-heading">About Hostage Heart</h2>
     <p>Hostage Heart is a free Ren'Py suspense and romance visual novel developed by Tenshi Studios (tenshideve, Milieth, and Archayz), winner of 1st place overall in the Cute Girls Doing Cool Things Game Jam. Playing as EverTrust Bank loan officer Milosh on his fifth work anniversary, you have one hour to navigate armed robbers led by Nuri while texting your ex-girlfriend Detective Karina Volkova outside.</p>
-    <p>Build v{esc(data["version"])} adds full English voice acting, Indonesian text support, and quick retry recovery for lethal timed choices. Play or download free on the <a href="{esc(data["official_url"])}" target="_blank" rel="noopener noreferrer">official itch.io page</a> or watch the <a href="{esc(data["trailer_url"])}" target="_blank" rel="noopener noreferrer">official trailer on YouTube</a>.</p>
+    <p>Build v{esc(data["version"])} (December 14, 2026 Voice Acting update; itch.io listing updated December 17) adds full English voice acting on top of earlier features including Indonesian localization (November 2, 2026) and lethal-choice quick retry recovery (v2.1). Play or download free on the <a href="{esc(data["official_url"])}" target="_blank" rel="noopener noreferrer">official itch.io page</a> or watch the <a href="{esc(data["trailer_url"])}" target="_blank" rel="noopener noreferrer">official trailer on YouTube</a>.</p>
   </section>
 
   {faq_html}
@@ -719,11 +719,11 @@ def build_all_endings(pages_cfg, data, counts, theme_v, js_v, updated):
   </section>
 
   <section class="content-section prose-limit" aria-labelledby="master-save-heading">
-    <h2 id="master-save-heading">Fastest 100% Completion Save Route (One Master Save)</h2>
+    <h2 id="master-save-heading">Fastest 100% Completion Save Route (All {counts["endings_count"]} Endings)</h2>
     <ol class="step-list">
-      <li><strong>Build the dual-affection Common Route (Save Slot 1 at Choice 8):</strong> Hand over your phone (C2), say <em>"You sound familiar."</em> (C3, Nuri +1), pick <em>"Tell Karina someone is injured."</em> (C4, Karina +1 and zero penalty to Nuri), send <em>"Heart react."</em> (C5, Karina +1), hide the phone under paper or behind the trash can (C6), and pick <em>"Tease her"</em> (C7, Nuri +1). Save right at Choice 8 while holding Nuri 2/3 and Karina 2/3.</li>
-      <li><strong>Clear all 4 Nuri outcomes:</strong> Pick <em>"Call out to Selvi"</em>, say <em>"You don't look like a Maya."</em> (Nuri 3/3), save at Nuri Choice 2, then test <em>Give Adrien's location -&gt; Stay still</em> (Nuri Romantic), <em>Protect Adrien</em> (Nuri Death), and <em>Try to stop this</em> (Nuri Arrested). Reload Choice 8 and skip <em>"You don't look like a Maya."</em> (stays 2/3) to grab Nuri Normal and Nuri Confrontation Fail.</li>
-      <li><strong>Clear all 4 Karina outcomes:</strong> Reload Slot 1, pick <em>"Signal Karina and run"</em>, save at Karina Choice 1, test <em>Give police the layout</em> (Lawful Path), then reload and pick <em>Tell the police about Nuri</em> -&gt; <em>"Maya mattered to you."</em> (Karina Romantic with 2/3) and any wrong reply (Negotiation Fail). For Karina Normal, replay Common C4/C5 without Karina +1 picks and choose <em>"Insist the hostages come out first."</em></li>
+      <li><strong>Clear the Common bad end (1/{counts["endings_count"]}) &amp; build Slot 1 at Choice 8:</strong> At Common Choice 2, first pick <em>"Refuse to hand the phone over"</em> (or hide the phone in <em>"Back pocket"</em> at Choice 6) to trigger <strong>MC Got Shot</strong> (<code>ending.mc_got_shot</code>), then click <strong>Back to previous choice</strong> to retry immediately. Continue with <em>"Give her the phone"</em> (C2), <em>"You sound familiar."</em> (C3, Nuri +1), <em>"Tell Karina someone is injured."</em> (C4, Karina +1 and zero Nuri penalty), <em>"Heart react."</em> (C5, Karina +1), hide under paper or behind the trash can (C6), and <em>"Tease her"</em> (C7, Nuri +1). Save in Slot 1 at Choice 8 with Nuri 2/3 and Karina 2/3.</li>
+      <li><strong>Clear all {counts["nuri_endings_count"]} Nuri outcomes (6/{counts["endings_count"]}):</strong> From Slot 1, pick <em>"Call out to Selvi"</em>, say <em>"You don't look like a Maya."</em> (Nuri 3/3), save in Slot 2 at Nuri Choice 2, then clear <em>Give Adrien's location -&gt; Stay still</em> (<strong>Nuri Romantic</strong>), <em>Protect Adrien</em> (<strong>Nuri Death</strong>), and <em>Try to stop this</em> (<strong>Nuri Arrested</strong>). Reload Slot 1, skip <em>"You don't look like a Maya."</em> (stays 2/3), save at Nuri Choice 2, and clear <strong>Nuri Normal</strong> (<em>Give Adrien's location -&gt; Stay still</em>) plus <strong>Nuri Confrontation Fail</strong> (<em>Try to stop this</em>).</li>
+      <li><strong>Clear all {counts["karina_endings_count"]} Karina outcomes ({counts["endings_count"]}/{counts["endings_count"]}):</strong> Reload Slot 1, pick <em>"Signal Karina and run"</em>, save at Karina Choice 1, test <em>Give police the layout</em> (<strong>Lawful Path</strong>), then reload and pick <em>Tell the police about Nuri</em> -&gt; <em>"Maya mattered to you."</em> (<strong>Karina Romantic</strong> with 2/3) and any other reply (<strong>Negotiation Fail</strong>). Finally, start a quick skip run omitting C4/C5 Karina +1 picks and choose <em>"Insist the hostages come out first"</em> -&gt; <em>"Maya mattered to you."</em> for <strong>Karina Normal</strong>.</li>
     </ol>
   </section>
 
@@ -864,7 +864,10 @@ def build_nuri_route(pages_cfg, data, counts, theme_v, js_v, updated):
 </main>"""
 
     title = "Hostage Heart Nuri Route & 3/3 Affection Guide (v2.3)"
-    desc = "Exact Hostage Heart Nuri route walkthrough: hit 3/3 Nuri affection, avoid the Choice 4 -1 penalty, survive the 3.5s Adrien timer, and unlock all 4 Nuri endings."
+    desc = (
+        f'Exact Hostage Heart Nuri route guide: hit 3/3 Nuri affection, avoid Choice 4 (-1), '
+        f'beat the 3.5s Adrien timer, and unlock all {counts["nuri_endings_count"]} Nuri endings.'
+    )
     return (
         page_meta["file"],
         render_shell(
@@ -919,7 +922,7 @@ def build_karina_route(pages_cfg, data, counts, theme_v, js_v, updated):
     <h2>Exact Step-by-Step Karina Route Choices</h2>
     <nav class="toc-bar" aria-label="On this page">
       <a href="#karina-steps">Exact Choice Order</a>
-      <a href="#lawful-trap">10-Minute Lawful Ending</a>
+      <a href="#lawful-trap">Early Lawful Path Breach</a>
       <a href="#karina-maya">3.5s Maya Negotiation</a>
       <a href="#karina-outcomes">All {len(karina_endings)} Karina Endings</a>
     </nav>
@@ -936,11 +939,11 @@ def build_karina_route(pages_cfg, data, counts, theme_v, js_v, updated):
   </section>
 
   <section class="content-section" id="lawful-trap">
-    <h2>Why Did My Game End in 10–20 Minutes? (Lawful Path Explained)</h2>
+    <h2>Why Did My Game End Early Without Romance? (Lawful Path Explained)</h2>
     <div class="card-grid-2">
       <div class="info-card">
         <h3>"Give police the layout" Skips Romance</h3>
-        <p>Many first-time players escape to Karina, hand over the bank floor plan, and see credits roll within 15 minutes with hostages rescued and Nuri killed. That is <code>ending.lawful_path</code>—a valid Credits branch, not the full Karina route.</p>
+        <p>First-time players who escape to Karina and hand over the bank floor plan reach credits early—often in roughly 10–20 minutes—with hostages rescued and Nuri killed. That is <code>ending.lawful_path</code>, a short Credits branch rather than Karina's full Negotiation route.</p>
       </div>
       <div class="info-card">
         <h3>Wait vs. Trust Karina Have the Same Outcome</h3>
@@ -981,7 +984,10 @@ def build_karina_route(pages_cfg, data, counts, theme_v, js_v, updated):
 </main>"""
 
     title = "Hostage Heart Karina Route & Negotiation Guide (v2.3)"
-    desc = "Hostage Heart Karina route guide: skip the 10-minute Lawful Path, reach 2/3 Karina affection, beat the 3.5s Maya prompt, and unlock all 4 endings."
+    desc = (
+        f'Hostage Heart Karina route guide: skip the short Lawful Path breach, hit 2/3 Karina affection, '
+        f'beat the 3.5s Maya prompt, and unlock all {counts["karina_endings_count"]} Karina endings.'
+    )
     return (
         page_meta["file"],
         render_shell(
@@ -1112,8 +1118,8 @@ def build_timed_choices(pages_cfg, data, counts, theme_v, js_v, updated):
     <h2 id="visual-traps-heading">Key Visual Checkpoints (Phone &amp; 3.5s Timer)</h2>
     <div class="card-grid-2">
       <figure class="scene-figure">
-        {render_img("/assets/hostage-heart/scenes/phone-karina-dm.webp", "In-game phone screen texting Detective Karina from inside EverTrust Bank", lazy=True)}
-        <figcaption>Common Choices 4–6 revolve around texting Karina and hiding your spare phone under paper or behind the trash can.</figcaption>
+        {render_img("/assets/hostage-heart/scenes/phone-karina-dm.webp", "In-game phone screen texting bank's being robbed and help to Karina before Common Choice 3", lazy=True)}
+        <figcaption>In-game phone screen first opened before Common Choice 3; Choices 4–6 revolve around texting Karina and hiding the spare phone.</figcaption>
       </figure>
       <figure class="scene-figure">
         {render_img("/assets/hostage-heart/scenes/timed-choice-maya.webp", "3.5-second purple countdown bar under four dialogue choices in Hostage Heart", lazy=True)}
@@ -1174,7 +1180,7 @@ def build_characters(pages_cfg, data, counts, theme_v, js_v, updated):
             f'<td>{esc(c["affection_rule"])}</td>'
             f'</tr>'
         )
-        card_img = render_img(c["avatar"], f'{c["name"]} portrait from Hostage Heart', lazy=True, fixed_size=(88, 88))
+        card_img = render_img(c["avatar"], c["avatar_alt"], lazy=True, fixed_size=(88, 88))
         cards.append(
             f'<article class="profile-card" id="profile-{esc(c["id"])}">\n'
             f'  {card_img}\n'
@@ -1362,8 +1368,8 @@ def build_download_and_fixes(pages_cfg, data, counts, theme_v, js_v, updated):
       <li><strong>On mobile phones:</strong> Because touchscreens lack Esc and Right-Click, avoid opening History in mobile browsers. Android players should install the free <strong>119 MB Android APK</strong> from itch.io, where the native system Back gesture is explicitly bound to close History.</li>
     </ol>
     <figure class="scene-figure">
-      {render_img("/assets/hostage-heart/scenes/ui-options.webp", "Hostage Heart Ren'Py Manila folder Options screen layout", lazy=True)}
-      <figcaption>The v{esc(data["version"])} Manila folder Options menu exposes Language (English/Indonesia) and Rollback, while timed choices remain always enabled.</figcaption>
+      {render_img("/assets/hostage-heart/scenes/ui-options.webp", "Blank Manila folder backdrop used by the Hostage Heart Ren'Py Options menu", lazy=True)}
+      <figcaption>Manila folder backdrop for the v{esc(data["version"])} Options screen (Ren'Py draws the Language and Rollback controls on top; timed choices stay enabled).</figcaption>
     </figure>
   </section>
 
@@ -1652,7 +1658,7 @@ def sync_home_more_games(counts: dict):
         '            <img src="/assets/hostage-heart/icons/hh-logo-icon.webp" alt="" width="64" height="64" class="w-16 h-16 rounded-lg object-cover shrink-0" loading="lazy">\n'
         '            <div>\n'
         '              <h3 class="font-bold text-base group-hover:text-pink-600 dark:group-hover:text-pink-300">Hostage Heart Guide</h3>\n'
-        f'              <p class="text-xs text-slate-600 dark:text-white/70 mt-1">All {counts["endings_count"]} endings, {counts["choice_count"]} timed choices, Nuri &amp; Karina routes, {counts["char_count"]} characters &amp; browser fixes.</p>\n'
+        f'              <p class="text-xs text-slate-600 dark:text-white/70 mt-1">All {counts["endings_count"]} endings, {counts["choice_count"]} choices ({counts["timed_count"]} timed), Nuri &amp; Karina routes, {counts["char_count"]} characters &amp; browser fixes.</p>\n'
         '            </div>\n'
         '          </a>'
     )
@@ -1729,18 +1735,19 @@ def run_self_test():
     if len(outputs_base) != 9:
         raise RuntimeError(f"Expected 9 rendered pages, got {len(outputs_base)}")
 
-    # Mutate: remove 1 bad ending, 1 choice, 1 character in memory
+    # Mutate: remove 1 nuri ending, 1 choice, 1 character in memory
     mut = copy.deepcopy(data)
-    mut["endings"] = [e for e in mut["endings"] if e["id"] != "mc-got-shot"]
+    mut["endings"] = [e for e in mut["endings"] if e["id"] != "nuri-death"]
     mut["choices"] = mut["choices"][:-1]
     mut["characters"] = mut["characters"][:-1]
 
     outputs_mut, mut_c = render_all_pages(pages_cfg, mut, theme_v, hub_v, js_v, mut["updated"])
     by_file = dict(outputs_mut)
 
-    # Assert mutated counts propagate into meta description, answer-box, table-status, faq, and hub cards
+    # Assert mutated counts propagate into meta description, answer-box, table-status, faq, nuri route, and hub cards
     hub_html = by_file["hostage-heart/index.html"]
     end_html = by_file["hostage-heart/all-endings/index.html"]
+    nuri_html = by_file["hostage-heart/nuri-route/index.html"]
     ch_html = by_file["hostage-heart/timed-choices/index.html"]
     char_html = by_file["hostage-heart/characters/index.html"]
 
@@ -1748,8 +1755,11 @@ def run_self_test():
         ("hub meta endings", f'all {mut_c["endings_count"]} endings', re.search(r'<meta name="description"[^>]+>', hub_html).group(0)),
         ("hub faq endings", f'{mut_c["endings_count"]} scripted ending labels', re.search(r'<section[^>]+id="faq"[\s\S]*?</section>', hub_html).group(0)),
         ("hub footer endings", f'all {mut_c["endings_count"]} endings', re.search(r'<footer[\s\S]*?</footer>', hub_html).group(0)),
+        ("hub nuri card", f'all {mut_c["nuri_endings_count"]} Nuri outcomes', re.search(r'data-hub-entries="true"[\s\S]*?</div>\s*</div>', hub_html).group(0)),
+        ("nuri meta endings", f'all {mut_c["nuri_endings_count"]} Nuri endings', re.search(r'<meta name="description"[^>]+>', nuri_html).group(0)),
         ("endings answer", f'{mut_c["endings_count"]} total scripted endings', re.search(r'<div class="answer-box"[\s\S]*?</div>', end_html).group(0)),
         ("endings status", f'Showing {mut_c["endings_count"]} of {mut_c["endings_count"]} endings', re.search(r'<p class="table-status"[^>]*>.*?</p>', end_html).group(0)),
+        ("endings nuri step", f'Clear all {mut_c["nuri_endings_count"]} Nuri outcomes', re.search(r'id="master-save-heading"[\s\S]*?</section>', end_html).group(0)),
         ("choices status", f'Showing {mut_c["choice_count"]} of {mut_c["choice_count"]} choices', re.search(r'<p class="table-status"[^>]*>.*?</p>', ch_html).group(0)),
         ("chars status", f'Showing {mut_c["char_count"]} of {mut_c["char_count"]} characters', re.search(r'<p class="table-status"[^>]*>.*?</p>', char_html).group(0)),
     ]
