@@ -26,7 +26,7 @@ GA4_INLINE = """window.dataLayer = window.dataLayer || [];
     gtag('config', 'G-F98FBQ2ZGS');"""
 EXPECTED_GA4_SHA = "8229b0fdcaae360d0901806b926c9e14b524af14643ffa185848ee36984b24cd"
 
-CONTACT_EMAIL = "qsyhxw@gmail.com"
+CONTACT_EMAIL = "contact@megabonk.org"
 _DIM_CACHE = {}
 
 

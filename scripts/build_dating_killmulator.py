@@ -1308,7 +1308,7 @@ def build_contact(pages_cfg, data, counts, theme_v, js_v, updated_date):
     <h1>Contact Dating Killmulator Guide</h1>
     <p class="dk-meta-line"><span>lovemoneygame.cc · Updated {esc(updated_date)}</span></p>
     <p>{emblem}</p>
-    <p>Send Dating Killmulator corrections, patch updates, or site feedback to <a href="mailto:qsyhxw@gmail.com?subject=%5Bdating-killmulator%5D%20Guide%20correction">qsyhxw@gmail.com</a>.</p>
+    <p>Send Dating Killmulator corrections, patch updates, or site feedback to <a href="mailto:contact@megabonk.org?subject=%5Bdating-killmulator%5D%20Guide%20correction">contact@megabonk.org</a>.</p>
     <h2>Helpful Details to Include</h2>
     <ul>
       <li>The exact page URL on lovemoneygame.cc/dating-killmulator/</li>
