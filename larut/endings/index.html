@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Larut All 2 Endings Guide: Remorse Threshold &amp; Dual Save</title>
+  <meta name="description" content="Unlock both Larut endings (v1.1): exact remorse &gt;= 3 rule, all 5 scoring choices, single-save Menu #7 dual-ending method, and hidden shattered title screen.">
+  <link rel="canonical" href="https://lovemoneygame.cc/larut/endings/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Larut All 2 Endings Guide: Remorse Threshold &amp; Dual Save">
+  <meta property="og:description" content="Unlock both Larut endings (v1.1): exact remorse &gt;= 3 rule, all 5 scoring choices, single-save Menu #7 dual-ending method, and hidden shattered title screen.">
+  <meta property="og:url" content="https://lovemoneygame.cc/larut/endings/">
+  <meta property="og:image" content="https://lovemoneygame.cc/assets/larut/frames/cg-end2.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/larut/theme.css?v=b9d6510d">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830315294299920" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F98FBQ2ZGS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-F98FBQ2ZGS');
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Larut Guide","item":"https://lovemoneygame.cc/larut/"},{"@type":"ListItem","position":2,"name":"Endings Guide","item":"https://lovemoneygame.cc/larut/endings/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What exact score triggers the Remorse Ending vs. No Remorse Ending?","acceptedAnswer":{"@type":"Answer","text":"The game checks whether remorse is 3 or higher right after the climax in nbconfront. A score of 3 to 5 triggers the Remorse Ending (CG end2), while 0 to 2 triggers the No Remorse Ending (CG end1)."}},{"@type":"Question","name":"Can I get both Larut endings in a single playthrough?","acceptedAnswer":{"@type":"Answer","text":"Yes. Keep your remorse score at 2 entering Menu #7 (nbconfront), then save before deciding. Picking 'Ask her to tell you?' reaches 3 (Remorse), while reloading and picking 'It doesn't matter anyway.' stays at 2 (No Remorse)."}},{"@type":"Question","name":"Is there a secret third ending where Nyi Blorong survives?","acceptedAnswer":{"@type":"Answer","text":"No. In Larut v1.1, script.rpy contains only two ending labels (remorseful and noremorse), and all three killings occur regardless of which dialogue options you choose."}},{"@type":"Question","name":"How do I reset the shattered main menu screen back to normal?","acceptedAnswer":{"@type":"Answer","text":"Close Larut, open your Ren'Py save directory named Larut-1719989986, and delete or move the persistent file so persistent.end resets to False."}}]}</script>
+</head>
+<body class="larut-theme larut-guide" data-format="location">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="/larut/">
+        <img class="brand-mark" src="/assets/larut/icons/nav-download.webp" alt="" width="34" height="34">
+        <span class="brand-text">
+          <span class="brand-title">Larut</span>
+          <span class="brand-sub">Visual Novel Guide</span>
+        </span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="larut-nav">Menu</button>
+      <nav id="larut-nav" class="site-nav" aria-label="Larut guide navigation">
+        <a href="/larut/endings/" aria-current="page">Endings</a>
+        <a href="/larut/choices/">Choices</a>
+        <a href="/larut/cgs/">CG Guide</a>
+        <a href="/larut/characters/">Characters</a>
+        <a href="/larut/folklore/">Folklore</a>
+        <a href="/larut/download/">Download</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="guide-main">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/larut/">Larut Guide</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Endings Guide</span></nav>
+    <h1>Larut All 2 Endings &amp; Remorse Threshold Guide</h1>
+    <p class="byline"><span>Larut Guide · Updated 2026-12-24 · v1.1</span><span class="pill">Threshold: remorse &gt;= 3</span></p>
+    <div class="answer-box">
+      <span class="answer-label">Direct Answer</span>
+      <p>Larut has <strong>2 endings</strong> controlled by a single hidden integer variable (<code class="code-path">remorse</code>, max 5). Choose at least <strong>3 Listen / Ask options</strong> across Acts II–III to unlock the <strong>Remorse Ending</strong> (<code class="code-path">CG end2</code>); choose <strong>0 to 2</strong> to lock the <strong>No Remorse Ending</strong> (<code class="code-path">CG end1</code>). Save right before Menu #7 with <code class="code-path">remorse = 2</code> to branch into both endings from one save.</p>
+    </div>
+    <figure class="guide-figure">
+      <img src="/assets/larut/frames/cg-end2.webp" alt="Shattered mirror reflection artwork unlocked in the Larut Remorse Ending when remorse is 3 or higher" width="1200" height="675">
+    </figure>
+    <h2 id="ending-comparison">Remorse Ending vs. No Remorse Ending</h2>
+    <nav class="toc-bar" aria-label="On this page">
+      <a href="#ending-comparison">Both Endings Compared</a>
+      <a href="#remorse-points">All 5 Remorse Choices</a>
+      <a href="#remorse-simulator">Ending Calculator</a>
+      <a href="#dual-ending-save">Single-Save Dual-Ending Route</a>
+      <a href="#hidden-title-screen">Hidden Shattered Title Screen</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <p>Both routes share the same three palace killings and Kanjeng Ratu Kidul's eventual abdication. The split decides how Nyi Roro Kidul processes what she did once she inherits the South Sea throne.</p>
+    <div class="ending-grid">
+        <article class="ending-card" id="remorse-ending"><img src="/assets/larut/frames/cg-end2.webp" alt="Ending artwork for Remorse Ending (CG end2 — Shattered Mirror &amp; Reaching Hands)" width="1200" height="675" loading="lazy"><div class="ending-card-body"><h3>Remorse Ending</h3><span class="badge badge-gold">remorse &gt;= 3 (pick at least 3 of the 5 Listen / Ask options)</span><p><strong>Script Label:</strong> <code class="code-path">remorseful</code> · <strong>Audio:</strong> amb_sea.ogg (Ocean Waves Ambience)</p><p>After Kanjeng Ratu Kidul abdicates, Kandita rules alone as Kanjeng Ratu Roro Kidul, haunted nightly by bloodstains, guilt, and the faces of all three victims with no companion she can trust.</p><p><strong>Recommended for:</strong> Players who want the full political tragedy behind Pati Marjara, Jaka Aruwali, and Nyi Blorong.</p></div></article>
+        <article class="ending-card" id="no-remorse-ending"><img src="/assets/larut/frames/cg-end1.webp" alt="Ending artwork for No Remorse Ending (CG end1 — Cracked Mirror &amp; Cold Resolve)" width="1200" height="675" loading="lazy"><div class="ending-card-body"><h3>No Remorse Ending</h3><span class="badge badge-gold">remorse &lt;= 2 (pick 0, 1, or 2 Listen / Ask options)</span><p><strong>Script Label:</strong> <code class="code-path">noremorse</code> · <strong>Audio:</strong> Humming.ogg (Haunting Solo Humming)</p><p>After Kanjeng Ratu Kidul abdicates, Kandita buries her past completely and ascends as Kanjeng Ratu Nyi Roro Kidul, wielding cruelty, fear, and admiration as the only shield that keeps her throne secure.</p><p><strong>Recommended for:</strong> Players who lean fully into Kandita&#x27;s obsessive tunnel vision and ruthless ascension.</p></div></article>
+    </div>
+    <h2 id="remorse-points">All 5 Choices That Increase Remorse</h2>
+    <p>The prologue argument with Father (Menu #1) and the palace tour questions with Nyi Blorong (Menu #2) never change <code class="code-path">remorse</code>. Only the 5 eavesdropping and confrontation prompts below count toward the threshold (see the full <a href="/larut/choices/">all 7 choices walkthrough</a> for scene-by-scene context).</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Menu</th><th>Scene &amp; Act</th><th>+1 Remorse Option</th><th>+0 Option</th><th>Truth Revealed</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Menu #3</strong></td><td><code class="code-path">pmconvo</code> (Act II (Eavesdropping on Pati Marjara))</td><td><span class="badge badge-remorse">Listen more? (+1 remorse)</span></td><td><span class="badge badge-neutral">Leave it be? (+0)</span></td><td>Shows Pati Marjara is a blunt minister trying to warn the Queen about real unrest, not a cartoon traitor.</td></tr>
+          <tr><td><strong>Menu #4</strong></td><td><code class="code-path">afterpm</code> (Act II (After Pati Marjara&#x27;s Death))</td><td><span class="badge badge-remorse">Listen to them? (+1 remorse)</span></td><td><span class="badge badge-neutral">Leave them be? (+0)</span></td><td>Exposes the immediate fallout inside the court once Pati Marjara is no longer managing affairs and keeping rebels in check.</td></tr>
+          <tr><td><strong>Menu #5</strong></td><td><code class="code-path">nbcomb</code> (Act III (Jaka Aruwali&#x27;s Marriage Proposal))</td><td><span class="badge badge-remorse">Listen to them? (+1 remorse)</span></td><td><span class="badge badge-neutral">Leave it be? (+0)</span></td><td>Crucial lore reveal: Kanjeng Ratu Kidul is not disgusted by Jaka Aruwali&#x27;s courtship—she explicitly tells him she is not peeved and considers the territorial pact.</td></tr>
+          <tr><td><strong>Menu #6</strong></td><td><code class="code-path">jaafter</code> (Act III (After Jaka Aruwali&#x27;s Death))</td><td><span class="badge badge-remorse">Listen to them? (+1 remorse)</span></td><td><span class="badge badge-neutral">Leave them be? (+0)</span></td><td>Highlights how killing Jaka Aruwali destroys the South Sea&#x27;s last diplomatic escape route.</td></tr>
+          <tr><td><strong>Menu #7</strong></td><td><code class="code-path">nbconfront</code> (Climax (Confronting Nyi Blorong — Best Save Spot))</td><td><span class="badge badge-remorse">Ask her to tell you? (+1 remorse)</span></td><td><span class="badge badge-neutral">It doesn&#x27;t matter anyway. (+0)</span></td><td>The emotional core of Larut: Kandita silently admits &#x27;She was right&#x27;—yet still strikes. Save right here with remorse = 2 to branch into both endings from one save.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2 id="remorse-simulator">Interactive Remorse Ending Calculator</h2>
+      <div class="calc-box" data-remorse-calc data-remorse-threshold="3" data-remorse-max="5">
+        <div class="calc-head">
+          <h3>Test Your 5 Choices Against the remorse &gt;= 3 Cutoff</h3>
+          <div class="calc-actions">
+            <button type="button" class="btn btn-secondary" data-remorse-dual>Dual-Ending Setup (2/5)</button>
+            <button type="button" class="btn btn-secondary" data-remorse-reset>Reset (0/5)</button>
+          </div>
+        </div>
+        <div class="calc-grid">
+        <label class="calc-check"><input type="checkbox" data-remorse-point="3" checked><span><strong>#3 Listen more?</strong><small>pmconvo — Act II (Eavesdropping on Pati Marjara)</small></span></label>
+        <label class="calc-check"><input type="checkbox" data-remorse-point="4" checked><span><strong>#4 Listen to them?</strong><small>afterpm — Act II (After Pati Marjara&#x27;s Death)</small></span></label>
+        <label class="calc-check"><input type="checkbox" data-remorse-point="5" checked><span><strong>#5 Listen to them?</strong><small>nbcomb — Act III (Jaka Aruwali&#x27;s Marriage Proposal)</small></span></label>
+        <label class="calc-check"><input type="checkbox" data-remorse-point="6"><span><strong>#6 Listen to them?</strong><small>jaafter — Act III (After Jaka Aruwali&#x27;s Death)</small></span></label>
+        <label class="calc-check"><input type="checkbox" data-remorse-point="7"><span><strong>#7 Ask her to tell you?</strong><small>nbconfront — Climax (Confronting Nyi Blorong — Best Save Spot)</small></span></label>
+        </div>
+        <div class="calc-result" aria-live="polite">
+          <span class="calc-score" data-remorse-score>Remorse: 3 / 5</span>
+          <span class="calc-outcome" data-remorse-outcome>Locks Remorse Ending (CG end2, amb_sea.ogg) — Kandita inherits the throne haunted by guilt.</span>
+        </div>
+      </div>
+    <h2 id="dual-ending-save">Single-Save Dual-Ending Route (No Full Replay)</h2>
+    <p>Follow these five steps to unlock both endings and both exclusive finale CGs in a single 2–3 hour playthrough:</p>
+    <ol class="step-list">
+      <li>Across the earlier scoring prompts before <strong>Menu #7</strong>, pick exactly <strong>2</strong> +1 remorse options so your hidden score enters the final branch at <strong>2</strong>.</li>
+      <li>For every other scoring prompt before Menu #7, choose the +0 option so your counter stays at exactly <strong>2</strong>.</li>
+      <li>When <strong>Menu #7</strong> appears in <code class="code-path">nbconfront</code>, create a manual Ren'Py save before clicking either choice.</li>
+      <li>Pick <strong>"Ask her to tell you?"</strong> first to raise <code class="code-path">remorse</code> to <strong>3</strong> and finish the <strong>Remorse Ending</strong> (<code class="code-path">CG end2</code>).</li>
+      <li>Reload your Menu #7 save and pick <strong>"It doesn&#x27;t matter anyway."</strong> to stay at <strong>2</strong> and view the <strong>No Remorse Ending</strong> (<code class="code-path">CG end1</code>).</li>
+    </ol>
+    <div class="callout"><strong>Full-Lore Alternate Route:</strong> If you want every hidden dialogue line on your first run, save right before <strong>Menu #5</strong> (<code class="code-path">nbcomb</code>, at score 2), then pick all remaining +1 options to finish with 5/5 (Remorse Ending). Afterward, reload that pre-Menu #5 save, hold <code class="code-path">Ctrl</code> to skip read lines, and explicitly pick every remaining +0 option—<strong>"Leave it be?"</strong> at Menu #5, <strong>"Leave them be?"</strong> at Menu #6, <strong>"It doesn&#x27;t matter anyway."</strong> at Menu #7—so your score stays at 2/5 for the No Remorse Ending.</div>
+    <h2 id="hidden-title-screen">Hidden Main Menu Shift (persistent.end)</h2>
+    <p>Larut includes a permanent title screen transformation tied to <code class="code-path">persistent.end</code>. During the Pati Marjara death sequence inside <code class="code-path">pmconfront</code> (script line 1629), the script flips <code class="code-path">persistent.end = True</code>, replacing the intact sunset sea window (<code class="code-path">gui/main_menu.png</code>) with shattered night glass (<code class="code-path">gui/main_menu2.png</code>).</p>
+    <figure class="guide-figure">
+      <img src="/assets/larut/frames/main-menu-shift.webp" alt="Side-by-side comparison of Larut main menu intact sunset sea window before pmconfront versus shattered night glass after persistent.end triggers" width="1160" height="540" loading="lazy">
+      <figcaption>Before and after persistent.end flips to True during Act II (pmconfront). To restore the original sunset window, clear the persistent file documented in the <a href="/larut/download/#save-paths">Larut save folder guide</a>.</figcaption>
+    </figure>
+    <section id="faq" class="faq-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <article class="faq-item">
+        <h3>What exact score triggers the Remorse Ending vs. No Remorse Ending?</h3>
+        <p>The game checks whether remorse is 3 or higher right after the climax in nbconfront. A score of 3 to 5 triggers the Remorse Ending (CG end2), while 0 to 2 triggers the No Remorse Ending (CG end1).</p>
+      </article>
+      <article class="faq-item">
+        <h3>Can I get both Larut endings in a single playthrough?</h3>
+        <p>Yes. Keep your remorse score at 2 entering Menu #7 (nbconfront), then save before deciding. Picking &#x27;Ask her to tell you?&#x27; reaches 3 (Remorse), while reloading and picking &#x27;It doesn&#x27;t matter anyway.&#x27; stays at 2 (No Remorse).</p>
+      </article>
+      <article class="faq-item">
+        <h3>Is there a secret third ending where Nyi Blorong survives?</h3>
+        <p>No. In Larut v1.1, script.rpy contains only two ending labels (remorseful and noremorse), and all three killings occur regardless of which dialogue options you choose.</p>
+      </article>
+      <article class="faq-item">
+        <h3>How do I reset the shattered main menu screen back to normal?</h3>
+        <p>Close Larut, open your Ren&#x27;Py save directory named Larut-1719989986, and delete or move the persistent file so persistent.end resets to False.</p>
+      </article>
+      </div>
+    </section>
+    <section class="related-section" aria-label="Related Larut guides">
+      <h2>Related Larut Guides</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/larut/choices/"><strong>Walkthrough &amp; All 7 Choices</strong><span>Full 18-scene flow showing which 2 menus are flavor-only and which 5 prompts (4 Listen + 1 Ask) add +1 remorse.</span></a>
+        <a class="related-card" href="/larut/cgs/"><strong>All 9 CGs &amp; Unlock Table</strong><span>Searchable list of all 7 story-guaranteed CGs and 2 ending-exclusive mirrors, plus manual save tips.</span></a>
+        <a class="related-card" href="/larut/characters/"><strong>All 7 Characters Database</strong><span>Filterable cast roster with official portraits, dialogue line counts, faction roles, and fates across the South Sea court.</span></a>
+        <a class="related-card" href="/larut/folklore/"><strong>Story Explained &amp; Folklore</strong><span>How Larut separates Kanjeng Ratu Kidul from Kandita (Nyi Roro Kidul), plus what really caused the kingdom&#x27;s collapse.</span></a>
+        <a class="related-card" href="/larut/"><strong>Larut Guide Hub</strong><span>Return to the full South Sea visual novel index, status summary, and quick remorse checker.</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" data-reg="larut">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <strong>Larut Guide &amp; Wiki</strong>
+          <p>Unofficial Larut visual novel guide covering the remorse ending threshold, all choices, 9 CGs, cast database, Indonesian folklore context, and v1.1 downloads.</p>
+          <span class="footer-version">v1.1 (Windows / macOS / Linux / Android / HTML5)</span>
+        </div>
+        <div class="footer-col">
+          <h2>Guides &amp; Lore</h2>
+          <a href="/larut/endings/">Endings</a>
+          <a href="/larut/choices/">Choices</a>
+          <a href="/larut/folklore/">Folklore</a>
+        </div>
+        <div class="footer-col">
+          <h2>Database &amp; Support</h2>
+          <a href="/larut/cgs/">CG Guide</a>
+          <a href="/larut/characters/">Characters</a>
+          <a href="/larut/download/">Download</a>
+        </div>
+        <div class="footer-col">
+          <h2>Official Links</h2>
+          <a href="https://senjagames.itch.io/larut" target="_blank" rel="noopener noreferrer">Official itch.io Page</a>
+          <a href="https://senjagames.itch.io/larut/devlog/827813/version-11-presskit-and-android-release" target="_blank" rel="noopener noreferrer">Official v1.1 Release Notes</a>
+          <a href="https://www.youtube.com/watch?v=AypAWmt9CXs" target="_blank" rel="noopener noreferrer">Official Trailer (YouTube)</a>
+        </div>
+      </div>
+      <div class="footer-info">
+        <span>Unofficial fan guide. Not affiliated with or endorsed by Senja Games.</span>
+        <div class="footer-info-links">
+          <a href="/larut/about/">About</a>
+          <a href="/larut/contact/">Contact</a>
+          <a href="/privacy/#larut">Privacy</a>
+          <a href="/#more-games">More games</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script defer src="/assets/larut/larut-hub.js?v=9acc9adf"></script>
+</body>
+</html>
