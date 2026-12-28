@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "include": [
+    "/scripts",
+    "/scripts/*",
+    "/config",
+    "/config/*",
+    "/data",
+    "/data/*",
+    "/_private",
+    "/_private/*",
+    "/outputs",
+    "/outputs/*",
+    "/PAGE_REPORTS",
+    "/PAGE_REPORTS/*",
+    "/page_reports",
+    "/page_reports/*",
+    "/*.md",
+    "/*.py"
+  ],
+  "exclude": []
+}
