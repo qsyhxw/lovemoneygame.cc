@@ -56,6 +56,24 @@
         "/bloodmoney-18-plus-guide (版本日期、平台支持与更新说明)",
         "/lovemoney-vs-bloodmoney (两作对比与平台信息)"
       ]
+    },
+    {
+      "id": "rps-roblox-game",
+      "name": "Ragdoll Prison Sandbox 官方 Roblox Games API（名称、更新时间、服务器人数上限与描述变动）",
+      "type": "json",
+      "url": "https://games.roblox.com/v1/games?universeIds=10782050322",
+      "fields": [
+        "data.0.name",
+        "data.0.updated",
+        "data.0.maxPlayers",
+        "data.0.description"
+      ],
+      "affected": [
+        "/ragdoll-prison-sandbox/ (专区首页状态与模式总览)",
+        "/ragdoll-prison-sandbox/codes/ (兑换码系统上线与新码监测)",
+        "/ragdoll-prison-sandbox/gameplay-and-roles/ (新模式与沙盒道具更新)",
+        "/ragdoll-prison-sandbox/multiplayer-and-platforms/ (服务器人数上限变更监测)"
+      ]
     }
   ]
 }
