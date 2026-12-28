@@ -54,11 +54,6 @@
         "code": "TANKS",
         "actual_game": "Ragdoll Sandbox (Place 113398609378596)",
         "why_invalid": "Issued by another developer's military vehicle sandbox rather than Igloos's Ragdoll Prison Sandbox."
-      },
-      {
-        "code": "IRONGATE / BAYPORT CODES",
-        "actual_game": "Ragdoll Prison (Place 92528719214375)",
-        "why_invalid": "Community code trackers frequently mix up Ragdoll Prison (Irongate Island multiplayer game) with Igloos's Ragdoll Prison Sandbox."
       }
     ]
   },
@@ -77,7 +72,7 @@
       "related_mode": "General",
       "badge_url": "https://www.roblox.com/badges/2597585588805789/Welcome",
       "visual_cue": "Saluting blue-uniform Warden in front of a bright blue burst.",
-      "guide_note": "Official Roblox description is blank. Its 100.0% past-24h visitor win rate (221,581 daily awards) and title point to an entry-level join milestone."
+      "guide_note": "Official Roblox description is blank. Its top daily win rate and title point to an entry-level join milestone."
     },
     {
       "id": 3086333367856276,
@@ -93,7 +88,7 @@
       "related_mode": "Sandbox",
       "badge_url": "https://www.roblox.com/badges/3086333367856276/Air-Mail",
       "visual_cue": "Panicked orange-jumpsuit inmate flying through the air over a purple burst.",
-      "guide_note": "Official Roblox description is blank (64.6% past-24h visitor win rate). Artwork clue suggests an airborne ragdoll launch or throw milestone, though the exact trigger threshold is unconfirmed."
+      "guide_note": "Official Roblox description is blank. Artwork clue suggests an airborne ragdoll launch or throw milestone, though the exact trigger threshold is unconfirmed."
     },
     {
       "id": 2914597427315610,
@@ -109,7 +104,7 @@
       "related_mode": "Combat & Sandbox",
       "badge_url": "https://www.roblox.com/badges/2914597427315610/Seeing-Stars",
       "visual_cue": "Dazed inmate with three spinning yellow stars over their head on a red burst.",
-      "guide_note": "Official Roblox description is blank (31.1% past-24h visitor win rate). Artwork clue points to stunning or knocking out a ragdoll, though exact trigger rules are not officially published."
+      "guide_note": "Official Roblox description is blank. Artwork clue points to stunning or knocking out a ragdoll, though exact trigger rules are not officially published."
     },
     {
       "id": 2503247089194467,
@@ -125,7 +120,7 @@
       "related_mode": "Warden",
       "badge_url": "https://www.roblox.com/badges/2503247089194467/Back-Behind-Bars",
       "visual_cue": "Silver handcuffs hanging directly in front of dark iron cell bars.",
-      "guide_note": "Official Roblox description is blank (30.0% past-24h visitor win rate). Artwork clue aligns with the Warden loop of handcuffing and escorting inmates to cells, though exact unlock criteria are unconfirmed."
+      "guide_note": "Official Roblox description is blank. Artwork clue aligns with the Warden loop of handcuffing and escorting inmates to cells, though exact unlock criteria are unconfirmed."
     },
     {
       "id": 2066804320073686,
@@ -141,7 +136,7 @@
       "related_mode": "Sandbox",
       "badge_url": "https://www.roblox.com/badges/2066804320073686/King-of-the-Court",
       "visual_cue": "Orange basketball wearing a jeweled golden crown on a crimson burst.",
-      "guide_note": "Official Roblox description is blank (1.9% past-24h visitor win rate; 8,645 total awards). The crowned basketball artwork suggests a yard basketball milestone, though the exact score or win requirement is not officially published."
+      "guide_note": "Official Roblox description is blank. The crowned basketball artwork suggests a yard basketball milestone, though the exact score or win requirement is not officially published."
     }
   ],
   "roles": [

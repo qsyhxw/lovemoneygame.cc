@@ -515,9 +515,14 @@ def build_hub(pages_cfg: dict, data: dict, counts: dict, theme_v: str, hub_v: st
             "Igloos has not announced a code redemption menu yet, and codes like MILITARY or TANKS belong to Ragdoll Sandbox."
         )
     elif counts["active_code_count"] == 0:
-        codes_faq_ans = (
-            f"There are 0 active codes as of {data['codes']['updated']}. All previously announced codes have expired."
-        )
+        if counts["expired_code_count"] > 0:
+            codes_faq_ans = (
+                f"There are 0 active codes as of {data['codes']['updated']}. All previously announced codes have expired."
+            )
+        else:
+            codes_faq_ans = (
+                f"There are 0 active codes listed yet as of {data['codes']['updated']}. No active or expired codes have been posted so far."
+            )
     else:
         codes_faq_ans = (
             f"There are {counts['active_code_count']} active code(s) listed by the developer as of {data['codes']['updated']}."
@@ -617,6 +622,7 @@ def build_hub(pages_cfg: dict, data: dict, counts: dict, theme_v: str, hub_v: st
         "          </a>"
     )
 
+    live_badge_slugs = {b["slug"] for b in data["badges"]}
     role_tabs = []
     role_panels = []
     for idx, role in enumerate(data["roles"]):
@@ -627,6 +633,11 @@ def build_hub(pages_cfg: dict, data: dict, counts: dict, theme_v: str, hub_v: st
             f'        <button type="button" class="role-tab" role="tab" aria-selected="{sel}" tabindex="{tabindex}" data-role-tab="{esc(role["id"])}">{esc(role["name"])}</button>'
         )
         acts = "\n".join(f"            <li>{esc(a)}</li>" for a in role["actions"])
+        badge_btn = (
+            f'\n            <a class="btn btn-ghost" href="/ragdoll-prison-sandbox/badges/?badge={esc(role["badge_slug"])}">Related Badge</a>'
+            if role.get("badge_slug") in live_badge_slugs
+            else '\n            <a class="btn btn-ghost" href="/ragdoll-prison-sandbox/badges/">All Badges</a>'
+        )
         role_panels.append(
             f'      <div class="role-panel" role="tabpanel" data-role-panel="{esc(role["id"])}"{hidden_attr}>\n'
             '        <div class="prose">\n'
@@ -634,8 +645,8 @@ def build_hub(pages_cfg: dict, data: dict, counts: dict, theme_v: str, hub_v: st
             f'          <p>{esc(role["tagline"])}</p>\n'
             f'          <ul class="steps-list">\n{acts}\n          </ul>\n'
             '          <div class="btn-row">\n'
-            f'            <a class="btn btn-secondary" href="/ragdoll-prison-sandbox/gameplay-and-roles/#{esc(role["id"])}">Full {esc(role["name"])} Guide</a>\n'
-            f'            <a class="btn btn-ghost" href="/ragdoll-prison-sandbox/badges/?badge={esc(role["badge_slug"])}">Related Badge</a>\n'
+            f'            <a class="btn btn-secondary" href="/ragdoll-prison-sandbox/gameplay-and-roles/#{esc(role["id"])}">Full {esc(role["name"])} Guide</a>'
+            f"{badge_btn}\n"
             "          </div>\n"
             "        </div>\n"
             '        <div class="role-panel-media">\n'
@@ -1010,11 +1021,11 @@ def build_codes(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: s
             'experience page is accessible without buying Robux passes.'
         )
     else:
-        gp_clause = f'the official Roblox store lists <strong>{counts["game_passes_count"]} paid Game Pass(es)</strong>.'
-        gp_faq_ans = f"Yes. The official Roblox store lists {counts['game_passes_count']} paid Game Pass(es) for Ragdoll Prison Sandbox."
-        gp_fig_caption = f"Official artwork for Ragdoll Prison Sandbox ({counts['game_passes_count']} paid Game Pass(es) currently listed on Roblox)."
+        gp_clause = f'the base game is free to launch while the official Roblox store lists <strong>{counts["game_passes_count"]} optional paid Game Pass(es)</strong>.'
+        gp_faq_ans = f"The base game is free to launch on Roblox, and the official store lists {counts['game_passes_count']} optional paid Game Pass(es) for Ragdoll Prison Sandbox."
+        gp_fig_caption = f"Official artwork for Ragdoll Prison Sandbox ({counts['game_passes_count']} optional paid Game Pass(es) currently listed on Roblox)."
         gp_store_body = (
-            f'The Roblox Store currently lists <strong>{counts["game_passes_count"]} paid Game Pass(es)</strong> '
+            f'The base experience is free to join, and the Roblox Store currently lists <strong>{counts["game_passes_count"]} optional paid Game Pass(es)</strong> '
             f'under Universe ID {meta["universe_id"]}. Check pass descriptions on the official Roblox Store tab before purchasing.'
         )
 
@@ -1046,6 +1057,11 @@ def build_codes(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: s
             f"As of {code_updated}, no official promo codes are listed for Ragdoll Prison Sandbox ({counts['active_code_count']} active), and no code redemption menu has been announced."
         )
     elif len(active_list) == 0:
+        zero_note = (
+            "All previously listed rewards have expired"
+            if len(expired_list) > 0
+            else "No active or expired codes have been posted yet"
+        )
         answer_html = (
             f'<p><strong>0 active codes</strong> are available right now ({esc(code_updated)}). '
             "The in-game redemption menu is active, and newly released rewards will appear below when Igloos posts the next drop.</p>"
@@ -1053,7 +1069,7 @@ def build_codes(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: s
         active_rows = (
             '          <tr>\n'
             '            <td><span class="code-chip">NO ACTIVE CODES</span></td>\n'
-            '            <td>All previously listed rewards have expired</td>\n'
+            f'            <td>{esc(zero_note)}</td>\n'
             f'            <td>{esc(code_updated)}</td>\n'
             '            <td>Await next Igloos drop</td>\n'
             "          </tr>"
@@ -1069,7 +1085,7 @@ def build_codes(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: s
             "    </section>"
         )
         faq_active_answer = (
-            f"There are 0 active codes right now as of {code_updated}. Watch the official Roblox listing or Igloos group for the next drop."
+            f"There are 0 active codes right now as of {code_updated}. {zero_note}; watch the official Roblox listing or Igloos group for the next drop."
         )
     else:
         answer_html = (
@@ -1140,7 +1156,7 @@ def build_codes(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: s
             None,
         ),
         (
-            "Does Ragdoll Prison Sandbox require Robux or paid Game Passes?",
+            "Does Ragdoll Prison Sandbox have paid Game Passes?",
             gp_faq_ans,
             None,
         ),
@@ -1200,7 +1216,7 @@ def build_codes(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: s
             "    </figure>",
             expired_section,
             '    <section id="wrong-game-codes" class="content-section">',
-            f'      <h2>{counts["wrong_code_count"]} Misattributed Codes From Other Games (Skip These)</h2>',
+            f'      <h2>{counts["wrong_code_count"]} Misattributed Codes From Ragdoll Sandbox (Skip These)</h2>',
             '      <p class="prose">Because multiple Roblox games share the words Ragdoll, Prison, and Sandbox, external lists often copy codes from different Place IDs. Avoid wasting time on the unrelated entries below.</p>',
             '      <div class="table-scroll">',
             '        <table class="rps-table">',
@@ -1209,6 +1225,9 @@ def build_codes(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: s
             *wrong_rows,
             "          </tbody>",
             "        </table>",
+            "      </div>",
+            '      <div class="callout">',
+            '        <strong>Also do not mix up Ragdoll Prison (Place 92528719214375):</strong> Guides mentioning Irongate Island, Bayport City, bank heists, or multiplayer crews describe a separate Roblox game rather than Igloos\'s Ragdoll Prison Sandbox.',
             "      </div>",
             "    </section>",
             redeem_section,
@@ -1887,14 +1906,14 @@ def run_self_test():
                 raise RuntimeError(f"Unescaped '<' in JSON-LD of {rel}")
             json.loads(raw_ld)
 
-    # 2. Mutation A: drop king-of-the-court and 1 sandbox item -> verify zero stale text across all pages
+    # 2. Mutation A: drop king-of-the-court & seeing-stars, tweak remaining badge values -> verify zero stale text/links
     mut_data = copy.deepcopy(data)
-    mut_data["badges"] = [b for b in mut_data["badges"] if b["slug"] != "king-of-the-court"]
+    mut_data["badges"] = [b for b in mut_data["badges"] if b["slug"] not in ("king-of-the-court", "seeing-stars")]
     mut_data["sandbox_items"].pop()
     mut_counts, mut_outputs = render_all(pages_cfg, mut_data, theme_v, hub_v, js_v, updated, updated + "T12:00:00Z")
     mut_by_file = dict(mut_outputs)
 
-    if mut_counts["badge_count"] != counts["badge_count"] - 1:
+    if mut_counts["badge_count"] != counts["badge_count"] - 2:
         raise RuntimeError("Badge count did not decrement on mutation")
     if mut_counts["rarest_badge_name"] != "Back Behind Bars":
         raise RuntimeError(f"Expected new rarest Back Behind Bars, got {mut_counts['rarest_badge_name']}")
@@ -1903,8 +1922,20 @@ def run_self_test():
     for stale in ("King of the Court", "crowned basketball", "all five badges"):
         if stale.lower() in badges_html.lower():
             raise RuntimeError(f"Badges page leaked stale deleted-badge copy: {stale}")
-    if f"all {mut_counts['badge_count']} badges" not in badges_html.lower():
-        raise RuntimeError("Badges page FAQ/body failed dynamic badge count")
+    hub_mut = mut_by_file["ragdoll-prison-sandbox/index.html"]
+    if "?badge=seeing-stars" in hub_mut:
+        raise RuntimeError("Hub role panel leaked deleted ?badge=seeing-stars link")
+
+    # 2b. Numeric value update mutation: change King of the Court rarity/total and verify old numbers vanish
+    num_data = copy.deepcopy(data)
+    for b in num_data["badges"]:
+        if b["slug"] == "king-of-the-court":
+            b["rarity_pct"] = 2.5
+            b["awarded_total"] = 9999
+    _, num_outputs = render_all(pages_cfg, num_data, theme_v, hub_v, js_v, updated, updated + "T12:00:00Z")
+    num_badges_html = dict(num_outputs)["ragdoll-prison-sandbox/badges/index.html"]
+    if "2.5%" not in num_badges_html or "9,999" not in num_badges_html or "1.9%" in num_badges_html or "8,645" in num_badges_html:
+        raise RuntimeError("Badges numeric mutation leaked stale 1.9% or 8,645 values")
 
     gp_html = mut_by_file["ragdoll-prison-sandbox/gameplay-and-roles/index.html"]
     if "King of the Court" in gp_html or "1.9%" in gp_html:
@@ -1930,16 +1961,26 @@ def run_self_test():
         raise RuntimeError("Multiplayer comparison table failed max_players=2 dynamic derivation")
 
     codes_gp = mp_by_file["ragdoll-prison-sandbox/codes/index.html"]
-    if "0 paid Game Passes" in codes_gp or "1 paid Game Pass(es)" not in codes_gp:
+    if "0 paid Game Passes" in codes_gp or "1 optional paid Game Pass(es)" not in codes_gp:
         raise RuntimeError("Codes page failed game_passes_count=1 dynamic derivation")
 
-    # 4. Tri-state codes full-HTML + JSON-LD conflict scan (00 Generator Contract #8)
+    # 4. Tri-state codes full-HTML + JSON-LD conflict scan (including empty-history live=True)
     c_off = copy.deepcopy(data)
     c_off["codes"]["system_live"] = False
     _, out_off = render_all(pages_cfg, c_off, theme_v, hub_v, js_v, updated, updated + "T12:00:00Z")
     html_off = dict(out_off)["ragdoll-prison-sandbox/codes/index.html"]
     if "NONE LISTED" not in html_off:
         raise RuntimeError("State A (system_live=False) missing NONE LISTED")
+
+    c_empty_hist = copy.deepcopy(data)
+    c_empty_hist["codes"]["system_live"] = True
+    c_empty_hist["codes"]["active"] = []
+    c_empty_hist["codes"]["expired"] = []
+    _, out_eh = render_all(pages_cfg, c_empty_hist, theme_v, hub_v, js_v, updated, "2026-12-28T12:00:00Z")
+    for rel_eh in ("ragdoll-prison-sandbox/index.html", "ragdoll-prison-sandbox/codes/index.html"):
+        h_eh = dict(out_eh)[rel_eh]
+        if "previously announced codes have expired" in h_eh.lower() or "previously listed rewards have expired" in h_eh.lower():
+            raise RuntimeError(f"Empty-history system_live=True leaked expired-codes claim in {rel_eh}")
 
     c_zero = copy.deepcopy(data)
     c_zero["codes"]["system_live"] = True
