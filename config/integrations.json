@@ -102,7 +102,12 @@
         "wiki/lovemoney-soap-scene/index.html",
         "wiki/lovemoney-true-ending/index.html",
         "wiki/lovemoney-uncensored/index.html",
-        "wiki/toby-harvington/index.html"
+        "wiki/toby-harvington/index.html",
+        "ragdoll-prison-sandbox/badges/index.html",
+        "ragdoll-prison-sandbox/codes/index.html",
+        "ragdoll-prison-sandbox/gameplay-and-roles/index.html",
+        "ragdoll-prison-sandbox/index.html",
+        "ragdoll-prison-sandbox/multiplayer-and-platforms/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -525,7 +530,14 @@
         "wiki/lovemoney-all-endings/index.html",
         "wiki/lovemoney-itch-io/index.html",
         "wiki/lovemoney-uncensored/index.html",
-        "wiki/toby-harvington/index.html"
+        "wiki/toby-harvington/index.html",
+        "ragdoll-prison-sandbox/about/index.html",
+        "ragdoll-prison-sandbox/badges/index.html",
+        "ragdoll-prison-sandbox/codes/index.html",
+        "ragdoll-prison-sandbox/contact/index.html",
+        "ragdoll-prison-sandbox/gameplay-and-roles/index.html",
+        "ragdoll-prison-sandbox/index.html",
+        "ragdoll-prison-sandbox/multiplayer-and-platforms/index.html"
       ],
       "exclude": [],
       "checks": [
@@ -1195,6 +1207,35 @@
         {
           "attrs": {
             "src": "/assets/larut/larut-hub.js?v=9acc9adf"
+          },
+          "boolean_attrs": [
+            "defer"
+          ],
+          "count": 1,
+          "location": "body",
+          "tag": "script"
+        }
+      ]
+    },
+    {
+      "id": "rps-hub-js",
+      "kind": "functional",
+      "enabled": true,
+      "authorization": "2026-12-28 Ragdoll Prison Sandbox GAME_HUB launch: local mobile navigation, role switcher, badge filter/checklist, and copy fallback script.",
+      "include": [
+        "ragdoll-prison-sandbox/about/index.html",
+        "ragdoll-prison-sandbox/badges/index.html",
+        "ragdoll-prison-sandbox/codes/index.html",
+        "ragdoll-prison-sandbox/contact/index.html",
+        "ragdoll-prison-sandbox/gameplay-and-roles/index.html",
+        "ragdoll-prison-sandbox/index.html",
+        "ragdoll-prison-sandbox/multiplayer-and-platforms/index.html"
+      ],
+      "exclude": [],
+      "checks": [
+        {
+          "attrs": {
+            "src": "/assets/ragdoll-prison-sandbox/rps-hub.js?v=c486efb4"
           },
           "boolean_attrs": [
             "defer"
