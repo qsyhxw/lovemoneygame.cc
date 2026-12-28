@@ -1,0 +1,297 @@
+{
+  "game": "Ragdoll Prison Sandbox",
+  "slug": "ragdoll-prison-sandbox",
+  "updated": "2026-12-28",
+  "meta": {
+    "universe_id": 10782050322,
+    "root_place_id": 85630198091526,
+    "official_url": "https://www.roblox.com/games/85630198091526/Ragdoll-Prison-Sandbox",
+    "group_name": "Igloos",
+    "group_id": 5667958,
+    "group_url": "https://www.roblox.com/communities/5667958",
+    "group_owner": "Randy_Moss",
+    "group_members": 3025,
+    "created_date": "2026-12-07",
+    "last_updated_date": "2026-12-27",
+    "verified_date": "2026-12-28",
+    "genre": "Simulation",
+    "subgenre": "Physics Sim",
+    "maturity": "Mild (Ages 9+)",
+    "avatar_type": "MorphToR15",
+    "price_label": "Free on Roblox",
+    "max_players": 1,
+    "private_servers": false,
+    "voice_chat": false,
+    "camera_support": false,
+    "game_passes_count": 0,
+    "social_links_listed": false,
+    "active_players_snapshot": 1253,
+    "visits_snapshot": 1420309,
+    "favorites_snapshot": 4241,
+    "upvotes": 523,
+    "downvotes": 159,
+    "peak_players": 3675,
+    "peak_date": "2026-12-25",
+    "seven_day_avg": 1255,
+    "sim_rank": 559,
+    "sim_total": 8818,
+    "all_rank": 1479,
+    "all_total": 20215
+  },
+  "codes": {
+    "system_live": false,
+    "updated": "2026-12-28",
+    "active": [],
+    "expired": [],
+    "wrong_game_codes": [
+      {
+        "code": "SANDBOX",
+        "actual_game": "Ragdoll Sandbox (Military & Vehicles)",
+        "why_invalid": "Belongs to a separate Roblox military ragdoll experience; not accepted in Igloos's Ragdoll Prison Sandbox."
+      },
+      {
+        "code": "MILITARY",
+        "actual_game": "Ragdoll Sandbox (Military & Vehicles)",
+        "why_invalid": "Issued for another physics sandbox with tanks and firearms rather than Ragdoll Prison Sandbox."
+      },
+      {
+        "code": "TANKS",
+        "actual_game": "Ragdoll Sandbox (Military & Vehicles)",
+        "why_invalid": "From a different developer's vehicle update; Ragdoll Prison Sandbox has no code redemption menu as of 2026-12-28."
+      },
+      {
+        "code": "IRONGATE / BAYPORT CODES",
+        "actual_game": "Ragdoll Prison (Irongate Island)",
+        "why_invalid": "Community guides often mix up Ragdoll Prison (multiplayer prison-life game) with Ragdoll Prison Sandbox (solo physics sandbox)."
+      }
+    ]
+  },
+  "badges": [
+    {
+      "id": 2597585588805789,
+      "slug": "welcome",
+      "name": "Welcome!",
+      "icon": "/assets/ragdoll-prison-sandbox/icons/badge-welcome.webp",
+      "rarity_pct": 100.0,
+      "tier": "Free",
+      "past_day": 221581,
+      "awarded_total": 1042167,
+      "created": "2026-12-16",
+      "official_desc_present": false,
+      "related_mode": "General",
+      "badge_url": "https://www.roblox.com/badges/2597585588805789/Welcome",
+      "visual_cue": "Saluting blue-uniform Warden in front of a bright blue burst.",
+      "guide_note": "Entry badge awarded at 100.0% win rate when you join Ragdoll Prison Sandbox on Roblox."
+    },
+    {
+      "id": 3086333367856276,
+      "slug": "air-mail",
+      "name": "Air Mail",
+      "icon": "/assets/ragdoll-prison-sandbox/icons/badge-air-mail.webp",
+      "rarity_pct": 64.6,
+      "tier": "Easy",
+      "past_day": 50211,
+      "awarded_total": 244446,
+      "created": "2026-12-16",
+      "official_desc_present": false,
+      "related_mode": "Sandbox",
+      "badge_url": "https://www.roblox.com/badges/3086333367856276/Air-Mail",
+      "visual_cue": "Panicked orange-jumpsuit inmate flying through the air over a purple burst.",
+      "guide_note": "Second most common badge (64.6%). Official Roblox badge description is blank; icon and game description align with launching or throwing ragdoll inmates through the air."
+    },
+    {
+      "id": 2914597427315610,
+      "slug": "seeing-stars",
+      "name": "Seeing Stars",
+      "icon": "/assets/ragdoll-prison-sandbox/icons/badge-seeing-stars.webp",
+      "rarity_pct": 31.1,
+      "tier": "Moderate",
+      "past_day": 24178,
+      "awarded_total": 116914,
+      "created": "2026-12-16",
+      "official_desc_present": false,
+      "related_mode": "Combat & Sandbox",
+      "badge_url": "https://www.roblox.com/badges/2914597427315610/Seeing-Stars",
+      "visual_cue": "Dazed inmate with three spinning yellow stars over their head on a red burst.",
+      "guide_note": "Earned by 31.1% of players. Official badge description is blank; visual cue points to knocking out or stunning a ragdoll character during riots, boxing, or trap impacts."
+    },
+    {
+      "id": 2503247089194467,
+      "slug": "back-behind-bars",
+      "name": "Back Behind Bars",
+      "icon": "/assets/ragdoll-prison-sandbox/icons/badge-back-behind-bars.webp",
+      "rarity_pct": 30.0,
+      "tier": "Challenging",
+      "past_day": 23338,
+      "awarded_total": 127182,
+      "created": "2026-12-16",
+      "official_desc_present": false,
+      "related_mode": "Warden",
+      "badge_url": "https://www.roblox.com/badges/2503247089194467/Back-Behind-Bars",
+      "visual_cue": "Silver handcuffs hanging directly in front of dark iron cell bars.",
+      "guide_note": "Earned by 30.0% of players. Official badge description is blank; matches the core Warden loop of handcuffing an inmate and escorting them back into a prison cell."
+    },
+    {
+      "id": 2066804320073686,
+      "slug": "king-of-the-court",
+      "name": "King of the Court",
+      "icon": "/assets/ragdoll-prison-sandbox/icons/badge-king-of-court.webp",
+      "rarity_pct": 1.9,
+      "tier": "Insane",
+      "past_day": 1496,
+      "awarded_total": 8645,
+      "created": "2026-12-16",
+      "official_desc_present": false,
+      "related_mode": "Sandbox",
+      "badge_url": "https://www.roblox.com/badges/2066804320073686/King-of-the-Court",
+      "visual_cue": "Orange basketball wearing a jeweled golden crown on a crimson burst.",
+      "guide_note": "Rarest badge in the game (1.9% win rate; only 8,645 total awards). Official badge description is blank; icon ties directly to the prison yard basketball activity listed in the official description."
+    }
+  ],
+  "roles": [
+    {
+      "id": "warden",
+      "name": "Warden",
+      "tagline": "Run the facility, manage NPC prisoners, and enforce lockdowns.",
+      "image": "/assets/ragdoll-prison-sandbox/promo/rps-warden-arrest.webp",
+      "image_alt": "First-person Warden view holding silver handcuffs in front of a surrendering orange-jumpsuit inmate in the prison yard",
+      "badge_slug": "back-behind-bars",
+      "actions": [
+        "Control the prison schedule and call facility-wide lockdowns.",
+        "Handcuff unruly NPC inmates and escort them back to their cells.",
+        "Cook meals and manage your prisoner population across daily routines.",
+        "Switch teams anytime without leaving your solo server."
+      ]
+    },
+    {
+      "id": "inmate",
+      "name": "Inmate",
+      "tagline": "Break cell bars, spark riots, and test how reactive NPCs respond.",
+      "image": "/assets/ragdoll-prison-sandbox/icons/badge-seeing-stars.webp",
+      "image_alt": "Official Seeing Stars badge showing a stunned orange-jumpsuit inmate",
+      "badge_slug": "seeing-stars",
+      "actions": [
+        "Punch through your cell bars to stage a prison breakout.",
+        "Start a full prison riot and trigger physics chain reactions with nearby NPCs.",
+        "Cause facility chaos and test how guards and fellow inmates react.",
+        "Flip back to Warden or open sandbox toys whenever you want."
+      ]
+    },
+    {
+      "id": "sandbox",
+      "name": "Sandbox",
+      "tagline": "Grab, drag, mutate, launch, and throw ragdolls into wild set-pieces.",
+      "image": "/assets/ragdoll-prison-sandbox/promo/rps-sandbox-tools.webp",
+      "image_alt": "Warden lifting an inmate with a yellow grab beam surrounded by a frying pan, spring, boxing glove, green mutation flask, basketball, and banana peel",
+      "badge_slug": "air-mail",
+      "actions": [
+        "Grab, drag, and throw reactive ragdoll NPCs across the yard.",
+        "Experiment with crazy traps and green-flask mutations.",
+        "Feed inmates to a T-Rex or a shark inside the sandbox hazards.",
+        "Play basketball, drive vehicles, and challenge Big Max."
+      ]
+    }
+  ],
+  "sandbox_items": [
+    {
+      "slug": "handcuffs",
+      "name": "Warden Handcuffs",
+      "category": "Warden Gear",
+      "evidence": "Official description & thumbnail 1",
+      "use": "Restrain NPC inmates and escort them back behind cell bars."
+    },
+    {
+      "slug": "grab-beam",
+      "name": "Ragdoll Grab & Throw Beam",
+      "category": "Physics Tool",
+      "evidence": "Official description & thumbnail 2",
+      "use": "Lift, drag, and fling ragdolls through the air or into traps and enclosures."
+    },
+    {
+      "slug": "cooking-pan",
+      "name": "Meal Cooking (Frying Pan)",
+      "category": "Warden Duty",
+      "evidence": "Official description & thumbnail 2",
+      "use": "Cook meals as Warden while managing inmate routines."
+    },
+    {
+      "slug": "traps-spring-banana",
+      "name": "Spring & Banana Peel Traps",
+      "category": "Sandbox Traps",
+      "evidence": "Official description & thumbnail 2",
+      "use": "Set up comic ragdoll slips, bounces, and airborne chain reactions."
+    },
+    {
+      "slug": "boxing-glove",
+      "name": "Boxing Glove & Cell Punches",
+      "category": "Combat Tool",
+      "evidence": "Official description & thumbnail 2",
+      "use": "Punch through cell bars during breakouts or launch knockout blows in riots."
+    },
+    {
+      "slug": "mutation-flask",
+      "name": "Mutations (Green Potion Flask)",
+      "category": "Sandbox Experiment",
+      "evidence": "Official description & thumbnail 2",
+      "use": "Trigger chaotic mutations on ragdoll NPCs during sandbox testing."
+    },
+    {
+      "slug": "basketball-court",
+      "name": "Yard Basketball & Court",
+      "category": "Mini-Game",
+      "evidence": "Official description, thumbnail 2 & King of the Court badge",
+      "use": "Play basketball in the yard; tied to the rarest 1.9% King of the Court badge."
+    },
+    {
+      "slug": "apex-hazards",
+      "name": "T-Rex, Shark, Vehicles & Big Max",
+      "category": "Sandbox Set-Pieces",
+      "evidence": "Official game description",
+      "use": "Feed inmates to a T-Rex or shark, drive vehicles around the grounds, and challenge Big Max."
+    }
+  ],
+  "similar_games": [
+    {
+      "title": "Ragdoll Prison Sandbox",
+      "creator": "Igloos (Group 5667958)",
+      "server_mode": "Solo only (Max Players: 1)",
+      "setting": "Single-player prison yard with T-Rex, shark, basketball court, vehicles & Big Max",
+      "codes_status": "No active codes or Game Passes as of 2026-12-28",
+      "badges_sample": "Welcome!, Air Mail, Seeing Stars, Back Behind Bars, King of the Court",
+      "is_target": true
+    },
+    {
+      "title": "Ragdoll Prison",
+      "creator": "Ragdoll Prison Game",
+      "server_mode": "Story + Online Multiplayer Alpha",
+      "setting": "Irongate Island prison routines + Bayport City bank/museum heists and gangs",
+      "codes_status": "Separate game; guides for Irongate/Bayport do not apply here",
+      "badges_sample": "First Knockout, First Shift, Survived Day One",
+      "is_target": false
+    },
+    {
+      "title": "Ragdoll Sandbox",
+      "creator": "Separate Roblox creator (Military / Vehicles)",
+      "server_mode": "Destruction & vehicle sandbox",
+      "setting": "Military weapons, tanks, helicopters, and explosive testing maps",
+      "codes_status": "Source of SANDBOX / MILITARY / TANKS codes often misattributed online",
+      "badges_sample": "Unrelated military sandbox milestones",
+      "is_target": false
+    }
+  ],
+  "daily_trend": [
+    { "date": "2026-12-20", "avg_players": 96, "peak_players": 123, "visits_gained": "+24.2K", "favorites_gained": "+103" },
+    { "date": "2026-12-21", "avg_players": 222, "peak_players": 363, "visits_gained": "+28.5K", "favorites_gained": "+117" },
+    { "date": "2026-12-22", "avg_players": 396, "peak_players": 624, "visits_gained": "+57.9K", "favorites_gained": "+187" },
+    { "date": "2026-12-23", "avg_players": 918, "peak_players": 1521, "visits_gained": "+120K", "favorites_gained": "+363" },
+    { "date": "2026-12-24", "avg_players": 1433, "peak_players": 2589, "visits_gained": "+195K", "favorites_gained": "+514" },
+    { "date": "2026-12-25", "avg_players": 2079, "peak_players": 3675, "visits_gained": "+288K", "favorites_gained": "+795" },
+    { "date": "2026-12-26", "avg_players": 1704, "peak_players": 2581, "visits_gained": "+263K", "favorites_gained": "+723" },
+    { "date": "2026-12-27", "avg_players": 2033, "peak_players": 2646, "visits_gained": "+314K", "favorites_gained": "+871" }
+  ],
+  "soundtrack": [
+    { "title": "Catching the Tail (b)", "artist": "Juice Music" },
+    { "title": "Playing it Straight (b)", "artist": "Juice Music" },
+    { "title": "Snappy Clappy (c)", "artist": "Juice Music" }
+  ]
+}

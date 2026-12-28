@@ -1,0 +1,160 @@
+{
+  "game": "Ragdoll Prison Sandbox",
+  "slug": "ragdoll-prison-sandbox",
+  "hub_url": "/ragdoll-prison-sandbox/",
+  "site_url": "https://lovemoneygame.cc",
+  "version": "Roblox Build (Updated 2026-12-27)",
+  "updated": "2026-12-28",
+  "footer": {
+    "tagline": "Unofficial Ragdoll Prison Sandbox Roblox guide covering all {badge_count} official badges, code & Game Pass status, solo server specs, Warden vs Inmate modes, and same-name game checks.",
+    "disclaimer": "Unofficial fan guide. Not affiliated with or endorsed by Igloos or Roblox Corporation.",
+    "version": "Roblox Place 85630198091526 · Updated {last_updated_date}",
+    "official": [
+      { "label": "Official Roblox Experience", "url": "https://www.roblox.com/games/85630198091526/Ragdoll-Prison-Sandbox" },
+      { "label": "Igloos Roblox Community", "url": "https://www.roblox.com/communities/5667958" }
+    ],
+    "info": [
+      { "label": "About", "url": "/ragdoll-prison-sandbox/about/" },
+      { "label": "Contact", "url": "/ragdoll-prison-sandbox/contact/" },
+      { "label": "Privacy", "url": "/privacy/#ragdoll-prison-sandbox" },
+      { "label": "More games", "url": "/#more-games" }
+    ]
+  },
+  "latest_updates": [
+    {
+      "date": "2026-12-28",
+      "title": "All {badge_count} Official Badges & {rarest_badge_pct}% Rarity Tracker",
+      "url": "/ragdoll-prison-sandbox/badges/",
+      "note": "Added live official win rates, daily unlock volume, and a local checklist for all {badge_count} badges including {rarest_badge_name}."
+    },
+    {
+      "date": "2026-12-28",
+      "title": "Codes Status ({active_code_count} Active) & {game_passes_count} Game Passes Check",
+      "url": "/ragdoll-prison-sandbox/codes/",
+      "note": "Verified zero active codes and zero paid Game Passes on Roblox, plus a lookup table of misattributed codes from other ragdoll games."
+    },
+    {
+      "date": "2026-12-28",
+      "title": "Solo Server Limit (Max {max_players}) & Ragdoll Prison Comparison",
+      "url": "/ragdoll-prison-sandbox/multiplayer-and-platforms/",
+      "note": "Clarified why servers hold {max_players} player with reactive NPCs and how Igloos's sandbox differs from Irongate's Ragdoll Prison."
+    }
+  ],
+  "pages": [
+    {
+      "slug": "",
+      "url": "/ragdoll-prison-sandbox/",
+      "file": "ragdoll-prison-sandbox/index.html",
+      "title": "Ragdoll Prison Sandbox Guide & Wiki (Roblox)",
+      "nav_label": "Hub",
+      "section": "Hub",
+      "format": "hub",
+      "nav": false,
+      "card": 0,
+      "footer": false,
+      "thumb": "/assets/ragdoll-prison-sandbox/promo/rps-warden-arrest.webp",
+      "updated": "2026-12-28",
+      "related": ["badges", "codes", "gameplay-and-roles", "multiplayer-and-platforms"]
+    },
+    {
+      "slug": "badges",
+      "url": "/ragdoll-prison-sandbox/badges/",
+      "file": "ragdoll-prison-sandbox/badges/index.html",
+      "title": "Ragdoll Prison Sandbox Badges & Rarity List",
+      "nav_label": "Badges",
+      "section": "Database",
+      "format": "database",
+      "nav": true,
+      "card": 1,
+      "card_title": "All {badge_count} Badges & Rarity Database",
+      "card_desc": "Filter all {badge_count} official Roblox badges from 100% Welcome! to {rarest_badge_pct}% {rarest_badge_name}, with daily counts and checklist tracking.",
+      "footer": true,
+      "thumb": "/assets/ragdoll-prison-sandbox/icons/badge-king-of-court.webp",
+      "updated": "2026-12-28",
+      "related": ["gameplay-and-roles", "codes", "multiplayer-and-platforms"]
+    },
+    {
+      "slug": "codes",
+      "url": "/ragdoll-prison-sandbox/codes/",
+      "file": "ragdoll-prison-sandbox/codes/index.html",
+      "title": "Ragdoll Prison Sandbox Codes & Game Passes",
+      "nav_label": "Codes",
+      "section": "Guides",
+      "format": "codes",
+      "nav": true,
+      "card": 2,
+      "card_title": "Codes ({active_code_count} Active) & Store Check",
+      "card_desc": "Check live promo code status, verify all {game_passes_count} paid Game Passes, and avoid fake codes copied from Ragdoll Sandbox.",
+      "footer": true,
+      "thumb": "/assets/ragdoll-prison-sandbox/icons/badge-back-behind-bars.webp",
+      "updated": "2026-12-28",
+      "related": ["badges", "multiplayer-and-platforms", "gameplay-and-roles"]
+    },
+    {
+      "slug": "gameplay-and-roles",
+      "url": "/ragdoll-prison-sandbox/gameplay-and-roles/",
+      "file": "ragdoll-prison-sandbox/gameplay-and-roles/index.html",
+      "title": "Ragdoll Prison Sandbox Gameplay, Roles & Sandbox Guide",
+      "nav_label": "Gameplay",
+      "section": "Guides",
+      "format": "beginner",
+      "nav": true,
+      "card": 3,
+      "card_title": "Warden, Inmate & Sandbox Beginner Guide",
+      "card_desc": "Start fast across all {role_count} playable modes and {item_count} confirmed sandbox features including T-Rex, Shark, mutations, and Big Max.",
+      "footer": true,
+      "thumb": "/assets/ragdoll-prison-sandbox/icons/badge-air-mail.webp",
+      "updated": "2026-12-28",
+      "related": ["badges", "multiplayer-and-platforms", "codes"]
+    },
+    {
+      "slug": "multiplayer-and-platforms",
+      "url": "/ragdoll-prison-sandbox/multiplayer-and-platforms/",
+      "file": "ragdoll-prison-sandbox/multiplayer-and-platforms/index.html",
+      "title": "Ragdoll Prison Sandbox Multiplayer, Solo Limit & Platforms",
+      "nav_label": "Multiplayer",
+      "section": "Support",
+      "format": "platform",
+      "nav": true,
+      "card": 4,
+      "card_title": "Solo Server Limit (Max {max_players}) & Game Comparison",
+      "card_desc": "Verify server size, private server rules, Roblox specs, and how this game differs from Irongate's multiplayer Ragdoll Prison.",
+      "footer": true,
+      "thumb": "/assets/ragdoll-prison-sandbox/icons/badge-welcome.webp",
+      "updated": "2026-12-28",
+      "related": ["gameplay-and-roles", "codes", "badges"]
+    },
+    {
+      "slug": "about",
+      "url": "/ragdoll-prison-sandbox/about/",
+      "file": "ragdoll-prison-sandbox/about/index.html",
+      "title": "About This Ragdoll Prison Sandbox Guide",
+      "nav_label": "About",
+      "section": "Info",
+      "format": "other",
+      "nav": false,
+      "card": 0,
+      "footer": false,
+      "plain": true,
+      "thumb": "/assets/ragdoll-prison-sandbox/icons/rps-logo-icon.webp",
+      "updated": "2026-12-28",
+      "related": []
+    },
+    {
+      "slug": "contact",
+      "url": "/ragdoll-prison-sandbox/contact/",
+      "file": "ragdoll-prison-sandbox/contact/index.html",
+      "title": "Contact — Ragdoll Prison Sandbox Guide",
+      "nav_label": "Contact",
+      "section": "Info",
+      "format": "other",
+      "nav": false,
+      "card": 0,
+      "footer": false,
+      "plain": true,
+      "thumb": "/assets/ragdoll-prison-sandbox/icons/rps-logo-icon.webp",
+      "updated": "2026-12-28",
+      "related": []
+    }
+  ]
+}
