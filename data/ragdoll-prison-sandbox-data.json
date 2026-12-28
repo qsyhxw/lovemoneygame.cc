@@ -2,6 +2,7 @@
   "game": "Ragdoll Prison Sandbox",
   "slug": "ragdoll-prison-sandbox",
   "updated": "2026-12-28",
+  "snapshot_utc": "2026-12-28 06:59 UTC",
   "meta": {
     "universe_id": 10782050322,
     "root_place_id": 85630198091526,
@@ -45,24 +46,19 @@
     "expired": [],
     "wrong_game_codes": [
       {
-        "code": "SANDBOX",
-        "actual_game": "Ragdoll Sandbox (Military & Vehicles)",
-        "why_invalid": "Belongs to a separate Roblox military ragdoll experience; not accepted in Igloos's Ragdoll Prison Sandbox."
-      },
-      {
         "code": "MILITARY",
-        "actual_game": "Ragdoll Sandbox (Military & Vehicles)",
-        "why_invalid": "Issued for another physics sandbox with tanks and firearms rather than Ragdoll Prison Sandbox."
+        "actual_game": "Ragdoll Sandbox (Place 113398609378596)",
+        "why_invalid": "Issued by a separate military ragdoll experience for its weapons update; it belongs to a different Roblox game ID."
       },
       {
         "code": "TANKS",
-        "actual_game": "Ragdoll Sandbox (Military & Vehicles)",
-        "why_invalid": "From a different developer's vehicle update; Ragdoll Prison Sandbox has no code redemption menu as of 2026-12-28."
+        "actual_game": "Ragdoll Sandbox (Place 113398609378596)",
+        "why_invalid": "Issued by another developer's military vehicle sandbox rather than Igloos's Ragdoll Prison Sandbox."
       },
       {
         "code": "IRONGATE / BAYPORT CODES",
-        "actual_game": "Ragdoll Prison (Irongate Island)",
-        "why_invalid": "Community guides often mix up Ragdoll Prison (multiplayer prison-life game) with Ragdoll Prison Sandbox (solo physics sandbox)."
+        "actual_game": "Ragdoll Prison (Place 92528719214375)",
+        "why_invalid": "Community code trackers frequently mix up Ragdoll Prison (Irongate Island multiplayer game) with Igloos's Ragdoll Prison Sandbox."
       }
     ]
   },
@@ -81,7 +77,7 @@
       "related_mode": "General",
       "badge_url": "https://www.roblox.com/badges/2597585588805789/Welcome",
       "visual_cue": "Saluting blue-uniform Warden in front of a bright blue burst.",
-      "guide_note": "Entry badge awarded at 100.0% win rate when you join Ragdoll Prison Sandbox on Roblox."
+      "guide_note": "Official Roblox description is blank. Its 100.0% past-24h visitor win rate (221,581 daily awards) and title point to an entry-level join milestone."
     },
     {
       "id": 3086333367856276,
@@ -97,7 +93,7 @@
       "related_mode": "Sandbox",
       "badge_url": "https://www.roblox.com/badges/3086333367856276/Air-Mail",
       "visual_cue": "Panicked orange-jumpsuit inmate flying through the air over a purple burst.",
-      "guide_note": "Second most common badge (64.6%). Official Roblox badge description is blank; icon and game description align with launching or throwing ragdoll inmates through the air."
+      "guide_note": "Official Roblox description is blank (64.6% past-24h visitor win rate). Artwork clue suggests an airborne ragdoll launch or throw milestone, though the exact trigger threshold is unconfirmed."
     },
     {
       "id": 2914597427315610,
@@ -113,7 +109,7 @@
       "related_mode": "Combat & Sandbox",
       "badge_url": "https://www.roblox.com/badges/2914597427315610/Seeing-Stars",
       "visual_cue": "Dazed inmate with three spinning yellow stars over their head on a red burst.",
-      "guide_note": "Earned by 31.1% of players. Official badge description is blank; visual cue points to knocking out or stunning a ragdoll character during riots, boxing, or trap impacts."
+      "guide_note": "Official Roblox description is blank (31.1% past-24h visitor win rate). Artwork clue points to stunning or knocking out a ragdoll, though exact trigger rules are not officially published."
     },
     {
       "id": 2503247089194467,
@@ -129,7 +125,7 @@
       "related_mode": "Warden",
       "badge_url": "https://www.roblox.com/badges/2503247089194467/Back-Behind-Bars",
       "visual_cue": "Silver handcuffs hanging directly in front of dark iron cell bars.",
-      "guide_note": "Earned by 30.0% of players. Official badge description is blank; matches the core Warden loop of handcuffing an inmate and escorting them back into a prison cell."
+      "guide_note": "Official Roblox description is blank (30.0% past-24h visitor win rate). Artwork clue aligns with the Warden loop of handcuffing and escorting inmates to cells, though exact unlock criteria are unconfirmed."
     },
     {
       "id": 2066804320073686,
@@ -145,7 +141,7 @@
       "related_mode": "Sandbox",
       "badge_url": "https://www.roblox.com/badges/2066804320073686/King-of-the-Court",
       "visual_cue": "Orange basketball wearing a jeweled golden crown on a crimson burst.",
-      "guide_note": "Rarest badge in the game (1.9% win rate; only 8,645 total awards). Official badge description is blank; icon ties directly to the prison yard basketball activity listed in the official description."
+      "guide_note": "Official Roblox description is blank (1.9% past-24h visitor win rate; 8,645 total awards). The crowned basketball artwork suggests a yard basketball milestone, though the exact score or win requirement is not officially published."
     }
   ],
   "roles": [
@@ -160,7 +156,7 @@
         "Control the prison schedule and call facility-wide lockdowns.",
         "Handcuff unruly NPC inmates and escort them back to their cells.",
         "Cook meals and manage your prisoner population across daily routines.",
-        "Switch teams anytime without leaving your solo server."
+        "Switch teams anytime inside your session."
       ]
     },
     {
@@ -168,7 +164,7 @@
       "name": "Inmate",
       "tagline": "Break cell bars, spark riots, and test how reactive NPCs respond.",
       "image": "/assets/ragdoll-prison-sandbox/icons/badge-seeing-stars.webp",
-      "image_alt": "Official Seeing Stars badge showing a stunned orange-jumpsuit inmate",
+      "image_alt": "Official Seeing Stars badge artwork showing a dazed orange-jumpsuit inmate",
       "badge_slug": "seeing-stars",
       "actions": [
         "Punch through your cell bars to stage a prison breakout.",
@@ -239,8 +235,8 @@
       "slug": "basketball-court",
       "name": "Yard Basketball & Court",
       "category": "Mini-Game",
-      "evidence": "Official description, thumbnail 2 & King of the Court badge",
-      "use": "Play basketball in the yard; tied to the rarest 1.9% King of the Court badge."
+      "evidence": "Official description & thumbnail 2",
+      "use": "Play basketball in the prison yard as one of the confirmed sandbox activities."
     },
     {
       "slug": "apex-hazards",
@@ -250,33 +246,20 @@
       "use": "Feed inmates to a T-Rex or shark, drive vehicles around the grounds, and challenge Big Max."
     }
   ],
-  "similar_games": [
-    {
-      "title": "Ragdoll Prison Sandbox",
-      "creator": "Igloos (Group 5667958)",
-      "server_mode": "Solo only (Max Players: 1)",
-      "setting": "Single-player prison yard with T-Rex, shark, basketball court, vehicles & Big Max",
-      "codes_status": "No active codes or Game Passes as of 2026-12-28",
-      "badges_sample": "Welcome!, Air Mail, Seeing Stars, Back Behind Bars, King of the Court",
-      "is_target": true
-    },
+  "other_similar_games": [
     {
       "title": "Ragdoll Prison",
-      "creator": "Ragdoll Prison Game",
+      "creator": "Ragdoll Prison Game (Place 92528719214375)",
       "server_mode": "Story + Online Multiplayer Alpha",
       "setting": "Irongate Island prison routines + Bayport City bank/museum heists and gangs",
-      "codes_status": "Separate game; guides for Irongate/Bayport do not apply here",
-      "badges_sample": "First Knockout, First Shift, Survived Day One",
-      "is_target": false
+      "badges_sample": "First Knockout, First Shift, Survived Day One"
     },
     {
       "title": "Ragdoll Sandbox",
-      "creator": "Separate Roblox creator (Military / Vehicles)",
+      "creator": "Separate creator (Place 113398609378596)",
       "server_mode": "Destruction & vehicle sandbox",
-      "setting": "Military weapons, tanks, helicopters, and explosive testing maps",
-      "codes_status": "Source of SANDBOX / MILITARY / TANKS codes often misattributed online",
-      "badges_sample": "Unrelated military sandbox milestones",
-      "is_target": false
+      "setting": "Military weapons, tanks, helicopters, and explosive testing maps (MILITARY / TANKS codes)",
+      "badges_sample": "Unrelated military sandbox milestones"
     }
   ],
   "daily_trend": [

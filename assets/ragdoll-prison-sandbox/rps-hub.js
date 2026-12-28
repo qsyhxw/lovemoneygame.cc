@@ -20,23 +20,35 @@
     });
   }
 
-  /* 2. Hub interactive role switcher */
+  /* 2. Hub interactive role switcher (click + WAI-ARIA Arrow/Home/End keyboard navigation) */
   var roleTabs = Array.prototype.slice.call(document.querySelectorAll("[data-role-tab]"));
   var rolePanels = Array.prototype.slice.call(document.querySelectorAll("[data-role-panel]"));
   if (roleTabs.length && rolePanels.length) {
-    var activateRole = function (roleId) {
+    var activateRole = function (roleId, moveFocus) {
       roleTabs.forEach(function (tab) {
         var active = tab.getAttribute("data-role-tab") === roleId;
         tab.setAttribute("aria-selected", String(active));
         tab.setAttribute("tabindex", active ? "0" : "-1");
+        if (active && moveFocus) tab.focus();
       });
       rolePanels.forEach(function (panel) {
         panel.hidden = panel.getAttribute("data-role-panel") !== roleId;
       });
     };
-    roleTabs.forEach(function (tab) {
+    roleTabs.forEach(function (tab, idx) {
       tab.addEventListener("click", function () {
-        activateRole(tab.getAttribute("data-role-tab"));
+        activateRole(tab.getAttribute("data-role-tab"), false);
+      });
+      tab.addEventListener("keydown", function (ev) {
+        var nextIdx = -1;
+        if (ev.key === "ArrowRight") nextIdx = (idx + 1) % roleTabs.length;
+        else if (ev.key === "ArrowLeft") nextIdx = (idx - 1 + roleTabs.length) % roleTabs.length;
+        else if (ev.key === "Home") nextIdx = 0;
+        else if (ev.key === "End") nextIdx = roleTabs.length - 1;
+        if (nextIdx !== -1) {
+          ev.preventDefault();
+          activateRole(roleTabs[nextIdx].getAttribute("data-role-tab"), true);
+        }
       });
     });
   }

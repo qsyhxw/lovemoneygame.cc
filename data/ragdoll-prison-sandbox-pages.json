@@ -25,7 +25,7 @@
       "date": "2026-12-28",
       "title": "All {badge_count} Official Badges & {rarest_badge_pct}% Rarity Tracker",
       "url": "/ragdoll-prison-sandbox/badges/",
-      "note": "Added live official win rates, daily unlock volume, and a local checklist for all {badge_count} badges including {rarest_badge_name}."
+      "note": "Added Roblox API snapshot daily win rates (2026-12-28 06:59 UTC), past-24h awards, and a local checklist for all {badge_count} badges including {rarest_badge_name}."
     },
     {
       "date": "2026-12-28",
@@ -67,7 +67,7 @@
       "nav": true,
       "card": 1,
       "card_title": "All {badge_count} Badges & Rarity Database",
-      "card_desc": "Filter all {badge_count} official Roblox badges from 100% Welcome! to {rarest_badge_pct}% {rarest_badge_name}, with daily counts and checklist tracking.",
+      "card_desc": "Filter all {badge_count} official Roblox badges from highest daily win rate down to {rarest_badge_pct}% {rarest_badge_name}, with 24h awards and checklist tracking.",
       "footer": true,
       "thumb": "/assets/ragdoll-prison-sandbox/icons/badge-king-of-court.webp",
       "updated": "2026-12-28",
@@ -84,7 +84,7 @@
       "nav": true,
       "card": 2,
       "card_title": "Codes ({active_code_count} Active) & Store Check",
-      "card_desc": "Check live promo code status, verify all {game_passes_count} paid Game Passes, and avoid fake codes copied from Ragdoll Sandbox.",
+      "card_desc": "Check code availability ({active_code_count} active), verify {game_passes_count} paid Game Passes, and avoid wrong-game codes from Ragdoll Sandbox.",
       "footer": true,
       "thumb": "/assets/ragdoll-prison-sandbox/icons/badge-back-behind-bars.webp",
       "updated": "2026-12-28",

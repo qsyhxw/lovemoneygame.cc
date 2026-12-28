@@ -167,29 +167,72 @@ def filter_codes_as_of(codes_cfg: dict, as_of_iso: str):
     return system_live, active_out, expired_out
 
 
+def build_similar_games(data: dict, counts: dict) -> list:
+    """Derive the target game row dynamically from data.meta and data.badges so mutations never drift."""
+    meta = data["meta"]
+    max_p = counts["max_players"]
+    server_mode = (
+        f"Solo only (Max Players: {max_p})" if max_p == 1 else f"Up to {max_p} players per server"
+    )
+    badge_names = ", ".join(b["name"] for b in data["badges"])
+    target_row = {
+        "title": data["game"],
+        "creator": f'{meta["group_name"]} (Group {meta["group_id"]})',
+        "server_mode": server_mode,
+        "setting": "Prison yard sandbox with Warden/Inmate switching, T-Rex, shark, basketball, vehicles & Big Max",
+        "badges_sample": badge_names if badge_names else "None listed",
+        "is_target": True,
+    }
+    others = [dict(item, is_target=False) for item in data["other_similar_games"]]
+    return [target_row] + others
+
+
 def compute_counts(data: dict, as_of_iso: str) -> dict:
     badges = data["badges"]
-    rarest = min(badges, key=lambda b: float(b["rarity_pct"])) if badges else {"name": "None", "rarity_pct": 0.0}
+    rarest = min(badges, key=lambda b: float(b["rarity_pct"])) if badges else {
+        "name": "None",
+        "slug": "",
+        "rarity_pct": 0.0,
+        "past_day": 0,
+        "awarded_total": 0,
+        "tier": "None",
+        "visual_cue": "",
+        "guide_note": "",
+    }
+    easiest = max(badges, key=lambda b: float(b["rarity_pct"])) if badges else rarest
     system_live, active_codes, expired_codes = filter_codes_as_of(data["codes"], as_of_iso)
     meta = data["meta"]
     total_votes = int(meta["upvotes"]) + int(meta["downvotes"])
     like_ratio = round((int(meta["upvotes"]) / total_votes) * 100, 1) if total_votes else 0.0
+    max_p = int(meta["max_players"])
+    gp_cnt = int(meta["game_passes_count"])
     return {
         "badge_count": len(badges),
+        "rarest_badge": rarest,
         "rarest_badge_name": rarest["name"],
+        "rarest_badge_slug": rarest.get("slug", ""),
         "rarest_badge_pct": f"{float(rarest['rarity_pct']):.1f}",
+        "rarest_badge_tier": rarest.get("tier", "None"),
+        "rarest_badge_total": int(rarest.get("awarded_total", 0)),
+        "rarest_badge_past_day": int(rarest.get("past_day", 0)),
+        "easiest_badge": easiest,
+        "easiest_badge_name": easiest["name"],
+        "easiest_badge_pct": f"{float(easiest['rarity_pct']):.1f}",
+        "easiest_badge_past_day": int(easiest.get("past_day", 0)),
         "active_code_count": len(active_codes),
         "expired_code_count": len(expired_codes),
         "wrong_code_count": len(data["codes"].get("wrong_game_codes", [])),
         "codes_system_live": system_live,
         "role_count": len(data["roles"]),
         "item_count": len(data["sandbox_items"]),
-        "similar_count": len(data["similar_games"]),
+        "similar_count": 1 + len(data["other_similar_games"]),
         "trend_days": len(data["daily_trend"]),
         "track_count": len(data["soundtrack"]),
-        "game_passes_count": int(meta["game_passes_count"]),
-        "max_players": int(meta["max_players"]),
+        "game_passes_count": gp_cnt,
+        "max_players": max_p,
+        "is_solo": max_p == 1,
         "last_updated_date": meta["last_updated_date"],
+        "snapshot_utc": data.get("snapshot_utc", data["updated"]),
         "like_ratio": f"{like_ratio:.1f}",
         "active_codes_list": active_codes,
         "expired_codes_list": expired_codes,
@@ -383,7 +426,7 @@ def build_related(pages_cfg: dict, current_slug: str, counts: dict) -> str:
         f'          {render_img("/assets/ragdoll-prison-sandbox/icons/rps-logo-icon.webp", "", lazy=True, fixed_size=(48, 48))}\n'
         "          <div>\n"
         "            <strong>Ragdoll Prison Sandbox Hub</strong>\n"
-        "            <span>Return to the main overview, live stats, role switcher, and quick tools.</span>\n"
+        "            <span>Return to the main overview, official snapshot stats, role switcher, and quick tools.</span>\n"
         "          </div>\n"
         "        </a>"
     )
@@ -435,47 +478,80 @@ def tier_class(tier: str) -> str:
 
 def build_hub(pages_cfg: dict, data: dict, counts: dict, theme_v: str, hub_v: str, js_v: str, updated_date: str):
     meta = data["meta"]
+    snap = counts["snapshot_utc"]
     title = "Ragdoll Prison Sandbox Guide & Wiki (Roblox)"
     desc = (
         f"Unofficial Ragdoll Prison Sandbox Roblox guide: all {counts['badge_count']} badges "
         f"({counts['rarest_badge_pct']}% {counts['rarest_badge_name']}), {counts['active_code_count']} active codes, "
-        f"solo max-{counts['max_players']} server specs, and Warden vs Inmate modes."
+        f"max-{counts['max_players']} server specs, and Warden vs Inmate modes."
     )
     canonical = pages_cfg["site_url"] + pages_cfg["hub_url"]
+    similar_games = build_similar_games(data, counts)
+
+    if counts["is_solo"]:
+        mp_faq_ans = (
+            f"No. As of {snap}, Ragdoll Prison Sandbox sets its Roblox server size limit to {counts['max_players']} player "
+            "with private servers disabled, filling the facility with reactive NPC inmates and guards."
+        )
+        server_pill = f"Solo · Max {counts['max_players']} Player"
+    else:
+        mp_faq_ans = (
+            f"Yes. As of {snap}, official Roblox server settings allow up to {counts['max_players']} players per server."
+        )
+        server_pill = f"Up to {counts['max_players']} Players"
+
+    if counts["game_passes_count"] == 0:
+        gp_faq_ans = (
+            f"No. As of {snap}, the official Roblox store lists 0 paid Game Passes for Ragdoll Prison Sandbox."
+        )
+    else:
+        gp_faq_ans = (
+            f"Yes. As of {snap}, the official Roblox store lists {counts['game_passes_count']} paid Game Pass(es) for Ragdoll Prison Sandbox."
+        )
+
+    if not counts["codes_system_live"]:
+        codes_faq_ans = (
+            f"No official promo codes are listed as of {data['codes']['updated']} ({counts['active_code_count']} active). "
+            "Igloos has not announced a code redemption menu yet, and codes like MILITARY or TANKS belong to Ragdoll Sandbox."
+        )
+    elif counts["active_code_count"] == 0:
+        codes_faq_ans = (
+            f"There are 0 active codes as of {data['codes']['updated']}. All previously announced codes have expired."
+        )
+    else:
+        codes_faq_ans = (
+            f"There are {counts['active_code_count']} active code(s) listed by the developer as of {data['codes']['updated']}."
+        )
 
     faqs = [
         (
             "Is Ragdoll Prison Sandbox multiplayer on Roblox?",
-            f"No. Ragdoll Prison Sandbox is a solo experience with a server size limit of {counts['max_players']} player, no private servers, and reactive NPC inmates and guards filling the facility.",
+            mp_faq_ans,
             '<a href="/ragdoll-prison-sandbox/multiplayer-and-platforms/">See full server specs and comparison</a>',
         ),
         (
             "Are there any active Ragdoll Prison Sandbox codes right now?",
-            (
-                f"There are {counts['active_code_count']} active promo codes as of {data['codes']['updated']}. Igloos has not added a code redemption menu yet, and codes like SANDBOX or TANKS belong to a different Roblox game."
-                if not counts["codes_system_live"]
-                else f"There are {counts['active_code_count']} active codes listed as of {data['codes']['updated']}."
-            ),
+            codes_faq_ans,
             '<a href="/ragdoll-prison-sandbox/codes/">Check codes and Game Passes status</a>',
         ),
         (
             "How many badges are in Ragdoll Prison Sandbox and which is rarest?",
-            f"The game has {counts['badge_count']} official Roblox badges created on December 16, 2026. {counts['rarest_badge_name']} is the rarest at a {counts['rarest_badge_pct']}% win rate.",
+            f"The game has {counts['badge_count']} official Roblox badges created on December 16, 2026. {counts['rarest_badge_name']} has the lowest past-24h visitor win rate at {counts['rarest_badge_pct']}% ({snap} snapshot).",
             '<a href="/ragdoll-prison-sandbox/badges/">Open the interactive badge database</a>',
         ),
         (
             "Does Ragdoll Prison Sandbox have paid Game Passes?",
-            f"No. The official Roblox store lists {counts['game_passes_count']} Game Passes as of {updated_date}, so every Warden, Inmate, and Sandbox feature is accessible for free.",
+            gp_faq_ans,
             None,
         ),
         (
             "How is Ragdoll Prison Sandbox different from Ragdoll Prison?",
-            "Ragdoll Prison Sandbox is a solo physics sandbox by Igloos featuring Warden duties, T-Rex and shark hazards, basketball, and Big Max. Ragdoll Prison is a separate game set on Irongate Island and Bayport with multiplayer and heists.",
-            '<a href="/ragdoll-prison-sandbox/multiplayer-and-platforms/#same-name-table">Compare all three similarly named games</a>',
+            "Ragdoll Prison Sandbox is a physics sandbox by Igloos featuring Warden duties, T-Rex and shark hazards, basketball, and Big Max. Ragdoll Prison is a separate experience set on Irongate Island and Bayport with multiplayer and heists.",
+            '<a href="/ragdoll-prison-sandbox/multiplayer-and-platforms/#same-name-table">Compare all similarly named games</a>',
         ),
         (
             "Can you switch between Warden and Inmate anytime?",
-            "Yes. The official experience lets you switch teams whenever you want inside the same solo session to alternate between running lockdowns and breaking out of cell bars.",
+            "Yes. The official experience description states that you can switch teams whenever you want inside the same session to alternate between running lockdowns and breaking out of cell bars.",
             '<a href="/ragdoll-prison-sandbox/gameplay-and-roles/">Read the full role breakdown</a>',
         ),
     ]
@@ -522,7 +598,6 @@ def build_hub(pages_cfg: dict, data: dict, counts: dict, theme_v: str, hub_v: st
             "            </div>\n"
             "          </a>"
         )
-    # 2 on-page high-value data jump entries to complete the 6-card symmetric mobile 2x3 deck
     entry_cards.append(
         '          <a class="entry-card" href="/ragdoll-prison-sandbox/#modes-preview">\n'
         f'            {render_img("/assets/ragdoll-prison-sandbox/icons/badge-seeing-stars.webp", "", fixed_size=(54, 54))}\n'
@@ -537,12 +612,11 @@ def build_hub(pages_cfg: dict, data: dict, counts: dict, theme_v: str, hub_v: st
         f'            {render_img("/assets/ragdoll-prison-sandbox/icons/rps-logo-icon.webp", "", fixed_size=(54, 54))}\n'
         '            <div class="entry-card-body">\n'
         '              <strong>Same-Name Game Check (vs Ragdoll Prison)</strong>\n'
-        '              <span>Confirm you are playing Igloos\'s solo sandbox instead of Irongate Island or Ragdoll Sandbox.</span>\n'
+        '              <span>Confirm you are playing Igloos\'s experience instead of Irongate Island or Ragdoll Sandbox.</span>\n'
         "            </div>\n"
         "          </a>"
     )
 
-    # Interactive role panels
     role_tabs = []
     role_panels = []
     for idx, role in enumerate(data["roles"]):
@@ -570,7 +644,6 @@ def build_hub(pages_cfg: dict, data: dict, counts: dict, theme_v: str, hub_v: st
             "      </div>"
         )
 
-    # Badges live data preview rows
     badge_preview_rows = []
     for b in sorted(data["badges"], key=lambda x: float(x["rarity_pct"])):
         badge_preview_rows.append(
@@ -586,7 +659,6 @@ def build_hub(pages_cfg: dict, data: dict, counts: dict, theme_v: str, hub_v: st
             "          </tr>"
         )
 
-    # Latest updates list
     update_items = []
     for u in pages_cfg["latest_updates"]:
         update_items.append(
@@ -597,9 +669,8 @@ def build_hub(pages_cfg: dict, data: dict, counts: dict, theme_v: str, hub_v: st
             "          </li>"
         )
 
-    # Same-name comparison mini table
     same_rows = []
-    for sg in data["similar_games"]:
+    for sg in similar_games:
         tag = '<span class="tier-tag tier-challenging">This Guide</span>' if sg["is_target"] else '<span class="tier-tag tier-moderate">Different Game</span>'
         same_rows.append(
             "          <tr>\n"
@@ -621,16 +692,16 @@ def build_hub(pages_cfg: dict, data: dict, counts: dict, theme_v: str, hub_v: st
             '        <div class="hub-hero-copy">',
             '          <div class="hub-badge-row">',
             '            <span class="hero-tag orange">Unofficial Fan Guide</span>',
-            f'            <span class="hero-tag gold">Solo · Max {counts["max_players"]} Player</span>',
+            f'            <span class="hero-tag gold">{esc(server_pill)}</span>',
             f'            <span class="hero-tag sky">{counts["game_passes_count"]} Paid Game Passes</span>',
             "          </div>",
             "          <h1>Ragdoll Prison Sandbox Guide &amp; Wiki</h1>",
-            f'          <p class="hub-lead">Official Roblox stats, all {counts["badge_count"]} badge rarity rates, live code and store checks, and Warden vs Inmate sandbox guides for Igloos\'s Ragdoll Prison Sandbox.</p>',
+            f'          <p class="hub-lead">Official Roblox API snapshot stats ({esc(snap)}), all {counts["badge_count"]} badge daily win rates, code and store checks, and Warden vs Inmate sandbox guides for Igloos\'s Ragdoll Prison Sandbox.</p>',
             '          <div class="hub-status-strip">',
             f'            <span>Roblox · {esc(meta["price_label"])}</span>',
             f'            <span>Creator: {esc(meta["group_name"])}</span>',
             f'            <span>Updated {esc(updated_date)}</span>',
-            f'            <span>Peak {meta["peak_players"]:,} Concurrent</span>',
+            f'            <span>RBLXSTAT Peak {meta["peak_players"]:,}</span>',
             "          </div>",
             '          <div class="btn-row">',
             '            <a class="btn btn-primary" href="/ragdoll-prison-sandbox/badges/">All Badges Database</a>',
@@ -659,7 +730,7 @@ def build_hub(pages_cfg: dict, data: dict, counts: dict, theme_v: str, hub_v: st
             '      <section id="modes-preview" class="content-section">',
             '        <div class="section-heading-row">',
             f'          <h2>Interactive {counts["role_count"]}-Mode Role &amp; Sandbox Preview</h2>',
-            '          <span>Switch anytime inside your solo server</span>',
+            '          <span>Switch teams anytime inside your session</span>',
             "        </div>",
             '        <div class="role-tabs" role="tablist" aria-label="Ragdoll Prison Sandbox modes">',
             *role_tabs,
@@ -669,18 +740,18 @@ def build_hub(pages_cfg: dict, data: dict, counts: dict, theme_v: str, hub_v: st
             '      <section id="badges-snapshot" class="content-section">',
             '        <div class="section-heading-row">',
             f'          <h2>All {counts["badge_count"]} Official Badges Rarity Snapshot</h2>',
-            f'          <span>Sorted rarest first · Data snapshot {esc(updated_date)}</span>',
+            f'          <span>Roblox API snapshot ({esc(snap)}) · Past-24h visitor win rate</span>',
             "        </div>",
             '        <div class="table-scroll">',
             '          <table class="rps-table">',
-            "            <thead><tr><th>Badge</th><th>Rarity Tier</th><th>Win Rate</th><th>Past 24h</th><th>Total Awarded</th></tr></thead>",
+            "            <thead><tr><th>Badge</th><th>Rarity Tier</th><th>Daily Win Rate</th><th>Past 24h</th><th>Total Awarded</th></tr></thead>",
             "            <tbody>",
             *badge_preview_rows,
             "            </tbody>",
             "          </table>",
             "        </div>",
             '        <div class="btn-row">',
-            f'          <a class="btn btn-secondary" href="/ragdoll-prison-sandbox/badges/?tier=Insane">Inspect Rarest {esc(counts["rarest_badge_name"])} ({counts["rarest_badge_pct"]}%)</a>',
+            f'          <a class="btn btn-secondary" href="/ragdoll-prison-sandbox/badges/?tier={esc(counts["rarest_badge_tier"])}">Inspect Rarest {esc(counts["rarest_badge_name"])} ({counts["rarest_badge_pct"]}%)</a>',
             f'          <a class="btn btn-ghost" href="/ragdoll-prison-sandbox/badges/">Filter All {counts["badge_count"]} Badges &amp; Track Progress</a>',
             "        </div>",
             "      </section>",
@@ -693,8 +764,8 @@ def build_hub(pages_cfg: dict, data: dict, counts: dict, theme_v: str, hub_v: st
             "        </section>",
             '        <section class="hub-card prose">',
             "          <h2>About Ragdoll Prison Sandbox</h2>",
-            f'          <p>Created by Roblox group <strong>{esc(meta["group_name"])}</strong> on {esc(meta["created_date"])} and updated on {esc(meta["last_updated_date"])}, Ragdoll Prison Sandbox is a free {esc(meta["subgenre"])} game built around reactive ragdoll NPCs. Over 1.42 million visits and {meta["peak_players"]:,} peak concurrent players arrived during its holiday surge, averaging {meta["seven_day_avg"]:,} players over 7 days.</p>',
-            f'          <p>Every session runs with a <strong>max server size of {counts["max_players"]}</strong> and <strong>{counts["game_passes_count"]} paid Game Passes</strong>, letting you jump straight into Warden lockdowns, Inmate breakouts, T-Rex and shark enclosures, basketball, vehicles, and Big Max challenges.</p>',
+            f'          <p>Created by Roblox group <strong>{esc(meta["group_name"])}</strong> on {esc(meta["created_date"])} and updated on {esc(meta["last_updated_date"])}, Ragdoll Prison Sandbox is a free {esc(meta["subgenre"])} game built around reactive ragdoll NPCs. Official Roblox API counts show 1.42M+ visits, while public RBLXSTAT logs recorded a {meta["peak_players"]:,} concurrent peak on {esc(meta["peak_date"])} and a 7-day average of {meta["seven_day_avg"]:,} players.</p>',
+            f'          <p>Current Roblox configuration sets <strong>max server size to {counts["max_players"]}</strong> and lists <strong>{counts["game_passes_count"]} paid Game Passes</strong>, covering Warden lockdowns, Inmate breakouts, T-Rex and shark enclosures, basketball, vehicles, and Big Max challenges.</p>',
             '          <div class="btn-row">',
             f'            <a class="btn btn-ghost" href="{esc(meta["group_url"])}" target="_blank" rel="noopener noreferrer">Igloos Roblox Group</a>',
             '            <a class="btn btn-ghost" href="/ragdoll-prison-sandbox/codes/">Check Codes &amp; Store</a>',
@@ -703,7 +774,7 @@ def build_hub(pages_cfg: dict, data: dict, counts: dict, theme_v: str, hub_v: st
             "      </div>",
             '      <section id="same-name-check" class="content-section">',
             "        <h2>Same-Name Game Disambiguation</h2>",
-            '        <p class="prose">Search results frequently mix Ragdoll Prison Sandbox with two completely different Roblox experiences. Confirm which game you are playing before trusting external codes or escape routes.</p>',
+            '        <p class="prose">Search results frequently mix Ragdoll Prison Sandbox with other similarly named Roblox experiences. Confirm which game ID you are playing before trusting external codes or escape routes.</p>',
             '        <div class="table-scroll">',
             '          <table class="rps-table">',
             "            <thead><tr><th>Game Title</th><th>Creator</th><th>Server Mode</th><th>Map &amp; Core Loop</th></tr></thead>",
@@ -727,10 +798,13 @@ def build_hub(pages_cfg: dict, data: dict, counts: dict, theme_v: str, hub_v: st
 
 def build_badges(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: str, updated_date: str):
     meta = data["meta"]
+    snap = counts["snapshot_utc"]
+    rarest = counts["rarest_badge"]
+    easiest = counts["easiest_badge"]
     title = f"Ragdoll Prison Sandbox Badges: All {counts['badge_count']} & Rarity"
     desc = (
-        f"Filter all {counts['badge_count']} official Ragdoll Prison Sandbox Roblox badges with live win rates, "
-        f"daily awards, local checklist tracking, and {counts['rarest_badge_pct']}% {counts['rarest_badge_name']} notes."
+        f"Filter all {counts['badge_count']} Ragdoll Prison Sandbox Roblox badges ({updated_date} API snapshot), "
+        f"past-24h win rates, checklist, and {counts['rarest_badge_pct']}% {counts['rarest_badge_name']} notes."
     )
     url = "/ragdoll-prison-sandbox/badges/"
     canonical = pages_cfg["site_url"] + url
@@ -738,18 +812,23 @@ def build_badges(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: 
     bc_html, bc_schema = build_breadcrumbs(pages_cfg, f"All {counts['badge_count']} Badges", url)
     faqs = [
         (
-            f"How many badges exist in Ragdoll Prison Sandbox?",
-            f"There are {counts['badge_count']} official Roblox badges in Ragdoll Prison Sandbox, all published on December 16, 2026 under Universe ID {meta['universe_id']}.",
+            "How many badges exist in Ragdoll Prison Sandbox?",
+            f"There are {counts['badge_count']} official Roblox badges listed in Ragdoll Prison Sandbox under Universe ID {meta['universe_id']} ({snap} snapshot).",
             None,
         ),
         (
-            f"What is the hardest badge in Ragdoll Prison Sandbox?",
-            f"{counts['rarest_badge_name']} is by far the rarest badge with a {counts['rarest_badge_pct']}% win rate ({next(b['awarded_total'] for b in data['badges'] if b['name'] == counts['rarest_badge_name']):,} total awards). Its crowned basketball icon connects directly to the yard basketball activity.",
+            "Which badge has the lowest daily win rate in Ragdoll Prison Sandbox?",
+            f"{rarest['name']} is the rarest tracked badge at a {counts['rarest_badge_pct']}% past-24h visitor win rate ({rarest['awarded_total']:,} total awards). Its official Roblox description is blank, so exact trigger thresholds are not published.",
+            None,
+        ),
+        (
+            "What does Daily Win Rate mean on Roblox badge pages?",
+            "Roblox calculates badge winRatePercentage as the share of players who visited the experience during the past 24 hours and earned that badge, rather than an all-time percentage across every historical visitor.",
             None,
         ),
         (
             "Why do official Roblox badge pages show no description?",
-            "Igloos published all five badges with empty description fields on Roblox. Each badge entry above pairs the live official unlock statistics with the confirmed gameplay system matching its name and artwork.",
+            f"Igloos published all {counts['badge_count']} badges with empty description fields on Roblox. Each entry above keeps official API numbers separate from artwork-based visual clues so unconfirmed thresholds are never guessed.",
             None,
         ),
         (
@@ -802,12 +881,12 @@ def build_badges(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: 
             f'            {render_img(b["icon"], b["name"] + " official Roblox badge artwork", lazy=True, fixed_size=(52, 52))}\n'
             "            <div>\n"
             f'              <h3>{esc(b["name"])}</h3>\n'
-            f'              <span class="tier-tag {tier_class(b["tier"])}">{esc(b["tier"])} · {b["rarity_pct"]:.1f}%</span>\n'
+            f'              <span class="tier-tag {tier_class(b["tier"])}">{esc(b["tier"])} · {b["rarity_pct"]:.1f}% daily</span>\n'
             "            </div>\n"
             "          </div>\n"
-            f'          <p><strong>Artwork cue:</strong> {esc(b["visual_cue"])}</p>\n'
-            f'          <p><strong>Guide note:</strong> {esc(b["guide_note"])}</p>\n'
-            f'          <p><strong>Stats:</strong> {b["past_day"]:,} past 24h · {b["awarded_total"]:,} total · Added {esc(b["created"])}.</p>\n'
+            f'          <p><strong>Artwork clue (visual inference):</strong> {esc(b["visual_cue"])}</p>\n'
+            f'          <p><strong>Status &amp; note:</strong> {esc(b["guide_note"])}</p>\n'
+            f'          <p><strong>API snapshot ({esc(snap)}):</strong> {b["past_day"]:,} past 24h · {b["awarded_total"]:,} total · Added {esc(b["created"])}.</p>\n'
             "        </article>"
         )
 
@@ -823,12 +902,12 @@ def build_badges(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: 
             '      <p class="meta-line">',
             f'        <span>Ragdoll Prison Sandbox Guide · Updated {esc(updated_date)}</span>',
             f'        <span class="meta-pill accent">{counts["badge_count"]} Official Badges</span>',
-            f'        <span class="meta-pill">Rarest: {esc(counts["rarest_badge_name"])} ({counts["rarest_badge_pct"]}%)</span>',
+            f'        <span class="meta-pill">Rarest: {esc(rarest["name"])} ({counts["rarest_badge_pct"]}% daily)</span>',
             "      </p>",
             "    </div>",
             '    <div class="answer-box">',
             '      <span class="answer-kicker">Quick Database Summary</span>',
-            f'      <p>Ragdoll Prison Sandbox includes <strong>{counts["badge_count"]} official Roblox badges</strong>, ranging from 100.0% <strong>Welcome!</strong> down to the <strong>{counts["rarest_badge_pct"]}% {esc(counts["rarest_badge_name"])}</strong> basketball challenge. Use the filters and local checklist below to track all {counts["badge_count"]} unlocks.</p>',
+            f'      <p>All <strong>{counts["badge_count"]} official Roblox badges</strong> ({esc(snap)} API snapshot), from {counts["easiest_badge_pct"]}% <strong>{esc(easiest["name"])}</strong> to <strong>{counts["rarest_badge_pct"]}% {esc(rarest["name"])}</strong>. Percentages show Roblox past-24h visitor win rates; written badge descriptions are blank.</p>',
             "    </div>",
             '    <div class="progress-banner">',
             f'      <strong id="badge-progress-text">0 / {counts["badge_count"]} Badges Collected</strong>',
@@ -857,8 +936,8 @@ def build_badges(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: 
             '      <div class="filter-field">',
             '        <label for="badge-sort">Sort By</label>',
             '        <select id="badge-sort">',
-            '          <option value="rarity-asc">Rarest First (Win Rate Low-High)</option>',
-            '          <option value="rarity-desc">Easiest First (Win Rate High-Low)</option>',
+            '          <option value="rarity-asc">Rarest First (Daily Win Rate Low-High)</option>',
+            '          <option value="rarity-desc">Easiest First (Daily Win Rate High-Low)</option>',
             '          <option value="daily-desc">Most Earned Past 24h</option>',
             '          <option value="total-desc">Most Earned All-Time</option>',
             "        </select>",
@@ -866,11 +945,11 @@ def build_badges(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: 
             "    </div>",
             '    <div class="filter-status-row">',
             f'      <span id="badges-count" aria-live="polite">Showing {counts["badge_count"]} of {counts["badge_count"]} official badges</span>',
-            f'      <span>Data: Roblox Badges API (Universe {meta["universe_id"]})</span>',
+            f'      <span>Data: Roblox Badges API · {esc(snap)}</span>',
             "    </div>",
             '    <div class="table-scroll">',
             '      <table id="badges-table" class="rps-table">',
-            "        <thead><tr><th>Badge</th><th>Tier</th><th>Win Rate</th><th>Past 24h</th><th>Total Awarded</th><th>Mode</th><th>Checklist</th></tr></thead>",
+            "        <thead><tr><th>Badge</th><th>Tier</th><th>Daily Win Rate</th><th>Past 24h</th><th>Total Awarded</th><th>Mode Cue</th><th>Checklist</th></tr></thead>",
             "        <tbody>",
             *rows_html,
             f'          <tr id="badges-empty-row" hidden><td colspan="7">No badges match the current filter. Click Reset Filters to view all {counts["badge_count"]} official badges.</td></tr>',
@@ -878,15 +957,15 @@ def build_badges(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: 
             "      </table>",
             "    </div>",
             '    <section id="badge-profiles" class="content-section">',
-            f'      <h2>Detailed Notes for All {counts["badge_count"]} Badges</h2>',
-            '      <p class="prose">Official Roblox badge listings for Ragdoll Prison Sandbox currently leave written descriptions empty. The breakdown below links each badge artwork and live win rate to the confirmed Warden, Inmate, and Sandbox loops so you know which activities to focus on first.</p>',
+            f'      <h2>Artwork Clues &amp; API Notes for All {counts["badge_count"]} Badges</h2>',
+            '      <p class="prose">Official Roblox badge listings for Ragdoll Prison Sandbox leave written trigger descriptions empty. Each card below separates verified API counts from visual-cue inferences drawn from the official artwork.</p>',
             '      <div class="card-grid">',
             *profile_cards,
             "      </div>",
             "    </section>",
             '    <section id="rare-focus" class="content-section prose">',
-            f'      <h2>Why {esc(counts["rarest_badge_name"])} Is Only {counts["rarest_badge_pct"]}%</h2>',
-            f'      <p>While over 221,000 players claim <strong>Welcome!</strong> in a single 24-hour window, fewer than 1,500 players unlock <strong>{esc(counts["rarest_badge_name"])}</strong> per day. Its crowned basketball icon aligns with the yard basketball activity highlighted in the game description, making it the primary late-session goal after trying basic ragdoll launches (Air Mail) and arrests (Back Behind Bars).</p>',
+            f'      <h2>Rarest Badge Spotlight: {esc(rarest["name"])} ({counts["rarest_badge_pct"]}% Daily Win Rate)</h2>',
+            f'      <p>In the {esc(snap)} Roblox API snapshot, <strong>{esc(easiest["name"])}</strong> recorded {easiest["past_day"]:,} past-24h awards ({counts["easiest_badge_pct"]}% daily win rate), whereas <strong>{esc(rarest["name"])}</strong> recorded only {rarest["past_day"]:,} past-24h awards ({rarest["awarded_total"]:,} total, {counts["rarest_badge_pct"]}% daily win rate). Visual cue from official badge artwork: {esc(rarest["visual_cue"])} {esc(rarest["guide_note"])}</p>',
             '      <div class="btn-row">',
             f'        <a class="btn btn-primary" href="{esc(meta["official_url"])}" target="_blank" rel="noopener noreferrer">Open Official Roblox Page</a>',
             '        <a class="btn btn-ghost" href="/ragdoll-prison-sandbox/gameplay-and-roles/">Explore All Playable Modes</a>',
@@ -915,43 +994,61 @@ def build_codes(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: s
     title = f"Ragdoll Prison Sandbox Codes ({counts['active_code_count']} Active) & Store"
     desc = (
         f"Ragdoll Prison Sandbox Roblox codes status ({counts['active_code_count']} active as of {code_updated}), "
-        f"{counts['game_passes_count']} paid Game Passes check, and {counts['wrong_code_count']} misattributed fake codes to skip."
+        f"{counts['game_passes_count']} paid Game Passes check, and {counts['wrong_code_count']} wrong-game codes to skip."
     )
     url = "/ragdoll-prison-sandbox/codes/"
     canonical = pages_cfg["site_url"] + url
     bc_html, bc_schema = build_breadcrumbs(pages_cfg, "Codes & Game Passes", url)
 
+    if counts["game_passes_count"] == 0:
+        gp_clause = "the official Roblox store lists <strong>0 paid Game Passes</strong>—every listed sandbox feature is free to access."
+        gp_faq_ans = "No. As of the latest Roblox Store API snapshot, Ragdoll Prison Sandbox lists 0 paid Game Passes."
+        gp_fig_caption = "Featured Warden and Sandbox props are accessible with 0 paid Game Passes listed on Roblox."
+        gp_store_body = (
+            f'Both the Roblox Game Passes API and the experience Store tab show <strong>0 paid passes</strong> '
+            f'for Universe ID {meta["universe_id"]}. Every base Warden, Inmate, and Sandbox activity listed on the '
+            'experience page is accessible without buying Robux passes.'
+        )
+    else:
+        gp_clause = f'the official Roblox store lists <strong>{counts["game_passes_count"]} paid Game Pass(es)</strong>.'
+        gp_faq_ans = f"Yes. The official Roblox store lists {counts['game_passes_count']} paid Game Pass(es) for Ragdoll Prison Sandbox."
+        gp_fig_caption = f"Official artwork for Ragdoll Prison Sandbox ({counts['game_passes_count']} paid Game Pass(es) currently listed on Roblox)."
+        gp_store_body = (
+            f'The Roblox Store currently lists <strong>{counts["game_passes_count"]} paid Game Pass(es)</strong> '
+            f'under Universe ID {meta["universe_id"]}. Check pass descriptions on the official Roblox Store tab before purchasing.'
+        )
+
     if not sys_live:
         answer_html = (
-            f'<p><strong>{counts["active_code_count"]} active codes</strong> as of {esc(code_updated)}. '
-            f'Igloos has not added a code redemption system to Ragdoll Prison Sandbox yet, and the official Roblox store has <strong>{counts["game_passes_count"]} paid Game Passes</strong>—every sandbox feature is already free.</p>'
+            f'<p><strong>{counts["active_code_count"]} active codes</strong> found as of {esc(code_updated)}. '
+            f'No official promo codes or code redemption menu are announced on the Ragdoll Prison Sandbox Roblox page yet, and {gp_clause}</p>'
         )
         active_rows = (
             '          <tr>\n'
-            '            <td><span class="code-chip">NONE YET</span></td>\n'
-            '            <td>No code redemption menu is live in Ragdoll Prison Sandbox</td>\n'
+            '            <td><span class="code-chip">NONE LISTED</span></td>\n'
+            '            <td>No official promo codes or redemption menu announced yet</td>\n'
             f'            <td>{esc(code_updated)}</td>\n'
-            '            <td>Check official Roblox description</td>\n'
+            '            <td>Watch official Roblox listing</td>\n'
             "          </tr>"
         )
         redeem_section = (
             '    <section id="redeem-status" class="content-section prose">\n'
             "      <h2>Is There a Code Redemption Menu?</h2>\n"
-            f'      <p>No code input box is announced in the official Ragdoll Prison Sandbox experience as of {esc(code_updated)}. Websites listing a Settings or Store Codes tab are copying instructions from unrelated games like Ragdoll Sandbox or Ragdoll Prison.</p>\n'
+            f'      <p>As of {esc(code_updated)}, no official promo codes or code redemption box are published in the Ragdoll Prison Sandbox description. Sites claiming a Settings or Store Codes tab copy generic steps from other ragdoll experiences.</p>\n'
             '      <ol class="steps-list">\n'
             f'        <li>Open the <a href="{esc(meta["official_url"])}" target="_blank" rel="noopener noreferrer">official Ragdoll Prison Sandbox Roblox page</a> to check for update notes.</li>\n'
-            f'        <li>Follow the <a href="{esc(meta["group_url"])}" target="_blank" rel="noopener noreferrer">Igloos Roblox community group</a> ({meta["group_members"]:,} members) for future update announcements.</li>\n'
-            "        <li>Ignore third-party code lists that mention tanks, military guns, or Irongate Island cash—those belong to separate Roblox games.</li>\n"
+            f'        <li>Follow the <a href="{esc(meta["group_url"])}" target="_blank" rel="noopener noreferrer">Igloos Roblox community group</a> ({meta["group_members"]:,} members) for future announcements.</li>\n'
+            "        <li>Skip third-party lists citing military tanks or Irongate Island cash—those belong to different Roblox games.</li>\n"
             "      </ol>\n"
             "    </section>"
         )
         faq_active_answer = (
-            f"There are {counts['active_code_count']} active codes as of {code_updated}. Ragdoll Prison Sandbox does not have an active code redemption system yet, and all sandbox features are free with {counts['game_passes_count']} Game Passes."
+            f"As of {code_updated}, no official promo codes are listed for Ragdoll Prison Sandbox ({counts['active_code_count']} active), and no code redemption menu has been announced."
         )
     elif len(active_list) == 0:
         answer_html = (
-            f'<p><strong>0 active codes</strong> are live right now ({esc(code_updated)}). '
-            "The in-game code system is live, and new rewards will appear in the table below once Igloos releases a new drop.</p>"
+            f'<p><strong>0 active codes</strong> are available right now ({esc(code_updated)}). '
+            "The in-game redemption menu is active, and newly released rewards will appear below when Igloos posts the next drop.</p>"
         )
         active_rows = (
             '          <tr>\n'
@@ -966,13 +1063,13 @@ def build_codes(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: s
             "      <h2>How to Redeem Future Codes</h2>\n"
             '      <ol class="steps-list">\n'
             f'        <li>Launch <a href="{esc(meta["official_url"])}" target="_blank" rel="noopener noreferrer">Ragdoll Prison Sandbox on Roblox</a>.</li>\n'
-            "        <li>Open the in-game Codes button once new drops are announced.</li>\n"
-            "        <li>Enter the exact capitalization and redeem inside a fresh server.</li>\n"
+            "        <li>Open the in-game Codes menu once Igloos posts a new drop.</li>\n"
+            "        <li>Enter the exact capitalization and confirm inside a fresh server.</li>\n"
             "      </ol>\n"
             "    </section>"
         )
         faq_active_answer = (
-            f"There are 0 active codes right now as of {code_updated}. Check the official Roblox page or Igloos group for the next milestone drop."
+            f"There are 0 active codes right now as of {code_updated}. Watch the official Roblox listing or Igloos group for the next drop."
         )
     else:
         answer_html = (
@@ -998,13 +1095,13 @@ def build_codes(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: s
             "      <h2>How to Redeem Codes</h2>\n"
             '      <ol class="steps-list">\n'
             f'        <li>Open <a href="{esc(meta["official_url"])}" target="_blank" rel="noopener noreferrer">Ragdoll Prison Sandbox on Roblox</a>.</li>\n'
-            "        <li>Click the in-game Codes menu button and paste one active code from the table above.</li>\n"
-            "        <li>Confirm redemption; if a freshly released code fails, rejoin to load an updated server build.</li>\n"
+            "        <li>Open the in-game Codes menu and paste an active code from the table above.</li>\n"
+            "        <li>Confirm redemption; if a brand-new code fails, rejoin to load an updated server build.</li>\n"
             "      </ol>\n"
             "    </section>"
         )
         faq_active_answer = (
-            f"There are {len(active_list)} active codes listed by the developer as of {code_updated}. Enter them exactly as shown in the table at the top of this page."
+            f"There are {len(active_list)} active code(s) listed by the developer as of {code_updated}. Enter them exactly as shown in the table at the top of this page."
         )
 
     wrong_rows = []
@@ -1038,13 +1135,13 @@ def build_codes(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: s
     faqs = [
         ("Are there any working Ragdoll Prison Sandbox codes?", faq_active_answer, None),
         (
-            "Why do SANDBOX, MILITARY, and TANKS not work?",
-            "Those codes belong to a separate Roblox game called Ragdoll Sandbox (a military weapons and vehicle sandbox). They are invalid in Igloos's Ragdoll Prison Sandbox.",
+            "Why do MILITARY and TANKS not work in Ragdoll Prison Sandbox?",
+            "Those codes belong to a separate Roblox experience called Ragdoll Sandbox (Place 113398609378596), which features military weapons and tanks. They are not valid in Igloos's Ragdoll Prison Sandbox.",
             None,
         ),
         (
-            "Do I need Robux or Game Passes to unlock T-Rex, Shark, or Warden?",
-            f"No. The official Roblox store lists {counts['game_passes_count']} Game Passes for Ragdoll Prison Sandbox, so you can access Warden, Inmate, and Sandbox tools without spending Robux.",
+            "Does Ragdoll Prison Sandbox require Robux or paid Game Passes?",
+            gp_faq_ans,
             None,
         ),
         (
@@ -1086,7 +1183,7 @@ def build_codes(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: s
             "      </p>",
             "    </div>",
             '    <div class="answer-box">',
-            '      <span class="answer-kicker">Live Code Status</span>',
+            '      <span class="answer-kicker">Code Status Snapshot</span>',
             f"      {answer_html}",
             "    </div>",
             '    <div class="table-scroll">',
@@ -1098,16 +1195,16 @@ def build_codes(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: s
             "      </table>",
             "    </div>",
             '    <figure class="rps-figure">',
-            f'      {render_img("/assets/ragdoll-prison-sandbox/promo/rps-sandbox-tools.webp", "Ragdoll Prison Sandbox official artwork featuring the Warden grab beam and free sandbox tools including frying pan, spring, boxing glove, green potion, basketball, and banana peel")}',
-            f'      <figcaption>All featured Warden and Sandbox toys are playable with {counts["game_passes_count"]} paid Game Passes on Roblox.</figcaption>',
+            f'      {render_img("/assets/ragdoll-prison-sandbox/promo/rps-sandbox-tools.webp", "Ragdoll Prison Sandbox official artwork featuring the Warden grab beam and sandbox props including frying pan, spring, boxing glove, green potion, basketball, and banana peel")}',
+            f'      <figcaption>{esc(gp_fig_caption)}</figcaption>',
             "    </figure>",
             expired_section,
             '    <section id="wrong-game-codes" class="content-section">',
             f'      <h2>{counts["wrong_code_count"]} Misattributed Codes From Other Games (Skip These)</h2>',
-            '      <p class="prose">Because multiple Roblox games share the words Ragdoll, Prison, and Sandbox, many automated code lists copy invalid strings onto Ragdoll Prison Sandbox pages. Avoid wasting time on the entries below.</p>',
+            '      <p class="prose">Because multiple Roblox games share the words Ragdoll, Prison, and Sandbox, external lists often copy codes from different Place IDs. Avoid wasting time on the unrelated entries below.</p>',
             '      <div class="table-scroll">',
             '        <table class="rps-table">',
-            "          <thead><tr><th>Misattributed Code</th><th>Actual Game</th><th>Why It Fails Here</th></tr></thead>",
+            "          <thead><tr><th>Misattributed Code</th><th>Actual Game</th><th>Why It Does Not Apply Here</th></tr></thead>",
             "          <tbody>",
             *wrong_rows,
             "          </tbody>",
@@ -1117,7 +1214,7 @@ def build_codes(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: s
             redeem_section,
             '    <section id="store-check" class="content-section prose">',
             f'      <h2>Roblox Store &amp; Game Passes ({counts["game_passes_count"]} Listed)</h2>',
-            f'      <p>Both the Roblox Game Passes API and the experience Store tab show <strong>{counts["game_passes_count"]} paid passes</strong> for Universe ID {meta["universe_id"]}. Unlike paywalled prison simulators that lock overpowered weapons behind Robux passes, Ragdoll Prison Sandbox currently gives every player the full base sandbox on entry.</p>',
+            f"      <p>{gp_store_body}</p>",
             "    </section>",
             faq_html,
             related_html,
@@ -1133,6 +1230,7 @@ def build_codes(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: s
 
 def build_gameplay(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: str, updated_date: str):
     meta = data["meta"]
+    rarest = counts["rarest_badge"]
     title = "Ragdoll Prison Sandbox Guide: Warden, Inmate & Sandbox"
     desc = (
         f"Guide to all {counts['role_count']} modes and {counts['item_count']} sandbox tools in Ragdoll Prison Sandbox "
@@ -1182,7 +1280,7 @@ def build_gameplay(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v
     related_html = build_related(pages_cfg, "gameplay-and-roles", counts)
 
     role_sections = []
-    for idx, r in enumerate(data["roles"]):
+    for r in data["roles"]:
         acts = "\n".join(f"          <li>{esc(a)}</li>" for a in r["actions"])
         role_sections.append(
             f'      <article id="{esc(r["id"])}" class="info-card">\n'
@@ -1202,8 +1300,24 @@ def build_gameplay(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v
             "          </tr>"
         )
 
+    # Dynamic badge roadmap cards sorted easiest -> rarest so mutation never leaves stale badges
+    roadmap_cards = []
+    for step_idx, b in enumerate(sorted(data["badges"], key=lambda x: -float(x["rarity_pct"])), start=1):
+        roadmap_cards.append(
+            '        <div class="info-card"><div class="info-card-head">'
+            f'{render_img(b["icon"], "", lazy=True, fixed_size=(52, 52))}'
+            f'<div><h3>{step_idx}. {esc(b["name"])} ({b["rarity_pct"]:.1f}% daily)</h3>'
+            f'<span class="tier-tag {tier_class(b["tier"])}">{esc(b["tier"])} · {esc(b["related_mode"])}</span></div></div>'
+            f'<p>{esc(b["guide_note"])}</p></div>'
+        )
+
     tracks_html = "\n".join(
         f'        <li><strong>{esc(t["title"])}</strong> — {esc(t["artist"])}</li>' for t in data["soundtrack"]
+    )
+    session_label = (
+        f"solo session (max {counts['max_players']} player)"
+        if counts["is_solo"]
+        else f"server (up to {counts['max_players']} players)"
     )
 
     body = "\n".join(
@@ -1224,17 +1338,17 @@ def build_gameplay(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v
             '    <div class="answer-box">',
             '      <span class="answer-kicker">First 5 Steps for New Players</span>',
             '      <ol class="steps-list">',
-            f'        <li><strong>Join your solo session on Roblox:</strong> Every server runs solo (max {counts["max_players"]} player) with reactive NPCs, automatically unlocking the 100% <strong>Welcome!</strong> badge.</li>',
-            "        <li><strong>Test the Warden routine first:</strong> Call a lockdown, grab handcuffs to escort an unruly NPC back into a cell (aligned with Back Behind Bars), and try meal cooking.</li>",
-            "        <li><strong>Switch teams to Inmate:</strong> Punch through your cell bars, spark a prison riot, and watch how nearby NPCs react to physics knockouts (Seeing Stars).</li>",
-            "        <li><strong>Experiment with Sandbox physics toys:</strong> Use the grab beam to drag and fling ragdolls (Air Mail), place spring and banana peel traps, and test green-flask mutations.</li>",
-            f'        <li><strong>Tackle the yard set-pieces:</strong> Feed ragdolls to the T-Rex or shark, drive vehicles, challenge Big Max, and practice yard basketball toward the {counts["rarest_badge_pct"]}% {esc(counts["rarest_badge_name"])} badge.</li>',
+            f'        <li><strong>Launch your {esc(session_label)} on Roblox:</strong> Reactive NPCs populate the prison yard immediately so you can test physics interactions without waiting for other players.</li>',
+            "        <li><strong>Try the Warden routine first:</strong> Control the prison schedule, call a lockdown, cuff unruly NPC inmates to escort them back into cells, and cook meals.</li>",
+            "        <li><strong>Switch teams to Inmate anytime:</strong> Punch through your cell bars to stage an escape, spark a prison riot, and see how nearby NPCs react to physical knockouts.</li>",
+            "        <li><strong>Experiment with Sandbox physics toys:</strong> Use the grab beam to drag and fling ragdolls, set spring and banana peel traps, and test green-flask mutations.</li>",
+            f'        <li><strong>Explore headline yard set-pieces:</strong> Feed ragdolls to the T-Rex or shark, drive vehicles, play yard basketball, and challenge Big Max while tracking all {counts["badge_count"]} official badges (rarest: {esc(rarest["name"])} at {counts["rarest_badge_pct"]}% daily win rate).</li>',
             "      </ol>",
             "    </div>",
             '    <nav class="toc-bar" aria-label="Page sections">',
-            '      <a href="#three-modes">3 Playable Modes</a>',
+            f'      <a href="#three-modes">{counts["role_count"]} Playable Modes</a>',
             '      <a href="#sandbox-items">Confirmed Tools &amp; Hazards</a>',
-            '      <a href="#badge-roadmap">Suggested Badge Order</a>',
+            '      <a href="#badge-roadmap">Badge Overview</a>',
             '      <a href="#soundtrack">Official Soundtrack</a>',
             '      <a href="#faq">FAQ</a>',
             "    </nav>",
@@ -1266,25 +1380,10 @@ def build_gameplay(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v
             "      </div>",
             "    </section>",
             '    <section id="badge-roadmap" class="content-section">',
-            f'      <h2>Suggested Order for All {counts["badge_count"]} Badges</h2>',
-            '      <p class="prose">Start with the highest win-rate badges while learning the facility layout, then save yard basketball for last.</p>',
+            f'      <h2>All {counts["badge_count"]} Official Badges by Daily Win Rate</h2>',
+            '      <p class="prose">Official badge descriptions on Roblox are currently blank, so cards below pair verified daily win rates with visual clues from the badge artwork rather than unconfirmed trigger rules.</p>',
             '      <div class="card-grid">',
-            '        <div class="info-card"><div class="info-card-head">'
-            f'{render_img("/assets/ragdoll-prison-sandbox/icons/badge-air-mail.webp", "", lazy=True, fixed_size=(52, 52))}'
-            '<div><h3>1. Air Mail (64.6%)</h3><span class="tier-tag tier-easy">Sandbox Throws</span></div></div>'
-            "<p>Grab and launch ragdoll NPCs across the yard using the physics grab tool.</p></div>",
-            '        <div class="info-card"><div class="info-card-head">'
-            f'{render_img("/assets/ragdoll-prison-sandbox/icons/badge-seeing-stars.webp", "", lazy=True, fixed_size=(52, 52))}'
-            '<div><h3>2. Seeing Stars (31.1%)</h3><span class="tier-tag tier-moderate">Knockouts</span></div></div>'
-            "<p>Use punches, boxing gloves, or trap impacts during inmate riots to daze NPCs.</p></div>",
-            '        <div class="info-card"><div class="info-card-head">'
-            f'{render_img("/assets/ragdoll-prison-sandbox/icons/badge-back-behind-bars.webp", "", lazy=True, fixed_size=(52, 52))}'
-            '<div><h3>3. Back Behind Bars (30.0%)</h3><span class="tier-tag tier-challenging">Warden Loop</span></div></div>'
-            "<p>Switch to Warden, cuff an inmate, and escort them back behind cell bars.</p></div>",
-            '        <div class="info-card"><div class="info-card-head">'
-            f'{render_img("/assets/ragdoll-prison-sandbox/icons/badge-king-of-court.webp", "", lazy=True, fixed_size=(52, 52))}'
-            f'<div><h3>4. {esc(counts["rarest_badge_name"])} ({counts["rarest_badge_pct"]}%)</h3><span class="tier-tag tier-insane">Rarest Goal</span></div></div>'
-            "<p>Head to the basketball court for the rarest challenge currently tracked on Roblox.</p></div>",
+            *roadmap_cards,
             "      </div>",
             '      <div class="btn-row">',
             '        <a class="btn btn-secondary" href="/ragdoll-prison-sandbox/badges/">Open Full Badge Tracker</a>',
@@ -1312,24 +1411,43 @@ def build_gameplay(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v
 
 def build_multiplayer(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: str, updated_date: str):
     meta = data["meta"]
+    snap = counts["snapshot_utc"]
+    similar_games = build_similar_games(data, counts)
     title = f"Ragdoll Prison Sandbox Multiplayer (Max {counts['max_players']}) & Specs"
     desc = (
-        f"Verify why Ragdoll Prison Sandbox is solo-only (max {counts['max_players']} player, no private servers), "
-        f"check Roblox specs, and compare all {counts['similar_count']} similarly named prison ragdoll games."
+        f"Ragdoll Prison Sandbox Roblox server size (max {counts['max_players']}), private server rules, "
+        f"platform specs, and comparison of {counts['similar_count']} similarly named prison ragdoll games."
     )
     url = "/ragdoll-prison-sandbox/multiplayer-and-platforms/"
     canonical = pages_cfg["site_url"] + url
     bc_html, bc_schema = build_breadcrumbs(pages_cfg, "Multiplayer & Platforms", url)
 
+    if counts["is_solo"]:
+        mp_answer = (
+            f'<strong>Ragdoll Prison Sandbox is single-player only (as of {esc(snap)}).</strong> '
+            f'Every server is capped at <strong>{counts["max_players"]} player</strong> with Private Servers disabled, '
+            'filling your prison yard with reactive NPC inmates, traps, T-Rex and shark set-pieces.'
+        )
+        mp_pill = f"Solo Only · Max {counts['max_players']} Player"
+        friends_faq = (
+            f"Not in the same server. The Roblox API sets Max Players to {counts['max_players']} and disables Private Servers, so every player gets a dedicated solo sandbox populated by reactive NPCs."
+        )
+        server_note = "Solo sandbox only; friends cannot join the same prison instance."
+    else:
+        mp_answer = (
+            f'<strong>Ragdoll Prison Sandbox supports up to {counts["max_players"]} players per server (as of {esc(snap)}).</strong>'
+        )
+        mp_pill = f"Max {counts['max_players']} Players"
+        friends_faq = (
+            f"Yes. Official Roblox settings currently allow up to {counts['max_players']} players in the same server."
+        )
+        server_note = f"Supports up to {counts['max_players']} players per server instance."
+
     faqs = [
-        (
-            "Can you play Ragdoll Prison Sandbox with friends?",
-            f"Not in the same server. The Roblox API sets Max Players to {counts['max_players']} and disables Private Servers, so every player gets a dedicated solo sandbox populated by reactive NPCs.",
-            None,
-        ),
+        ("Can you play Ragdoll Prison Sandbox with friends?", friends_faq, None),
         (
             "Why did a video show multiplayer, Bayport City, and bank heists?",
-            "Those videos cover a different Roblox experience called Ragdoll Prison (set on Irongate Island and Bayport with Online Multiplayer Alpha), not Igloos's Ragdoll Prison Sandbox.",
+            "Those videos cover a different Roblox experience called Ragdoll Prison (Place 92528719214375, set on Irongate Island and Bayport with Online Multiplayer Alpha), not Igloos's Ragdoll Prison Sandbox.",
             None,
         ),
         (
@@ -1339,7 +1457,7 @@ def build_multiplayer(pages_cfg: dict, data: dict, counts: dict, theme_v: str, j
         ),
         (
             "What devices can run Ragdoll Prison Sandbox?",
-            "It launches through the standard Roblox client on supported desktop, mobile, and console platforms at no cost, with no paid passes required.",
+            f"It launches through the standard Roblox client on supported desktop, mobile, and console platforms at no cost, with {counts['game_passes_count']} paid Game Passes currently listed.",
             None,
         ),
     ]
@@ -1361,7 +1479,7 @@ def build_multiplayer(pages_cfg: dict, data: dict, counts: dict, theme_v: str, j
     related_html = build_related(pages_cfg, "multiplayer-and-platforms", counts)
 
     same_rows = []
-    for sg in data["similar_games"]:
+    for sg in similar_games:
         tag = '<span class="tier-tag tier-challenging">Target Game</span>' if sg["is_target"] else '<span class="tier-tag tier-moderate">Separate Game</span>'
         same_rows.append(
             "          <tr>\n"
@@ -1396,20 +1514,20 @@ def build_multiplayer(pages_cfg: dict, data: dict, counts: dict, theme_v: str, j
             f'      <h1>Ragdoll Prison Sandbox Multiplayer (Max {counts["max_players"]}) &amp; Platform Specs</h1>',
             '      <p class="meta-line">',
             f'        <span>Ragdoll Prison Sandbox Guide · Updated {esc(updated_date)}</span>',
-            f'        <span class="meta-pill accent">Solo Only · Max {counts["max_players"]} Player</span>',
+            f'        <span class="meta-pill accent">{esc(mp_pill)}</span>',
             f'        <span class="meta-pill">Place {meta["root_place_id"]}</span>',
             "      </p>",
             "    </div>",
             '    <div class="answer-box">',
             '      <span class="answer-kicker">Direct Answer</span>',
-            f'      <p><strong>Ragdoll Prison Sandbox is single-player only.</strong> Every server is capped at <strong>{counts["max_players"]} player</strong> with Private Servers disabled so the physics engine can run reactive NPC inmates, traps, T-Rex and shark set-pieces without multi-player lag.</p>',
+            f"      <p>{mp_answer}</p>",
             "    </div>",
             '    <div class="table-scroll">',
             '      <table class="rps-table">',
             "        <thead><tr><th>Specification</th><th>Official Value</th><th>What It Means for Players</th></tr></thead>",
             "        <tbody>",
-            f'          <tr><td><strong>Server Size</strong></td><td>{counts["max_players"]} Player</td><td>Solo sandbox only; friends cannot join the same prison instance.</td></tr>',
-            '          <tr><td><strong>Private Servers</strong></td><td>Disabled</td><td>No VIP server rentals because every session is already private to you.</td></tr>',
+            f'          <tr><td><strong>Server Size</strong></td><td>{counts["max_players"]} Player(s)</td><td>{esc(server_note)}</td></tr>',
+            '          <tr><td><strong>Private Servers</strong></td><td>Disabled</td><td>No VIP server rentals are currently enabled on this experience.</td></tr>',
             '          <tr><td><strong>Voice Chat &amp; Camera</strong></td><td>Not Supported</td><td>No mic or facial-tracking features are enabled on this experience.</td></tr>',
             f'          <tr><td><strong>Platform &amp; Cost</strong></td><td>{esc(meta["price_label"])}</td><td>Accessible via standard Roblox clients; {counts["game_passes_count"]} paid Game Passes listed.</td></tr>',
             f'          <tr><td><strong>Avatar &amp; Maturity</strong></td><td>{esc(meta["avatar_type"])} · {esc(meta["maturity"])}</td><td>Mild cartoon violence and non-realistic blood rating for ages 9+.</td></tr>',
@@ -1423,7 +1541,7 @@ def build_multiplayer(pages_cfg: dict, data: dict, counts: dict, theme_v: str, j
             "    </figure>",
             '    <section id="same-name-table" class="content-section">',
             f'      <h2>Ragdoll Prison Sandbox vs Other Ragdoll Games ({counts["similar_count"]} Compared)</h2>',
-            '      <p class="prose">Most player confusion over multiplayer lobbies, Bayport heists, or rejected promo codes comes from mixing up three separate Roblox experiences with nearly identical titles.</p>',
+            '      <p class="prose">Most player confusion over multiplayer lobbies, Bayport heists, or rejected promo codes comes from mixing up separate Roblox experiences with nearly identical titles.</p>',
             '      <div class="table-scroll">',
             '        <table class="rps-table">',
             "          <thead><tr><th>Experience</th><th>Creator</th><th>Server Mode</th><th>Setting &amp; Gameplay</th><th>Badges Sample</th></tr></thead>",
@@ -1438,8 +1556,8 @@ def build_multiplayer(pages_cfg: dict, data: dict, counts: dict, theme_v: str, j
             "      </div>",
             "    </section>",
             '    <section id="growth-stats" class="content-section">',
-            f'      <h2>Recent {counts["trend_days"]}-Day Player Growth Snapshot</h2>',
-            f'      <p class="prose">Public RBLXSTAT tracking shows Ragdoll Prison Sandbox climbing from under 100 average players on December 20 to a <strong>{meta["peak_players"]:,} concurrent peak</strong> on {esc(meta["peak_date"])} and ranking #{meta["sim_rank"]:,} of {meta["sim_total"]:,} active Simulation games (Top 7%).</p>',
+            f'      <h2>Recent {counts["trend_days"]}-Day Player Growth (RBLXSTAT Public Logs)</h2>',
+            f'      <p class="prose">Third-party RBLXSTAT logs (sampled {esc(snap)}) show Ragdoll Prison Sandbox climbing from under 100 average players on December 20 to a <strong>{meta["peak_players"]:,} concurrent peak</strong> on {esc(meta["peak_date"])} and ranking #{meta["sim_rank"]:,} of {meta["sim_total"]:,} active Simulation games (Top 7%).</p>',
             '      <div class="table-scroll">',
             '        <table class="rps-table">',
             "          <thead><tr><th>UTC Date</th><th>Avg Concurrent</th><th>Peak Concurrent</th><th>Visits Gained</th><th>Favorites Gained</th></tr></thead>",
@@ -1463,10 +1581,11 @@ def build_multiplayer(pages_cfg: dict, data: dict, counts: dict, theme_v: str, j
 
 def build_about(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: str, updated_date: str):
     meta = data["meta"]
+    snap = counts["snapshot_utc"]
     title = "About This Ragdoll Prison Sandbox Guide"
     desc = (
-        f"Editorial scope, official Roblox API data methodology, and correction policy for the unofficial "
-        f"Ragdoll Prison Sandbox guide covering all {counts['badge_count']} badges and {counts['role_count']} modes."
+        f"Editorial scope, Roblox API snapshot methodology ({updated_date}), and correction policy for the unofficial "
+        f"Ragdoll Prison Sandbox guide ({counts['badge_count']} badges, {counts['role_count']} modes)."
     )
     url = "/ragdoll-prison-sandbox/about/"
     canonical = pages_cfg["site_url"] + url
@@ -1505,15 +1624,15 @@ def build_about(pages_cfg: dict, data: dict, counts: dict, theme_v: str, js_v: s
             '    <section class="content-section prose">',
             "      <h2>Editorial Scope &amp; Non-Affiliation</h2>",
             f'      <p>This section is an independent, unofficial fan guide for <strong>Ragdoll Prison Sandbox</strong> on Roblox (Root Place ID {meta["root_place_id"]}, Universe ID {meta["universe_id"]}). It is not affiliated with, sponsored by, or endorsed by {esc(meta["group_name"])} or Roblox Corporation.</p>',
-            "      <h2>Data Collection &amp; Accuracy Standards</h2>",
-            f'      <p>All metadata, server caps (max {counts["max_players"]} player), store pass counts ({counts["game_passes_count"]} Game Passes), and all {counts["badge_count"]} badge unlock statistics are pulled directly from public Roblox Games, Badges, and Game Passes APIs alongside public RBLXSTAT concurrency logs. Official game details were last reviewed on {esc(updated_date)} against the {esc(meta["last_updated_date"])} Roblox build.</p>',
-            "      <p>When official Roblox badge descriptions or in-game keybinds are not publicly published, this guide avoids guessing unconfirmed numbers and states the verified scope clearly.</p>",
+            "      <h2>Data Snapshot &amp; Accuracy Standards</h2>",
+            f'      <p>Metadata, server caps (max {counts["max_players"]} player), store pass counts ({counts["game_passes_count"]} Game Passes), and all {counts["badge_count"]} badge statistics come from public Roblox Games, Badges, and Game Passes API snapshots captured on {esc(snap)}, while multi-day concurrency history and Simulation rankings are clearly attributed to public RBLXSTAT logs.</p>',
+            "      <p>When official Roblox badge descriptions or in-game keybinds are not publicly published, this guide keeps artwork-based clues labeled as visual inferences and avoids inventing unconfirmed trigger thresholds.</p>",
             "      <h2>Covered Sections</h2>",
             '      <ul class="steps-list">',
-            f'        <li><a href="/ragdoll-prison-sandbox/badges/">All {counts["badge_count"]} Badges &amp; Rarity Database</a> — Live win rates, 24-hour awards, and local browser checklist.</li>',
-            f'        <li><a href="/ragdoll-prison-sandbox/codes/">Codes &amp; Store Status</a> — Official code availability ({counts["active_code_count"]} active), free store verification, and wrong-game code alerts.</li>',
+            f'        <li><a href="/ragdoll-prison-sandbox/badges/">All {counts["badge_count"]} Badges &amp; Rarity Database</a> — Snapshot daily win rates, 24-hour awards, and local browser checklist.</li>',
+            f'        <li><a href="/ragdoll-prison-sandbox/codes/">Codes &amp; Store Status</a> — Official code availability ({counts["active_code_count"]} active), free store check, and wrong-game code alerts.</li>',
             f'        <li><a href="/ragdoll-prison-sandbox/gameplay-and-roles/">Gameplay &amp; Roles Guide</a> — All {counts["role_count"]} playable modes and {counts["item_count"]} confirmed sandbox features.</li>',
-            f'        <li><a href="/ragdoll-prison-sandbox/multiplayer-and-platforms/">Multiplayer &amp; Platform Specs</a> — Solo server rules and disambiguation against Ragdoll Prison.</li>',
+            f'        <li><a href="/ragdoll-prison-sandbox/multiplayer-and-platforms/">Multiplayer &amp; Platform Specs</a> — Server size specs and disambiguation against Ragdoll Prison.</li>',
             "      </ul>",
             "      <h2>Corrections &amp; Updates</h2>",
             f'      <p>If Igloos releases new codes, badges, Game Passes, or multiplayer servers, send update tips via our <a href="/ragdoll-prison-sandbox/contact/">Contact page</a> or email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>',
@@ -1724,7 +1843,7 @@ def sync_home_more_games(counts: dict):
         "title": "Ragdoll Prison Sandbox Guide",
         "desc": (
             f"All {counts['badge_count']} Roblox badges ({counts['rarest_badge_pct']}% {counts['rarest_badge_name']}), "
-            f"{counts['active_code_count']} active codes, solo max-{counts['max_players']} specs & Warden vs Inmate modes."
+            f"{counts['active_code_count']} active codes, max-{counts['max_players']} specs & Warden vs Inmate modes."
         ),
     }
     upsert_more_game(ROOT, entry)
@@ -1752,7 +1871,7 @@ def render_all(pages_cfg: dict, data: dict, theme_v: str, hub_v: str, js_v: str,
 
 
 def run_self_test():
-    """In-memory single-source-of-truth mutation, tri-state codes conflict scan, and order-preserving assertions."""
+    """In-memory single-source-of-truth mutations, tri-state full-HTML/JSON-LD codes scan, and order assertions."""
     pages_cfg = json.loads(PAGES_JSON.read_bytes().decode("utf-8"))
     data = json.loads(DATA_JSON.read_bytes().decode("utf-8"))
     theme_v = short_hash(ASSETS_DIR / "theme.css")
@@ -1768,7 +1887,7 @@ def run_self_test():
                 raise RuntimeError(f"Unescaped '<' in JSON-LD of {rel}")
             json.loads(raw_ld)
 
-    # 2. In-memory deletion mutation test (drop 1 badge and 1 sandbox item)
+    # 2. Mutation A: drop king-of-the-court and 1 sandbox item -> verify zero stale text across all pages
     mut_data = copy.deepcopy(data)
     mut_data["badges"] = [b for b in mut_data["badges"] if b["slug"] != "king-of-the-court"]
     mut_data["sandbox_items"].pop()
@@ -1777,39 +1896,51 @@ def run_self_test():
 
     if mut_counts["badge_count"] != counts["badge_count"] - 1:
         raise RuntimeError("Badge count did not decrement on mutation")
-    if mut_counts["item_count"] != counts["item_count"] - 1:
-        raise RuntimeError("Sandbox item count did not decrement on mutation")
+    if mut_counts["rarest_badge_name"] != "Back Behind Bars":
+        raise RuntimeError(f"Expected new rarest Back Behind Bars, got {mut_counts['rarest_badge_name']}")
 
     badges_html = mut_by_file["ragdoll-prison-sandbox/badges/index.html"]
-    m_desc = re.search(r'<meta name="description" content="([^"]+)"', badges_html)
-    if not m_desc or f"all {mut_counts['badge_count']} official Ragdoll Prison Sandbox" not in m_desc.group(1):
-        raise RuntimeError("Badges meta description failed dynamic count mutation")
-    m_ans = re.search(r'<div class="answer-box">([\s\S]*?)</div>', badges_html)
-    if not m_ans or f"<strong>{mut_counts['badge_count']} official Roblox badges</strong>" not in m_ans.group(1):
-        raise RuntimeError("Badges answer-box failed dynamic count mutation")
-    if f"Showing {mut_counts['badge_count']} of {mut_counts['badge_count']} official badges" not in badges_html:
-        raise RuntimeError("Badges live count failed dynamic count mutation")
-    if f"0 / {mut_counts['badge_count']} Badges Collected" not in badges_html:
-        raise RuntimeError("Badges checklist progress failed dynamic count mutation")
+    for stale in ("King of the Court", "crowned basketball", "all five badges"):
+        if stale.lower() in badges_html.lower():
+            raise RuntimeError(f"Badges page leaked stale deleted-badge copy: {stale}")
+    if f"all {mut_counts['badge_count']} badges" not in badges_html.lower():
+        raise RuntimeError("Badges page FAQ/body failed dynamic badge count")
 
     gp_html = mut_by_file["ragdoll-prison-sandbox/gameplay-and-roles/index.html"]
+    if "King of the Court" in gp_html or "1.9%" in gp_html:
+        raise RuntimeError("Gameplay page leaked deleted King of the Court reference")
     if f"All {mut_counts['item_count']} Confirmed Sandbox Tools" not in gp_html:
         raise RuntimeError("Gameplay H2 failed dynamic sandbox item count mutation")
 
-    hub_html = mut_by_file["ragdoll-prison-sandbox/index.html"]
-    if f"All {mut_counts['badge_count']} Official Badges Rarity Snapshot" not in hub_html:
-        raise RuntimeError("Hub badge snapshot H2 failed dynamic count mutation")
+    # 3. Mutation B: max_players = 2 and game_passes_count = 1 -> verify tables & FAQs update cleanly
+    mut_mp = copy.deepcopy(data)
+    mut_mp["meta"]["max_players"] = 2
+    mut_mp["meta"]["game_passes_count"] = 1
+    _, mp_outputs = render_all(pages_cfg, mut_mp, theme_v, hub_v, js_v, updated, updated + "T12:00:00Z")
+    mp_by_file = dict(mp_outputs)
 
-    # 3. Tri-state codes conflict & historical replay test (00 Generator Contract #8)
-    # State A: system_live = False
+    hub_mp = mp_by_file["ragdoll-prison-sandbox/index.html"]
+    if "Solo only (Max Players: 1)" in hub_mp or "Up to 2 players per server" not in hub_mp:
+        raise RuntimeError("Hub comparison table failed max_players=2 dynamic derivation")
+    if "No. As of" in hub_mp:
+        raise RuntimeError("Hub FAQ still answered No when max_players=2 and game_passes_count=1")
+
+    mp_html = mp_by_file["ragdoll-prison-sandbox/multiplayer-and-platforms/index.html"]
+    if "Solo only (Max Players: 1)" in mp_html or "Up to 2 players per server" not in mp_html:
+        raise RuntimeError("Multiplayer comparison table failed max_players=2 dynamic derivation")
+
+    codes_gp = mp_by_file["ragdoll-prison-sandbox/codes/index.html"]
+    if "0 paid Game Passes" in codes_gp or "1 paid Game Pass(es)" not in codes_gp:
+        raise RuntimeError("Codes page failed game_passes_count=1 dynamic derivation")
+
+    # 4. Tri-state codes full-HTML + JSON-LD conflict scan (00 Generator Contract #8)
     c_off = copy.deepcopy(data)
     c_off["codes"]["system_live"] = False
     _, out_off = render_all(pages_cfg, c_off, theme_v, hub_v, js_v, updated, updated + "T12:00:00Z")
     html_off = dict(out_off)["ragdoll-prison-sandbox/codes/index.html"]
-    if "has not added a code redemption system" not in html_off:
-        raise RuntimeError("State A (system_live=False) missing expected no-system message")
+    if "NONE LISTED" not in html_off:
+        raise RuntimeError("State A (system_live=False) missing NONE LISTED")
 
-    # State B: system_live = True, 0 active, 1 historical expired
     c_zero = copy.deepcopy(data)
     c_zero["codes"]["system_live"] = True
     c_zero["codes"]["active"] = [
@@ -1825,10 +1956,10 @@ def run_self_test():
         raise RuntimeError(f"State B counts unexpected: active={cnt_zero['active_code_count']}, exp={cnt_zero['expired_code_count']}")
     if "FUTURECODE" in html_zero or "OLDDROP" not in html_zero or "PASTCODE" not in html_zero:
         raise RuntimeError("State B failed historical expired retention or leaked future code")
-    if "has not added a code redemption system" in html_zero:
-        raise RuntimeError("State B leaked system_live=False copy")
+    for forbidden in ("no code redemption menu", "no code redemption box", "NONE LISTED", "has not announced a code redemption"):
+        if forbidden.lower() in html_zero.lower():
+            raise RuntimeError(f"State B leaked system_live=False copy: {forbidden}")
 
-    # State C: system_live = True, 1 active code (cross-timezone instant check)
     c_on = copy.deepcopy(data)
     c_on["codes"]["system_live"] = True
     c_on["codes"]["active"] = [
@@ -1838,17 +1969,17 @@ def run_self_test():
     html_on = dict(out_on)["ragdoll-prison-sandbox/codes/index.html"]
     if cnt_on["active_code_count"] != 1 or "WARDEN100" not in html_on or 'data-copy-code="WARDEN100"' not in html_on:
         raise RuntimeError("State C failed active code rendering")
-    for forbidden in ("0 active codes", "has not added a code redemption system", "NONE YET"):
-        if forbidden in html_on:
+    for forbidden in ("0 active codes", "no code redemption menu", "no code redemption box", "NONE LISTED", "has not announced a code redemption"):
+        if forbidden.lower() in html_on.lower():
             raise RuntimeError(f"State C leaked conflicting copy: {forbidden}")
 
-    # 4. In-place upsert order preservation test
+    # 5. In-place upsert order preservation test
     sample = ["a/1.html", "ragdoll-prison-sandbox/old.html", "b/2.html"]
     res = upsert_prefix_list(sample, "ragdoll-prison-sandbox/", ["ragdoll-prison-sandbox/n1.html", "ragdoll-prison-sandbox/n2.html"])
     if res != ["a/1.html", "ragdoll-prison-sandbox/n1.html", "ragdoll-prison-sandbox/n2.html", "b/2.html"]:
         raise RuntimeError(f"In-place upsert broke order: {res}")
 
-    print("SELF-TEST PASSED (JSON-LD, dynamic mutations, tri-state codes conflict scan, in-place upsert)")
+    print("SELF-TEST PASSED (JSON-LD, badge/item/server/store mutations, full-HTML tri-state codes scan, in-place upsert)")
 
 
 def main():

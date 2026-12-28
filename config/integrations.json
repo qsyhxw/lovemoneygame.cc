@@ -1235,7 +1235,7 @@
       "checks": [
         {
           "attrs": {
-            "src": "/assets/ragdoll-prison-sandbox/rps-hub.js?v=c486efb4"
+            "src": "/assets/ragdoll-prison-sandbox/rps-hub.js?v=ea588ffd"
           },
           "boolean_attrs": [
             "defer"
